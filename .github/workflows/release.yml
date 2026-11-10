@@ -1,0 +1,91 @@
+# A tag vX.Y.Z builds the program for Linux, Windows and macOS, tests each on its own system, and makes a draft release
+# of them with their SHA256SUMS. The draft is published by hand (README.md, "Releasing").
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-int8-multi-lang-v1_0-72c34723
+      - name: Build (Ubuntu 20.04 in Docker)
+        run: build/linux.sh
+      - name: Smoke test
+        run: python3 tests/smoke.py build/out/quickai-voice-*-linux-x86_64/quickai-voice
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-int8-multi-lang-v1_0-72c34723
+      - name: Build (MSVC)
+        shell: bash
+        run: build/windows.sh
+      - name: Smoke test on Windows
+        shell: pwsh
+        run: |
+          $dir = (Get-ChildItem build/out -Directory -Filter 'quickai-voice-*-windows-x86_64' | Select-Object -First 1).FullName
+          python tests/smoke.py "$dir/quickai-voice.exe"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/*.zip
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-int8-multi-lang-v1_0-72c34723
+      - name: Build (Apple silicon and Intel, one program)
+        run: build/macos.sh
+      - name: Smoke test
+        run: python3 tests/smoke.py build/out/quickai-voice-*-macos-universal/quickai-voice
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Make the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          sha256sum quickai-voice-* > SHA256SUMS
+          cat SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "quickai-voice $TAG" \
+            --notes "The program QuickAI runs to read its answers aloud. No voice comes with it. SHA256SUMS has the checksums." \
+            quickai-voice-* SHA256SUMS

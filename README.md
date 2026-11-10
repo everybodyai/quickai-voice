@@ -1,0 +1,106 @@
+# quickai-voice
+
+The program [QuickAI](https://github.com/everybodyai/quickai) runs to read its answers aloud: a voice of
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Kokoro, Kitten, Matcha or VITS), kept loaded, and this computer's
+sound device through [miniaudio](https://miniaud.io). It makes each sentence into sound one ahead of what is heard, says
+when a sentence begins to be heard and when it has been, and stops at once when told. It opens the voice's files and the
+sound device, and connects to nothing.
+
+**No voice comes with it.** QuickAI downloads the voice the person chooses (each keeps its own licence) and this program
+when it is first needed; the packages of QuickAI carry neither.
+
+| What | Where |
+|---|---|
+| The program | [`src/main.cpp`](src/main.cpp) |
+| sherpa-onnx | its own prebuilt shared libraries, release v1.13.8, downloaded and pinned by [`build/common.sh`](build/common.sh) |
+| miniaudio | [`src/third_party/miniaudio.h`](src/third_party/miniaudio.h), v0.11.25 |
+| The builds | [`build/`](build): `linux.sh` (in Docker), `windows.sh` (MSVC), `macos.sh` (on a Mac), `local.sh` |
+| The test | [`tests/smoke.py`](tests/smoke.py) |
+| Releases | [`.github/workflows/release.yml`](.github/workflows/release.yml) |
+
+## Using it
+
+```
+quickai-voice [--threads N] [--verbose] [--no-sound]
+quickai-voice --version
+```
+
+`--threads` is 8 at most by default. `--no-sound` plays into nothing at real speed (tests). Nothing is said on the error
+output unless `--verbose` is given (sherpa-onnx itself still says what it cannot load there).
+
+It talks on its input and output, a request a line (UTF-8; a line ends with LF, a CR before it is dropped), and each
+answer a line of JSON:
+
+1. Started, it opens the sound device and says `{"ready":true,"version":"0.1.0","sherpa_onnx":"1.13.8","sound":true}`;
+   with no sound device, `"sound":false`, and every `say` and `play` is answered with an error.
+2. `load<TAB><object>` loads a voice in place of the one there was, after ending what was said (as `stop` does, without
+   its last line). The object is flat, of strings only:
+   - Kokoro: `{"kind":"kokoro","model":…,"voices":…,"tokens":…,"data_dir":…,"lexicon":"a.txt,b.txt","dict_dir":…}`
+   - Kitten: `{"kind":"kitten","model":…,"voices":…,"tokens":…,"data_dir":…}`
+   - VITS (Piper's voices are VITS): `{"kind":"vits","model":…,"tokens":…,"data_dir":…,"lexicon":…}`
+   - Matcha: `{"kind":"matcha","acoustic_model":…,"vocoder":…,"tokens":…,"data_dir":…,"lexicon":…}`
+
+   and, for any of them, `"rule_fsts"` and `"rule_fars"` (sherpa-onnx's rules for numbers and dates, Chinese ones in
+   Kokoro v1.0). `data_dir` is the voice's `espeak-ng-data` folder: espeak-ng says the words the lexicon lacks, numbers
+   among them. Answer: `{"loaded":true,"speakers":54,"rate":24000}`, or `{"loaded":false,"error":"no file …"}`.
+3. `say<TAB><id><TAB><speaker><TAB><speed><TAB><text>`: a sentence, `id` a whole number QuickAI chooses, `speaker` the
+   voice's speaker (0 for one that has one), `speed` 1.0 as usual (0.25 to 3). Answers `{"id":7,"began":true}` when its
+   sound begins to be heard and `{"id":7,"ended":true}` when it all has been, or `{"id":7,"error":"…"}` and nothing
+   more for it. Sentences are heard in the order given; empty text begins and ends in its turn.
+4. `play<TAB><id><TAB><bytes>` and then that many bytes of a sound file (WAV, MP3 or FLAC; any rate, mono or stereo)
+   is heard in its turn as a sentence is, with the same answers (QuickAI plays what a speech server made with it).
+5. `stop` drops what waits and stops what is heard: each id given and not yet ended is answered
+   `{"id":7,"ended":true,"stopped":true}`, then `{"stopped":true}`.
+6. `quit`, or the end of its input, ends it. A line it does not know is answered `{"error":"not a request: …"}` and it
+   goes on; a `play` it cannot read ends it, since what follows cannot be told from requests.
+
+## Voices
+
+Any voice sherpa-onnx's offline text to speech reads, from its
+[tts-models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) or made by its scripts. QuickAI offers
+Kokoro v1.0 (54 speakers, Apache-2.0): the full one (`kokoro-multi-lang-v1_0`, 350 MB) makes a sentence in a fifth of the
+time it takes to hear on an 8-core desktop processor; the 8-bit one (132 MB) is smaller and slower on x86. Kokoro is
+loaded as
+
+```
+load	{"kind":"kokoro","model":"…/model.onnx","voices":"…/voices.bin","tokens":"…/tokens.txt","data_dir":"…/espeak-ng-data","dict_dir":"…/dict","lexicon":"…/lexicon-us-en.txt,…/lexicon-zh.txt"}
+```
+
+sherpa-onnx is 1.13.8, not 2.x: 2.0 left espeak-ng out, and a voice then skips every word its lexicon lacks (numbers,
+names, words of code); 1.13.8 lets espeak-ng say them.
+
+## The builds
+
+| Package | What is in it |
+|---|---|
+| `quickai-voice-<version>-linux-x86_64.tar.gz` | `quickai-voice` and sherpa-onnx's `libsherpa-onnx-c-api.so` and `libonnxruntime.so` beside it; glibc 2.29 or newer |
+| `quickai-voice-<version>-windows-x86_64.zip` | `quickai-voice.exe` and `sherpa-onnx-c-api.dll`, `onnxruntime.dll`, `onnxruntime_providers_shared.dll`; all with the C++ runtime linked in (sherpa-onnx's MT build), so nothing is installed beside them |
+| `quickai-voice-<version>-macos-universal.tar.gz` | `quickai-voice` for Apple silicon and Intel and sherpa-onnx's universal libraries, macOS 13.3 or newer |
+
+Each also has `LICENSE`, `LICENSE-sherpa-onnx`, `NOTICE-espeak-ng.txt`, `LICENSE-onnxruntime`,
+`ThirdPartyNotices-onnxruntime.txt`, `LICENSE-miniaudio` and `README.txt`.
+
+```sh
+build/linux.sh                       # Docker: Ubuntu 20.04
+build/windows.sh                     # Git Bash on Windows, with Visual Studio's C++ tools, cmake and 7-Zip
+build/macos.sh                       # on a Mac with the Xcode Command Line Tools and cmake
+build/local.sh                       # this computer's cmake and compiler, for development: build/out/local/
+tests/smoke.py <program> [<voice>]   # downloads Kokoro v1.0 in 8 bits into models/ once
+```
+
+The packages land in `dist/`, the builds in `build/out/`, sherpa-onnx in `build/.cache/` (all ignored by git).
+
+## Releasing
+
+1. Change `VERSION`, commit, and push a tag `vX.Y.Z` of the same version.
+2. The Release workflow builds the three packages, runs the smoke test on Linux, Windows and macOS, and makes a **draft**
+   release with the packages and `SHA256SUMS`.
+3. Publish the draft; QuickAI pins the release and each package's sha256.
+
+## License
+
+The program and the build scripts are under the [GNU General Public License, version 3](LICENSE): sherpa-onnx's
+text-to-speech contains espeak-ng, which is under GPL-3.0 or later ([`licenses/espeak-ng.txt`](licenses/espeak-ng.txt)
+says where its source is). sherpa-onnx is under the Apache License 2.0, onnxruntime under the MIT License, miniaudio
+public domain or MIT-0 ([`licenses/`](licenses)). QuickAI, which runs this program as a program of its own, keeps its
+own licence; so does each voice.

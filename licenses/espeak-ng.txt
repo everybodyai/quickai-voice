@@ -1,0 +1,13 @@
+espeak-ng in sherpa-onnx
+
+The library libsherpa-onnx-c-api (sherpa-onnx 1.13.8, beside quickai-voice) contains espeak-ng, which says the words a
+voice's lexicon lacks. espeak-ng is under the GNU General Public License, version 3 or later: its text is LICENSE, which is
+also quickai-voice's licence.
+
+The source of the espeak-ng it contains, as sherpa-onnx 1.13.8 builds it (cmake/espeak-ng-for-piper.cmake):
+  https://github.com/csukuangfj/espeak-ng/archive/ed530aa113046142eb5115cf2fc9157854d0ffe1.zip
+  sha256 e4e262cbe34f7fe21f91f1ba3397f2728e1f30eafbae7853f2b753a9ed13f0dd
+
+sherpa-onnx is built with other libraries too (piper-phonemize, kaldi-native-fbank, openfst, simple-sentencepiece and
+more, under MIT and Apache-2.0); cmake/*.cmake of sherpa-onnx at its tag v1.13.8 names each one and its source:
+  https://github.com/k2-fsa/sherpa-onnx/tree/v1.13.8/cmake

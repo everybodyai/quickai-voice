@@ -1,0 +1,21 @@
+# Each push and pull request: this computer's build of the program, and the smoke test with Kokoro v1.0 in 8 bits.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: models
+          key: kokoro-int8-multi-lang-v1_0-72c34723
+      - name: Build
+        run: build/local.sh
+      - name: Smoke test
+        run: python3 tests/smoke.py build/out/local/quickai-voice
