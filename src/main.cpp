@@ -1,5 +1,6 @@
 // quickai-voice: answers read aloud for QuickAI, with a voice of sherpa-onnx (Kokoro, Kitten, Matcha or VITS; espeak-ng
-// says the words a voice's lexicon lacks).
+// says the words a voice's lexicon lacks), and, with --hear, what a person said written down by a speech model of
+// sherpa-onnx (Omnilingual ASR, for the languages whisper writes poorly).
 //
 // QuickAI starts it and keeps it running while answers are read: a voice is loaded once, and each sentence is a request
 // on its input, made into sound one ahead of what plays and played on this computer's sound device. Its output says, in
@@ -7,10 +8,17 @@
 // device, and no connection; no voice comes with it.
 //
 //   quickai-voice [--threads N] [--verbose] [--no-sound]
+//   quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
 //   quickai-voice --version
 //
+// --hear speaks quickai-whisper's protocol (README.md), and opens no sound device:
+//   started:  {"ready":true,"version":"0.2.0","sherpa_onnx":"1.13.8"} or {"ready":false,"error":"..."}, and it ends
+//   request:  a line `transcribe <id> <samples> <language>`, then <samples> samples of 16 kHz mono as 32-bit floats,
+//             little-endian, -1 to 1 (the model tells the language itself: `language` is only said back)
+//   answer:   {"id":<id>,"text":"...","language":"ml","ms":212} or {"id":<id>,"error":"..."}
+//
 // The protocol (README.md), a request a line on the input, an answer a line on the output:
-//   started:  {"ready":true,"version":"0.1.0","sherpa_onnx":"1.13.8","sound":true}
+//   started:  {"ready":true,"version":"0.2.0","sherpa_onnx":"1.13.8","sound":true}
 //   load<TAB>{"kind":"kokoro","model":...,"voices":...,"tokens":...,"lexicon":"a.txt,b.txt",...}
 //             -> {"loaded":true,"speakers":54,"rate":24000} or {"loaded":false,"error":"..."}
 //   say<TAB><id><TAB><speaker><TAB><speed><TAB><text>
@@ -847,14 +855,116 @@ bool integer(const std::string & text, long long & value) {
 }
 
 int usage(int code) {
-    fputs("quickai-voice " QUICKAI_VOICE_VERSION ": answers read aloud for QuickAI, with a voice of sherpa-onnx.\n"
+    fputs("quickai-voice " QUICKAI_VOICE_VERSION ": answers read aloud for QuickAI, with a voice of sherpa-onnx, and\n"
+          "what a person said written down (--hear).\n"
           "\n"
           "  quickai-voice [--threads N] [--verbose] [--no-sound]\n"
+          "  quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]\n"
           "  quickai-voice --version\n"
           "\n"
           "It reads requests on its input and answers with lines of JSON (README.md).\n",
           code == 0 ? stdout : stderr);
     return code;
+}
+
+// ---- hearing (--hear) -----------------------------------------------------------------------------------------------
+
+// the rate recordings come at, the shortest that can be words (a click of the button), and the most a request may
+// bring (ten minutes)
+constexpr int HEARD_RATE = 16000;
+constexpr long SHORTEST = HEARD_RATE / 4;
+constexpr long MOST_SAMPLES = HEARD_RATE * 60L * 10;
+
+// Writes down what was said, a request at a time, with an Omnilingual ASR model (a CTC model of sherpa-onnx's, which
+// tells the language itself), as quickai-whisper does with a whisper model; 0 when its input ended.
+int hear(const std::string & model, const std::string & tokens) {
+    if (model.empty() || tokens.empty()) {
+        return usage(2);
+    }
+    for (const std::string * file : {&model, &tokens}) {
+        if (!file_exists(*file)) {
+            say("{\"ready\":false,\"error\":" + json("no file " + *file) + "}");
+            return 1;
+        }
+    }
+    SherpaOnnxOfflineRecognizerConfig config;
+    memset(&config, 0, sizeof config);
+    config.feat_config.sample_rate = HEARD_RATE;
+    config.feat_config.feature_dim = 80;
+    config.model_config.omnilingual.model = model.c_str();
+    config.model_config.tokens = tokens.c_str();
+    config.model_config.num_threads = threads;
+    config.model_config.debug = verbose ? 1 : 0;
+    config.model_config.provider = "cpu";
+    config.decoding_method = "greedy_search";
+    const auto loading = std::chrono::steady_clock::now();
+    const SherpaOnnxOfflineRecognizer * recognizer = SherpaOnnxCreateOfflineRecognizer(&config);
+    if (!recognizer) {
+        say("{\"ready\":false,\"error\":" + json("the speech model could not be loaded: " + model) + "}");
+        return 1;
+    }
+    note("speech model loaded in %.2f s",
+         std::chrono::duration<double>(std::chrono::steady_clock::now() - loading).count());
+    say(std::string("{\"ready\":true,\"version\":") + json(QUICKAI_VOICE_VERSION) + ",\"sherpa_onnx\":" +
+        json(SherpaOnnxGetVersionStr()) + "}");
+
+    std::string line;
+    bool too_long = false;
+    std::vector<float> samples;
+    while (read_line(line, too_long)) {
+        if (line.empty() && !too_long) {
+            continue;
+        }
+        if (line == "quit") {
+            break;
+        }
+        char verb[16] = {0};
+        char language[16] = {0};
+        long long id = 0;
+        long count = 0;
+        if (too_long || sscanf(line.c_str(), "%15s %lld %ld %15s", verb, &id, &count, language) != 4 ||
+            strcmp(verb, "transcribe") != 0) {
+            // a line that is not a request: what follows it cannot be told from samples
+            say("{\"id\":null,\"error\":" + json("not a request: " + line.substr(0, 80)) + "}");
+            break;
+        }
+        if (count < 0 || count > MOST_SAMPLES) {
+            say(id_json(id) + ",\"error\":\"too many samples\"}");
+            break;
+        }
+        samples.resize(static_cast<size_t>(count));
+        if (count > 0 && fread(samples.data(), sizeof(float), samples.size(), stdin) != samples.size()) {
+            say(id_json(id) + ",\"error\":\"the samples ended early\"}");
+            break;
+        }
+        const std::string lang = language;
+        const std::string heard = lang == "auto" ? "null" : json(lang);
+        const auto started = std::chrono::steady_clock::now();
+        std::string text;
+        if (count >= SHORTEST) {
+            const SherpaOnnxOfflineStream * stream = SherpaOnnxCreateOfflineStream(recognizer);
+            if (!stream) {
+                say(id_json(id) + ",\"error\":\"the speech could not be written down\"}");
+                continue;
+            }
+            SherpaOnnxAcceptWaveformOffline(stream, HEARD_RATE, samples.data(), static_cast<int32_t>(count));
+            SherpaOnnxDecodeOfflineStream(recognizer, stream);
+            const SherpaOnnxOfflineRecognizerResult * result = SherpaOnnxGetOfflineStreamResult(stream);
+            if (result && result->text) {
+                text = result->text;
+            }
+            if (result) {
+                SherpaOnnxDestroyOfflineRecognizerResult(result);
+            }
+            SherpaOnnxDestroyOfflineStream(stream);
+        }
+        const long ms = static_cast<long>(
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started).count());
+        note("%.2f s of speech written down in %ld ms", static_cast<double>(count) / HEARD_RATE, ms);
+        say(id_json(id) + ",\"text\":" + json(text) + ",\"language\":" + heard + ",\"ms\":" + std::to_string(ms) + "}");
+    }
+    SherpaOnnxDestroyOfflineRecognizer(recognizer);
+    return 0;
 }
 
 }  // namespace
@@ -866,6 +976,8 @@ int main(int argc, char ** argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     bool silent = false;
+    bool hearing = false;
+    std::string model, tokens;
     threads = static_cast<int>(std::min(8u, std::max(1u, std::thread::hardware_concurrency())));
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -878,12 +990,25 @@ int main(int argc, char ** argv) {
             verbose = true;
         } else if (arg == "--no-sound") {
             silent = true;
+        } else if (arg == "--hear") {
+            hearing = true;
+        } else if (arg == "--model" && i + 1 < argc) {
+            model = argv[++i];
+        } else if (arg == "--tokens" && i + 1 < argc) {
+            tokens = argv[++i];
         } else if (arg == "-h" || arg == "--help") {
             return usage(0);
         } else {
             fprintf(stderr, "quickai-voice: %s is not an option\n\n", arg.c_str());
             return usage(2);
         }
+    }
+    if (hearing) {
+        return hear(model, tokens);
+    }
+    if (!model.empty() || !tokens.empty()) {
+        fprintf(stderr, "quickai-voice: --model and --tokens are for --hear\n\n");
+        return usage(2);
     }
 
     std::string sound_error;

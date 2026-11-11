@@ -18,7 +18,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-multi-lang-v1_0-72c34723
+          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
       - name: Build (Ubuntu 20.04 in Docker)
         run: build/linux.sh
       - name: Smoke test
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-multi-lang-v1_0-72c34723
+          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
       - name: Build (MSVC)
         shell: bash
         run: build/windows.sh
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-multi-lang-v1_0-72c34723
+          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
       - name: Build (Apple silicon and Intel, one program)
         run: build/macos.sh
       - name: Smoke test
@@ -87,5 +87,5 @@ jobs:
           sha256sum quickai-voice-* > SHA256SUMS
           cat SHA256SUMS
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "quickai-voice $TAG" \
-            --notes "The program QuickAI runs to read its answers aloud. No voice comes with it. SHA256SUMS has the checksums." \
+            --notes "The program QuickAI runs to read its answers aloud, and to write down what is said with the Omnilingual speech model. No voice or speech model comes with it. SHA256SUMS has the checksums." \
             quickai-voice-* SHA256SUMS

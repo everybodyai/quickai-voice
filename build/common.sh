@@ -66,9 +66,11 @@ stage_notices() {
     cat >"$out/README.txt" <<NOTE
 quickai-voice $VERSION (sherpa-onnx $SHERPA_ONNX_VERSION, onnxruntime 1.28.2, miniaudio 0.11.25)
 
-The program QuickAI runs to read its answers aloud: https://github.com/everybodyai/quickai-voice
-It is started by QuickAI, which downloads it when you first choose a voice; README.md of the repository says how it is
-talked to. No voice comes with it: QuickAI downloads the voice you choose, which keeps its own licence.
+The program QuickAI runs to read its answers aloud, and to write down what you say with the Omnilingual speech model:
+https://github.com/everybodyai/quickai-voice
+It is started by QuickAI, which downloads it when you first choose a voice or that speech model; README.md of the
+repository says how it is talked to. No voice or speech model comes with it: QuickAI downloads the one you choose, which
+keeps its own licence.
 
 LICENSE is its own (GPL-3.0). It is built with sherpa-onnx (LICENSE-sherpa-onnx, Apache-2.0), whose libraries are beside
 it and contain espeak-ng (GPL-3.0 or later; NOTICE-espeak-ng.txt says where its source is), with onnxruntime

@@ -2,12 +2,16 @@
 """Smoke test of a built quickai-voice, with no sound (--no-sound plays at real speed into nothing): it starts, loads a
 Kokoro voice, says two sentences in order, the second made while the first is heard, plays a sound file, ends what it
 says at a stop, answers a request it does not know, a speaker the voice lacks and a file that is not there with an error
-and goes on, and ends at the end of its input.
+and goes on, and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
+model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
+request.
 
     tests/smoke.py <program> [<voice folder>]
 
 The voice is QUICKAI_VOICE_MODEL or the second argument (a Kokoro folder of sherpa-onnx), else Kokoro v1.0 in 8 bits
-(132 MB), downloaded once into models/ (pinned by sha256)."""
+(132 MB), downloaded once into models/ (pinned by sha256); the speech model is QUICKAI_HEAR_MODEL (a folder with
+model.int8.onnx, tokens.txt and test_wavs/en.wav), else Omnilingual ASR 300M in 8 bits (365 MB), downloaded once into
+models/ the same way."""
 
 import hashlib
 import io
@@ -28,6 +32,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_NAME = "kokoro-int8-multi-lang-v1_0"
 MODEL_URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{MODEL_NAME}.tar.bz2"
 MODEL_SHA256 = "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"
+HEAR_NAME = "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12"
+HEAR_URL = f"https://huggingface.co/csukuangfj/{HEAR_NAME}/resolve/6abf1ece20cd2308bdb7d13cd78ec1c44fa4c094/"
+HEAR_FILES = {
+    "model.int8.onnx": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c",
+    "tokens.txt": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31",
+    "test_wavs/en.wav": "148b936b43ce7c546a866e64da059f0458aee2d65e617f16e9d94f06e8d99ed6",
+}
 
 
 def model_dir(given):
@@ -48,6 +59,88 @@ def model_dir(given):
         with tarfile.open(archive) as t:
             t.extractall(os.path.dirname(path), filter="data")
     return path
+
+
+def sha256_of(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def hear_dir():
+    path = os.environ.get("QUICKAI_HEAR_MODEL")
+    if path:
+        return path
+    path = os.path.join(ROOT, "models", HEAR_NAME)
+    for name, sha256 in HEAR_FILES.items():
+        file = os.path.join(path, name)
+        if os.path.exists(file) and sha256_of(file) == sha256:
+            continue
+        os.makedirs(os.path.dirname(file), exist_ok=True)
+        print(f"downloading {HEAR_URL}{name}", file=sys.stderr)
+        urllib.request.urlretrieve(HEAR_URL + name, file + ".part")
+        digest = sha256_of(file + ".part")
+        if digest != sha256:
+            sys.exit(f"{file} is not the pinned file (sha256 {digest})")
+        os.replace(file + ".part", file)
+    return path
+
+
+def samples_of(wav):
+    """The samples of a mono 16-bit WAV file at 16 kHz (made so by a straight line between its own), as 32-bit floats,
+    little-endian, and how many there are."""
+    with wave.open(wav, "rb") as w:
+        assert (w.getnchannels(), w.getsampwidth()) == (1, 2), wav
+        rate = w.getframerate()
+        frames = w.readframes(w.getnframes())
+    given = [v / 32768 for v in struct.unpack(f"<{len(frames) // 2}h", frames)]
+    count = len(given) * 16000 // rate
+    out = []
+    for i in range(count):
+        at = i * rate / 16000
+        k = min(int(at), len(given) - 2)
+        out.append(given[k] + (given[k + 1] - given[k]) * (at - k))
+    return count, struct.pack(f"<{count}f", *out)
+
+
+def hearing(program):
+    folder = hear_dir()
+    model, tokens = os.path.join(folder, "model.int8.onnx"), os.path.join(folder, "tokens.txt")
+    count, samples = samples_of(os.path.join(folder, "test_wavs", "en.wav"))
+
+    # a model that is not there is said, and it ends
+    missing = subprocess.run([program, "--hear", "--model", "/nowhere/model.onnx", "--tokens", tokens],
+                             stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
+    said = json.loads(missing.stdout.decode().splitlines()[0])
+    assert missing.returncode == 1 and said.get("ready") is False and "/nowhere/model.onnx" in said["error"], said
+
+    proc = subprocess.Popen([program, "--hear", "--model", model, "--tokens", tokens],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    started = time.time()
+    hello = json.loads(proc.stdout.readline())
+    assert hello.get("ready") is True and hello["version"] == open(os.path.join(ROOT, "VERSION")).read().strip(), hello
+    print(f"hearing: the speech model loaded in {time.time() - started:.2f} s")
+
+    def ask(line, payload=b""):
+        proc.stdin.write(line.encode() + b"\n" + payload)
+        proc.stdin.flush()
+        return json.loads(proc.stdout.readline())
+
+    said = ask(f"transcribe 1 {count} auto", samples)
+    assert said["id"] == 1 and "ask not what your country can do for you" in said["text"], said
+    assert said["language"] is None, said
+    print(f"a {count / 16000:.1f} s recording written down in {said['ms']} ms: {said['text']}")
+    said = ask(f"transcribe 2 {count} en", samples)
+    assert said["id"] == 2 and said["language"] == "en" and "your country" in said["text"], said
+    # a click of the button: no words
+    said = ask("transcribe 3 100 auto", samples[:400])
+    assert said == {"id": 3, "text": "", "language": None, "ms": said["ms"]}, said
+    # a line that is not a request ends it: what follows cannot be told from samples
+    said = ask("hello")
+    assert said["id"] is None and "not a request" in said["error"], said
+    assert proc.wait(timeout=30) == 0
 
 
 def kokoro(folder):
@@ -177,6 +270,8 @@ def main():
 
     voice.proc.stdin.close()
     assert voice.proc.wait(timeout=30) == 0
+
+    hearing(program)
     print("all well")
 
 

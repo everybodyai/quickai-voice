@@ -6,8 +6,14 @@ sound device through [miniaudio](https://miniaud.io). It makes each sentence int
 when a sentence begins to be heard and when it has been, and stops at once when told. It opens the voice's files and the
 sound device, and connects to nothing.
 
-**No voice comes with it.** QuickAI downloads the voice the person chooses (each keeps its own licence) and this program
-when it is first needed; the packages of QuickAI carry neither.
+With `--hear`, it writes down what a person said instead, with Meta's
+[Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) model run by sherpa-onnx: 1600 languages,
+Malayalam, Telugu and Kannada among them, which whisper writes poorly (QuickAI uses
+[quickai-whisper](https://github.com/everybodyai/quickai-whisper) for the others). It then opens the model's files and no
+sound device.
+
+**No voice or speech model comes with it.** QuickAI downloads the voice or speech model the person chooses (each keeps
+its own licence) and this program when it is first needed; the packages of QuickAI carry neither.
 
 | What | Where |
 |---|---|
@@ -22,6 +28,7 @@ when it is first needed; the packages of QuickAI carry neither.
 
 ```
 quickai-voice [--threads N] [--verbose] [--no-sound]
+quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
 quickai-voice --version
 ```
 
@@ -31,7 +38,7 @@ output unless `--verbose` is given (sherpa-onnx itself still says what it cannot
 It talks on its input and output, a request a line (UTF-8; a line ends with LF, a CR before it is dropped), and each
 answer a line of JSON:
 
-1. Started, it opens the sound device and says `{"ready":true,"version":"0.1.0","sherpa_onnx":"1.13.8","sound":true}`;
+1. Started, it opens the sound device and says `{"ready":true,"version":"0.2.0","sherpa_onnx":"1.13.8","sound":true}`;
    with no sound device, `"sound":false`, and every `say` and `play` is answered with an error.
 2. `load<TAB><object>` loads a voice in place of the one there was, after ending what was said (as `stop` does, without
    its last line). The object is flat, of strings only:
@@ -53,6 +60,26 @@ answer a line of JSON:
    `{"id":7,"ended":true,"stopped":true}`, then `{"stopped":true}`.
 6. `quit`, or the end of its input, ends it. A line it does not know is answered `{"error":"not a request: …"}` and it
    goes on; a `play` it cannot read ends it, since what follows cannot be told from requests.
+
+## Hearing
+
+`quickai-voice --hear` talks as [quickai-whisper](https://github.com/everybodyai/quickai-whisper) does, so QuickAI runs
+either the same way:
+
+1. Started, it loads the model and says `{"ready":true,"version":"0.2.0","sherpa_onnx":"1.13.8"}`, or
+   `{"ready":false,"error":"..."}` and ends.
+2. A request is a line, `transcribe <id> <samples> <language>`, followed by `<samples>` samples of 16 kHz mono sound as
+   32-bit floats from -1 to 1, little-endian. The model tells the language itself: `language` (a code, or `auto`) is
+   only said back.
+3. Its answer is a line: `{"id":1,"text":"അത്രക്ക് ദുരിതം ...","language":"ml","ms":142}` (`"language":null` for `auto`),
+   or `{"id":1,"error":"..."}`. A recording shorter than a quarter of a second is `"text":""`.
+4. `quit`, or the end of its input, ends it. A line that is not a request ends it too, since what follows it cannot be
+   told from samples.
+
+The model is sherpa-onnx's 8-bit export of Omnilingual ASR 300M CTC
+([`sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12`](https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12),
+`model.int8.onnx` and `tokens.txt`, 365 MB, Apache-2.0). It writes in the language's own script, without capitals or
+punctuation; a 3-second sentence takes about 0.2 s on a desktop processor.
 
 ## Voices
 
@@ -85,7 +112,7 @@ build/linux.sh                       # Docker: Ubuntu 20.04
 build/windows.sh                     # Git Bash on Windows, with Visual Studio's C++ tools, cmake and 7-Zip
 build/macos.sh                       # on a Mac with the Xcode Command Line Tools and cmake
 build/local.sh                       # this computer's cmake and compiler, for development: build/out/local/
-tests/smoke.py <program> [<voice>]   # downloads Kokoro v1.0 in 8 bits into models/ once
+tests/smoke.py <program> [<voice>]   # downloads Kokoro v1.0 and Omnilingual ASR in 8 bits into models/ once
 ```
 
 The packages land in `dist/`, the builds in `build/out/`, sherpa-onnx in `build/.cache/` (all ignored by git).
@@ -103,4 +130,4 @@ The program and the build scripts are under the [GNU General Public License, ver
 text-to-speech contains espeak-ng, which is under GPL-3.0 or later ([`licenses/espeak-ng.txt`](licenses/espeak-ng.txt)
 says where its source is). sherpa-onnx is under the Apache License 2.0, onnxruntime under the MIT License, miniaudio
 public domain or MIT-0 ([`licenses/`](licenses)). QuickAI, which runs this program as a program of its own, keeps its
-own licence; so does each voice.
+own licence; so does each voice and speech model.

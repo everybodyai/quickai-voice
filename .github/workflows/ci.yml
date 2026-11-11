@@ -1,4 +1,5 @@
-# Each push and pull request: this computer's build of the program, and the smoke test with Kokoro v1.0 in 8 bits.
+# Each push and pull request: this computer's build of the program, and the smoke test with Kokoro v1.0 in 8 bits and
+# Omnilingual ASR 300M in 8 bits.
 name: CI
 
 on:
@@ -14,7 +15,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-multi-lang-v1_0-72c34723
+          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
       - name: Build
         run: build/local.sh
       - name: Smoke test
