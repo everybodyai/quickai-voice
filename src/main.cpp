@@ -856,10 +856,12 @@ bool integer(const std::string & text, long long & value) {
 
 int usage(int code) {
     fputs("quickai-voice " QUICKAI_VOICE_VERSION ": answers read aloud for QuickAI, with a voice of sherpa-onnx, and\n"
-          "what a person said written down (--hear).\n"
+          "what a person said written down (--hear), and a wake word listened for (--wake).\n"
           "\n"
           "  quickai-voice [--threads N] [--verbose] [--no-sound]\n"
           "  quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]\n"
+          "  quickai-voice --wake --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt>\n"
+          "                [--threads N] [--verbose]\n"
           "  quickai-voice --version\n"
           "\n"
           "It reads requests on its input and answers with lines of JSON (README.md).\n",
@@ -967,6 +969,361 @@ int hear(const std::string & model, const std::string & tokens) {
     return 0;
 }
 
+
+// ---- the wake word (--wake) -----------------------------------------------------------------------------------------
+
+// the most a stretch of sound may bring at once (a minute), and the thresholds `score` tries, low to high
+constexpr long MOST_PIECE = HEARD_RATE * 60L;
+constexpr float SCORE_STEP = 0.05f;
+constexpr int SCORE_STEPS = 19;
+
+struct Spotter {
+    const SherpaOnnxKeywordSpotter * kws = nullptr;
+    // the model's tokens: sherpa-onnx ends the program on a keyword with any other, so they are checked first
+    std::set<std::string> known;
+    // the keywords QuickAI gave, a line each (tokens, `:boost`, `@label`), without a threshold: `begin` and `score`
+    // add theirs
+    std::string keywords;
+};
+
+// `keywords` with the threshold `threshold` on each line (sherpa-onnx's `#threshold`)
+std::string with_threshold(const std::string & keywords, float threshold) {
+    std::string out;
+    char t[32];
+    snprintf(t, sizeof t, " #%.3f", threshold);
+    size_t start = 0;
+    while (start < keywords.size()) {
+        size_t end = keywords.find('\n', start);
+        if (end == std::string::npos) {
+            end = keywords.size();
+        }
+        std::string line = keywords.substr(start, end - start);
+        start = end + 1;
+        while (!line.empty() && (line.back() == '\r' || line.back() == ' ')) {
+            line.pop_back();
+        }
+        if (line.empty()) {
+            continue;
+        }
+        // the label (`@…`) stays last
+        const size_t at = line.find(" @");
+        if (at == std::string::npos) {
+            line += t;
+        } else {
+            line.insert(at, t);
+        }
+        out += line + "\n";
+    }
+    return out;
+}
+
+// What the stream has found since it was last asked: each keyword said as a line, and the stream reset after it. `at`
+// is how much of the stretch it had been given when it found the word (`fed` samples): the word ended before that, by
+// about the model's chunk (a few tenths of a second). The tokens' own times are not used: sherpa-onnx starts their clock
+// again after a pause inside the stretch (1.13.8), so they do not say where in the stretch the word was.
+void tell_woken(Spotter & s, const SherpaOnnxOnlineStream * stream, long fed) {
+    while (SherpaOnnxIsKeywordStreamReady(s.kws, stream)) {
+        SherpaOnnxDecodeKeywordStream(s.kws, stream);
+        const SherpaOnnxKeywordResult * r = SherpaOnnxGetKeywordResult(s.kws, stream);
+        if (r && r->keyword && r->keyword[0] != '\0') {
+            const double at = static_cast<double>(fed) / HEARD_RATE;
+            char when[32];
+            snprintf(when, sizeof when, "%.3f", at);
+            say(std::string("{\"woke\":") + json(r->keyword) + ",\"at\":" + when + "}");
+            SherpaOnnxResetKeywordStream(s.kws, stream);
+        }
+        if (r) {
+            SherpaOnnxDestroyKeywordResult(r);
+        }
+    }
+}
+
+// Why sherpa-onnx could not spot `keywords` (it would end the program), or "" when it can: each line is tokens of the
+// model, then `:boost` and `@label` (a label without spaces) if any.
+std::string unspottable(const Spotter & s, const std::string & keywords) {
+    size_t start = 0;
+    int lines = 0;
+    while (start < keywords.size()) {
+        size_t end = keywords.find('\n', start);
+        if (end == std::string::npos) {
+            end = keywords.size();
+        }
+        const std::string line = keywords.substr(start, end - start);
+        start = end + 1;
+        size_t at = 0;
+        int tokens = 0;
+        bool tail = false;
+        while (at < line.size()) {
+            while (at < line.size() && (line[at] == ' ' || line[at] == '\r')) {
+                ++at;
+            }
+            size_t stop = line.find(' ', at);
+            if (stop == std::string::npos) {
+                stop = line.size();
+            }
+            std::string word = line.substr(at, stop - at);
+            at = stop;
+            while (!word.empty() && word.back() == '\r') {
+                word.pop_back();
+            }
+            if (word.empty()) {
+                continue;
+            }
+            if (word[0] == ':' || word[0] == '@') {
+                tail = true;
+                if (word[0] == ':' && atof(word.c_str() + 1) <= 0.0) {
+                    return "a boost is a number above 0: " + word;
+                }
+                continue;
+            }
+            if (word[0] == '#') {
+                return "a threshold is given with begin, not in the keywords";
+            }
+            if (tail) {
+                return "nothing may follow a label or a boost but another: " + word;
+            }
+            if (s.known.count(word) == 0) {
+                return "the model has no token " + word;
+            }
+            ++tokens;
+        }
+        if (tokens > 0) {
+            ++lines;
+        } else if (line.find_first_not_of(" \r") != std::string::npos) {
+            return "a keyword without tokens: " + line.substr(0, 40);
+        }
+    }
+    return lines > 0 ? "" : "no keywords";
+}
+
+// Reads `count` samples after a request line; false when they ended early (said).
+bool read_samples(std::vector<float> & samples, long count) {
+    samples.resize(static_cast<size_t>(count));
+    if (count > 0 && fread(samples.data(), sizeof(float), samples.size(), stdin) != samples.size()) {
+        say("{\"error\":\"the samples ended early\"}");
+        return false;
+    }
+    return true;
+}
+
+// Listens for a wake word in stretches of sound QuickAI gives (it keeps the microphone, and gives only the stretches
+// where someone may be talking), with a keyword-spotting model of sherpa-onnx (a small streaming transducer). The
+// requests, a line each:
+//   keywords <bytes>, then <bytes> bytes of keyword lines (tokens of the model, `:boost`, `@label`)
+//             -> {"keywords":true} or {"keywords":false,"error":"..."}
+//   begin <threshold>   a stretch begins: what follows is heard from its start, at that threshold (0 to 1, higher
+//                       wakes less often)
+//   audio <samples>, then <samples> samples of 16 kHz mono as 32-bit floats -> {"woke":"<label>","at":1.24} for each
+//                       keyword heard, `at` the seconds of the stretch it had been given then (the word ended
+//                       a little before)
+//   end       the stretch ended: what is left is heard -> {"ended":true}
+//   score <samples>, then the samples: the highest threshold at which a recording wakes it -> {"score":0.45}, 0 when
+//             none (Settings' Try it)
+//   quit, or the end of the input, ends it.
+int wake(const std::string & encoder, const std::string & decoder, const std::string & joiner,
+         const std::string & tokens) {
+    if (encoder.empty() || decoder.empty() || joiner.empty() || tokens.empty()) {
+        return usage(2);
+    }
+    for (const std::string * file : {&encoder, &decoder, &joiner, &tokens}) {
+        if (!file_exists(*file)) {
+            say("{\"ready\":false,\"error\":" + json("no file " + *file) + "}");
+            return 1;
+        }
+    }
+    SherpaOnnxKeywordSpotterConfig config;
+    memset(&config, 0, sizeof config);
+    config.feat_config.sample_rate = HEARD_RATE;
+    config.feat_config.feature_dim = 80;
+    config.model_config.transducer.encoder = encoder.c_str();
+    config.model_config.transducer.decoder = decoder.c_str();
+    config.model_config.transducer.joiner = joiner.c_str();
+    config.model_config.tokens = tokens.c_str();
+    config.model_config.num_threads = threads;
+    config.model_config.debug = verbose ? 1 : 0;
+    config.model_config.provider = "cpu";
+    config.max_active_paths = 4;
+    config.num_trailing_blanks = 1;
+    config.keywords_score = 1.0f;
+    config.keywords_threshold = 0.25f;
+    Spotter s;
+    {
+        // tokens.txt: a token and its number on each line
+        FILE * f = fopen(tokens.c_str(), "rb");
+        char buf[512];
+        while (f && fgets(buf, sizeof buf, f)) {
+            std::string t = buf;
+            const size_t space = t.find_last_of(' ');
+            if (space != std::string::npos && space > 0) {
+                s.known.insert(t.substr(0, space));
+            }
+        }
+        if (f) {
+            fclose(f);
+        }
+    }
+    // sherpa-onnx wants keywords to start with: a token of the model said eight times over, which never comes (the
+    // streams QuickAI begins have its own keywords)
+    std::string placeholder;
+    for (const std::string & t : s.known) {
+        if (!t.empty() && t[0] != '<') {
+            for (int i = 0; i < 8; ++i) {
+                placeholder += t + " ";
+            }
+            placeholder += "@none\n";
+            break;
+        }
+    }
+    if (placeholder.empty()) {
+        say("{\"ready\":false,\"error\":" + json("no tokens in " + tokens) + "}");
+        return 1;
+    }
+    config.keywords_buf = placeholder.c_str();
+    config.keywords_buf_size = static_cast<int32_t>(placeholder.size());
+    s.kws = SherpaOnnxCreateKeywordSpotter(&config);
+    if (!s.kws) {
+        say("{\"ready\":false,\"error\":" + json("the wake-word model could not be loaded: " + encoder) + "}");
+        return 1;
+    }
+    say(std::string("{\"ready\":true,\"version\":") + json(QUICKAI_VOICE_VERSION) + ",\"sherpa_onnx\":" +
+        json(SherpaOnnxGetVersionStr()) + "}");
+
+    const SherpaOnnxOnlineStream * stream = nullptr;
+    long fed = 0;
+    std::string line;
+    bool too_long = false;
+    std::vector<float> samples;
+    auto finish = [&]() {
+        if (stream) {
+            SherpaOnnxDestroyOnlineStream(stream);
+            stream = nullptr;
+        }
+    };
+    while (read_line(line, too_long)) {
+        if (line.empty() && !too_long) {
+            continue;
+        }
+        if (line == "quit") {
+            break;
+        }
+        char verb[16] = {0};
+        char arg[32] = {0};
+        if (too_long || sscanf(line.c_str(), "%15s %31s", verb, arg) < 1) {
+            say("{\"error\":" + json("not a request: " + line.substr(0, 80)) + "}");
+            break;
+        }
+        const std::string v = verb;
+        long long n = 0;
+        if (v == "keywords") {
+            if (!integer(arg, n) || n < 0 || n > static_cast<long long>(LONGEST_LINE)) {
+                say("{\"error\":\"keywords: a length\"}");
+                break;
+            }
+            std::string text(static_cast<size_t>(n), '\0');
+            if (n > 0 && fread(&text[0], 1, text.size(), stdin) != text.size()) {
+                say("{\"error\":\"the keywords ended early\"}");
+                break;
+            }
+            const std::string why = unspottable(s, text);
+            if (!why.empty()) {
+                say("{\"keywords\":false,\"error\":" + json(why) + "}");
+                continue;
+            }
+            s.keywords = text;
+            say("{\"keywords\":true}");
+        } else if (v == "begin") {
+            finish();
+            const float threshold = std::min(0.99f, std::max(0.01f, static_cast<float>(atof(arg))));
+            if (s.keywords.empty()) {
+                say("{\"error\":\"no keywords yet\"}");
+                continue;
+            }
+            fed = 0;
+            stream = SherpaOnnxCreateKeywordStreamWithKeywords(s.kws, with_threshold(s.keywords, threshold).c_str());
+            if (!stream) {
+                say("{\"error\":\"the stretch could not begin\"}");
+            }
+        } else if (v == "audio") {
+            if (!integer(arg, n) || n < 0 || n > MOST_PIECE) {
+                say("{\"error\":\"audio: too many samples\"}");
+                break;
+            }
+            if (!read_samples(samples, static_cast<long>(n))) {
+                break;
+            }
+            if (stream && n > 0) {
+                SherpaOnnxOnlineStreamAcceptWaveform(stream, HEARD_RATE, samples.data(), static_cast<int32_t>(n));
+                fed += static_cast<long>(n);
+                tell_woken(s, stream, fed);
+            }
+        } else if (v == "end") {
+            if (stream) {
+                // a little silence lets the last frames through the model
+                std::vector<float> tail(HEARD_RATE / 4, 0.0f);
+                SherpaOnnxOnlineStreamAcceptWaveform(stream, HEARD_RATE, tail.data(), static_cast<int32_t>(tail.size()));
+                SherpaOnnxOnlineStreamInputFinished(stream);
+                tell_woken(s, stream, fed);
+            }
+            finish();
+            say("{\"ended\":true}");
+        } else if (v == "score") {
+            if (!integer(arg, n) || n < 0 || n > MOST_PIECE) {
+                say("{\"error\":\"score: too many samples\"}");
+                break;
+            }
+            if (!read_samples(samples, static_cast<long>(n))) {
+                break;
+            }
+            if (s.keywords.empty()) {
+                say("{\"error\":\"no keywords yet\"}");
+                continue;
+            }
+            // a stream for each threshold, all fed the same; the highest that woke is the score
+            std::vector<const SherpaOnnxOnlineStream *> streams;
+            for (int i = 1; i <= SCORE_STEPS; ++i) {
+                streams.push_back(
+                    SherpaOnnxCreateKeywordStreamWithKeywords(s.kws, with_threshold(s.keywords, i * SCORE_STEP).c_str()));
+            }
+            std::vector<float> tail(HEARD_RATE / 4, 0.0f);
+            float best = 0.0f;
+            for (int i = 0; i < SCORE_STEPS; ++i) {
+                const SherpaOnnxOnlineStream * st = streams[static_cast<size_t>(i)];
+                if (!st) {
+                    continue;
+                }
+                SherpaOnnxOnlineStreamAcceptWaveform(st, HEARD_RATE, samples.data(), static_cast<int32_t>(n));
+                SherpaOnnxOnlineStreamAcceptWaveform(st, HEARD_RATE, tail.data(), static_cast<int32_t>(tail.size()));
+                SherpaOnnxOnlineStreamInputFinished(st);
+                bool woke = false;
+                while (SherpaOnnxIsKeywordStreamReady(s.kws, st)) {
+                    SherpaOnnxDecodeKeywordStream(s.kws, st);
+                    const SherpaOnnxKeywordResult * r = SherpaOnnxGetKeywordResult(s.kws, st);
+                    if (r && r->keyword && r->keyword[0] != '\0') {
+                        woke = true;
+                        SherpaOnnxResetKeywordStream(s.kws, st);
+                    }
+                    if (r) {
+                        SherpaOnnxDestroyKeywordResult(r);
+                    }
+                }
+                if (woke) {
+                    best = (i + 1) * SCORE_STEP;
+                }
+                SherpaOnnxDestroyOnlineStream(st);
+            }
+            char out[48];
+            snprintf(out, sizeof out, "{\"score\":%.2f}", best);
+            say(out);
+        } else {
+            say("{\"error\":" + json("not a request: " + line.substr(0, 80)) + "}");
+            break;
+        }
+    }
+    finish();
+    SherpaOnnxDestroyKeywordSpotter(s.kws);
+    return 0;
+}
+
 }  // namespace
 
 int main(int argc, char ** argv) {
@@ -976,8 +1333,10 @@ int main(int argc, char ** argv) {
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
     bool silent = false;
+    bool threads_given = false;
     bool hearing = false;
-    std::string model, tokens;
+    bool waking = false;
+    std::string model, tokens, encoder, decoder, joiner;
     threads = static_cast<int>(std::min(8u, std::max(1u, std::thread::hardware_concurrency())));
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -986,12 +1345,21 @@ int main(int argc, char ** argv) {
             return 0;
         } else if (arg == "--threads" && i + 1 < argc) {
             threads = std::max(1, atoi(argv[++i]));
+            threads_given = true;
         } else if (arg == "--verbose") {
             verbose = true;
         } else if (arg == "--no-sound") {
             silent = true;
         } else if (arg == "--hear") {
             hearing = true;
+        } else if (arg == "--wake") {
+            waking = true;
+        } else if (arg == "--encoder" && i + 1 < argc) {
+            encoder = argv[++i];
+        } else if (arg == "--decoder" && i + 1 < argc) {
+            decoder = argv[++i];
+        } else if (arg == "--joiner" && i + 1 < argc) {
+            joiner = argv[++i];
         } else if (arg == "--model" && i + 1 < argc) {
             model = argv[++i];
         } else if (arg == "--tokens" && i + 1 < argc) {
@@ -1005,6 +1373,11 @@ int main(int argc, char ** argv) {
     }
     if (hearing) {
         return hear(model, tokens);
+    }
+    if (waking) {
+        // a wake word is listened for on one thread: it runs all the time, and must cost little
+        threads = threads_given ? threads : 1;
+        return wake(encoder, decoder, joiner, tokens);
     }
     if (!model.empty() || !tokens.empty()) {
         fprintf(stderr, "quickai-voice: --model and --tokens are for --hear\n\n");

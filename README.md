@@ -12,6 +12,9 @@ Malayalam, Telugu and Kannada among them, which whisper writes poorly (QuickAI u
 [quickai-whisper](https://github.com/everybodyai/quickai-whisper) for the others). It then opens the model's files and no
 sound device.
 
+With `--wake`, it listens for a wake word in the stretches of sound QuickAI gives it, with a small keyword-spotting model
+of sherpa-onnx. It opens the model's files and no sound device: QuickAI keeps the microphone.
+
 **No voice or speech model comes with it.** QuickAI downloads the voice or speech model the person chooses (each keeps
 its own licence) and this program when it is first needed; the packages of QuickAI carry neither.
 
@@ -29,6 +32,7 @@ its own licence) and this program when it is first needed; the packages of Quick
 ```
 quickai-voice [--threads N] [--verbose] [--no-sound]
 quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
+quickai-voice --wake --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
 quickai-voice --version
 ```
 
@@ -80,6 +84,35 @@ The model is sherpa-onnx's 8-bit export of Omnilingual ASR 300M CTC
 ([`sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12`](https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12),
 `model.int8.onnx` and `tokens.txt`, 365 MB, Apache-2.0). It writes in the language's own script, without capitals or
 punctuation; a 3-second sentence takes about 0.2 s on a desktop processor.
+
+## The wake word
+
+`quickai-voice --wake` hears only what QuickAI gives it: QuickAI keeps the microphone, and gives the stretches where
+someone may be talking (its own loudness gate decides), from about half a second before each began. `--threads` is 1
+unless given.
+
+1. Started, it loads the model and says `{"ready":true,"version":"0.3.0","sherpa_onnx":"1.13.8"}`, or
+   `{"ready":false,"error":"..."}` and ends.
+2. `keywords <bytes>` and then that many bytes of keyword lines, a line a word: the model's tokens, then `:<boost>`,
+   and `@<label>` (no spaces in the label), as `▁SE BA ST IAN :1.5 @SEBASTIAN`. Answer: `{"keywords":true}`, or
+   `{"keywords":false,"error":"..."}` for a token the model does not have, a boost that is not above 0, a threshold
+   (`#`) in the line, or anything after the label (sherpa-onnx ends the whole program on an unknown token: it is checked
+   first).
+3. `begin <threshold>`: a stretch begins, heard from its start at that threshold (0 to 1; higher wakes less often).
+4. `audio <samples>` and then that many samples of 16 kHz mono sound as 32-bit floats from -1 to 1, little-endian.
+   Each word heard is answered `{"woke":"SEBASTIAN","at":1.24}`, `at` the seconds of the stretch it had been given
+   when it heard the word: the word ended a little before, by about the model's chunk (a few tenths of a second).
+   sherpa-onnx's own times for the tokens are not used, since it starts their clock again after a pause.
+5. `end`: the stretch ended; what is left is heard (with a quarter of a second of silence after it), and
+   `{"ended":true}`.
+6. `score <samples>` and then the samples: the highest threshold, in steps of 0.05, at which the recording wakes it,
+   `{"score":0.45}`, or 0 when none does (QuickAI's Try it).
+7. `quit`, or the end of its input, ends it.
+
+The model QuickAI uses is sherpa-onnx's
+[`sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`](https://github.com/k2-fsa/sherpa-onnx/releases/tag/kws-models)
+(English, 3.3M parameters, 8-bit, Apache-2.0). It spots best the words it knows whole; a rare word it must spell from
+letters wakes it seldom.
 
 ## Voices
 

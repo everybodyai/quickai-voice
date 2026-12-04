@@ -4,14 +4,16 @@ Kokoro voice, says two sentences in order, the second made while the first is he
 says at a stop, answers a request it does not know, a speaker the voice lacks and a file that is not there with an error
 and goes on, and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
 model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
-request.
+request. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
+stretches (and says where it ended), stays quiet on silence, and scores a recording.
 
     tests/smoke.py <program> [<voice folder>]
 
 The voice is QUICKAI_VOICE_MODEL or the second argument (a Kokoro folder of sherpa-onnx), else Kokoro v1.0 in 8 bits
 (132 MB), downloaded once into models/ (pinned by sha256); the speech model is QUICKAI_HEAR_MODEL (a folder with
 model.int8.onnx, tokens.txt and test_wavs/en.wav), else Omnilingual ASR 300M in 8 bits (365 MB), downloaded once into
-models/ the same way."""
+models/ the same way; the wake word's model is QUICKAI_WAKE_MODEL (a folder of sherpa-onnx's
+kws-zipformer-gigaspeech-3.3M), else that model (18 MB), downloaded once into models/ the same way."""
 
 import hashlib
 import io
@@ -39,6 +41,12 @@ HEAR_FILES = {
     "tokens.txt": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31",
     "test_wavs/en.wav": "148b936b43ce7c546a866e64da059f0458aee2d65e617f16e9d94f06e8d99ed6",
 }
+
+WAKE_NAME = "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01"
+WAKE_URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/{WAKE_NAME}.tar.bz2"
+WAKE_SHA256 = "f170013b4716e41b62b9bfd809687c207cef798ef9bc6534d524e17af9b6561a"
+WAKE_FILES = "epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+
 
 
 def model_dir(given):
@@ -140,6 +148,87 @@ def hearing(program):
     # a line that is not a request ends it: what follows cannot be told from samples
     said = ask("hello")
     assert said["id"] is None and "not a request" in said["error"], said
+    assert proc.wait(timeout=30) == 0
+
+
+def wake_dir():
+    path = os.environ.get("QUICKAI_WAKE_MODEL")
+    if path:
+        return path
+    path = os.path.join(ROOT, "models", WAKE_NAME)
+    if not os.path.isdir(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        archive = path + ".tar.bz2"
+        if not os.path.exists(archive):
+            print(f"downloading {WAKE_URL}", file=sys.stderr)
+            urllib.request.urlretrieve(WAKE_URL, archive + ".part")
+            os.replace(archive + ".part", archive)
+        digest = sha256_of(archive)
+        if digest != WAKE_SHA256:
+            sys.exit(f"{archive} is not the pinned wake-word model (sha256 {digest})")
+        with tarfile.open(archive) as t:
+            t.extractall(os.path.dirname(path), filter="data")
+    return path
+
+
+def waking(program):
+    folder = wake_dir()
+    files = [os.path.join(folder, f"{part}-{WAKE_FILES}") for part in ("encoder", "decoder", "joiner")]
+    proc = subprocess.Popen([program, "--wake", "--encoder", files[0], "--decoder", files[1], "--joiner", files[2],
+                             "--tokens", os.path.join(folder, "tokens.txt")],
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    hello = json.loads(proc.stdout.readline())
+    assert hello.get("ready") is True and hello["version"] == open(os.path.join(ROOT, "VERSION")).read().strip(), hello
+
+    def send(line, payload=b""):
+        proc.stdin.write(line.encode() + b"\n" + payload)
+        proc.stdin.flush()
+
+    def ask(line, payload=b""):
+        send(line, payload)
+        return json.loads(proc.stdout.readline())
+
+    def keywords(text):
+        data = text.encode()
+        return ask(f"keywords {len(data)}", data)
+
+    # what the model cannot spot is refused, and it goes on (sherpa-onnx would end the program on an unknown token)
+    said = keywords("▁NOT_A_TOKEN :1.5 @X\n")
+    assert said.get("keywords") is False and said["error"], said
+    said = keywords("▁LOVE LY ▁CHI L D :1.5 @LOVELY CHILD\n")
+    assert said.get("keywords") is False, said
+    said = keywords("▁LOVE LY ▁CHI L D :1.5 @LOVELY_CHILD\n")
+    assert said == {"keywords": True}, said
+
+    # a recording given in stretches of 100 ms wakes it, once, soon after the words end (about 6 s in): `at` is how much
+    # it had been given then
+    count, samples = samples_of(os.path.join(folder, "test_wavs", "1.wav"))
+    send("begin 0.25")
+    block = 1600
+    for start in range(0, count, block):
+        n = min(block, count - start)
+        send(f"audio {n}", samples[start * 4:(start + n) * 4])
+    send("end")
+    heard = []
+    while True:
+        said = json.loads(proc.stdout.readline())
+        if said.get("ended"):
+            break
+        heard.append(said)
+    assert [h.get("woke") for h in heard] == ["LOVELY_CHILD"], heard
+    assert 5.8 < heard[0]["at"] < 7.5, heard
+    print(f"waking: heard “lovely child” ending at {heard[0]['at']:.2f} s")
+
+    # silence wakes nothing
+    quiet = struct.pack("<16000f", *([0.0] * 16000))
+    send("begin 0.25")
+    send("audio 16000", quiet)
+    assert ask("end") == {"ended": True}
+    said = ask(f"score {count}", samples)
+    assert 0.0 < said["score"] <= 0.95, said
+    assert ask("score 16000", quiet) == {"score": 0}, "silence scores nothing"
+    print(f"waking: the recording scores {said['score']:.2f}")
+    send("quit")
     assert proc.wait(timeout=30) == 0
 
 
@@ -272,6 +361,7 @@ def main():
     assert voice.proc.wait(timeout=30) == 0
 
     hearing(program)
+    waking(program)
     print("all well")
 
 
