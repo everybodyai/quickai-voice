@@ -34,6 +34,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <condition_variable>
 #include <cstdarg>
 #include <cstdint>
@@ -526,6 +527,18 @@ struct Player {
 
 Player player;
 
+// What the device plays, for QuickAI to take out of its microphone (echo cancellation, `monitor on`): the device's thread
+// copies each buffer it plays into a ring of its own (no lock), and a thread of its own writes it out as
+// `{"played":"<base64>"}` lines, at 16 kHz in 16-bit samples, every 20 ms while there is sound (and for a second after).
+struct Monitor {
+    std::atomic<bool> on{false};
+    ma_pcm_rb ring;
+    bool has_ring = false;
+    std::atomic<bool> quitting{false};
+};
+
+Monitor monitor;
+
 void on_device(ma_device * device, void * output, const void *, ma_uint32 frames) {
     Player * p = static_cast<Player *>(device->pUserData);
     float * out = static_cast<float *>(output);
@@ -558,6 +571,107 @@ void on_device(ma_device * device, void * output, const void *, ma_uint32 frames
         memset(out + done, 0, (frames - done) * sizeof(float));
     }
     p->taken += done;
+    if (monitor.on.load(std::memory_order_acquire) && monitor.has_ring) {
+        ma_uint32 left = frames;
+        const float * from = out;
+        while (left > 0) {
+            ma_uint32 n = left;
+            void * buffer = nullptr;
+            // a full ring (the writer is late) loses what does not fit
+            if (ma_pcm_rb_acquire_write(&monitor.ring, &n, &buffer) != MA_SUCCESS || n == 0) {
+                break;
+            }
+            memcpy(buffer, from, n * sizeof(float));
+            ma_pcm_rb_commit_write(&monitor.ring, n);
+            from += n;
+            left -= n;
+        }
+    }
+}
+
+std::string base64(const std::vector<unsigned char> & bytes) {
+    static const char * digits = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string out;
+    out.reserve((bytes.size() + 2) / 3 * 4);
+    size_t i = 0;
+    for (; i + 2 < bytes.size(); i += 3) {
+        const unsigned v = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+        out += digits[(v >> 18) & 63];
+        out += digits[(v >> 12) & 63];
+        out += digits[(v >> 6) & 63];
+        out += digits[v & 63];
+    }
+    if (i < bytes.size()) {
+        const unsigned v = (bytes[i] << 16) | (i + 1 < bytes.size() ? bytes[i + 1] << 8 : 0);
+        out += digits[(v >> 18) & 63];
+        out += digits[(v >> 12) & 63];
+        out += i + 1 < bytes.size() ? digits[(v >> 6) & 63] : '=';
+        out += '=';
+    }
+    return out;
+}
+
+// The monitor's thread: what the device played, every 20 ms, made 16 kHz (the mean of each three samples) and written
+// out while there is sound; silence longer than a second is not written (QuickAI takes what is not written as silence).
+void monitor_loop() {
+    std::vector<float> got;
+    std::vector<unsigned char> bytes;
+    int quiet_ms = 1000000;
+    float carry[2];
+    int carried = 0;
+    while (!monitor.quitting.load()) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        got.clear();
+        ma_uint32 left = ma_pcm_rb_available_read(&monitor.ring);
+        while (left > 0) {
+            ma_uint32 n = left;
+            void * buffer = nullptr;
+            if (ma_pcm_rb_acquire_read(&monitor.ring, &n, &buffer) != MA_SUCCESS || n == 0) {
+                break;
+            }
+            const float * f = static_cast<const float *>(buffer);
+            got.insert(got.end(), f, f + n);
+            ma_pcm_rb_commit_read(&monitor.ring, n);
+            left -= n;
+        }
+        if (!monitor.on.load()) {
+            carried = 0;
+            quiet_ms = 1000000;
+            continue;
+        }
+        if (got.empty()) {
+            continue;
+        }
+        bool sound = false;
+        for (float x : got) {
+            if (x > 1e-4f || x < -1e-4f) {
+                sound = true;
+                break;
+            }
+        }
+        quiet_ms = sound ? 0 : quiet_ms + static_cast<int>(got.size() * 1000 / RATE);
+        // the samples left over from the last time (not a whole three) come first
+        std::vector<float> all(carry, carry + carried);
+        all.insert(all.end(), got.begin(), got.end());
+        const size_t whole = all.size() / 3 * 3;
+        carried = static_cast<int>(all.size() - whole);
+        for (int k = 0; k < carried; ++k) {
+            carry[k] = all[whole + k];
+        }
+        if (quiet_ms > 1000) {
+            continue;
+        }
+        bytes.clear();
+        for (size_t i = 0; i < whole; i += 3) {
+            const float m = (all[i] + all[i + 1] + all[i + 2]) / 3.0f;
+            const int v = static_cast<int>(std::lround(std::max(-1.0f, std::min(1.0f, m)) * 32767.0f));
+            bytes.push_back(static_cast<unsigned char>(v & 0xff));
+            bytes.push_back(static_cast<unsigned char>((v >> 8) & 0xff));
+        }
+        if (!bytes.empty()) {
+            say("{\"played\":\"" + base64(bytes) + "\"}");
+        }
+    }
 }
 
 bool start_sound(bool silent, std::string & error) {
@@ -1395,8 +1509,14 @@ int main(int argc, char ** argv) {
 
     std::thread maker(make_loop);
     std::thread playing;
+    std::thread monitoring;
     if (player.sound) {
         playing = std::thread(play_loop);
+        // a second of what is played, for `monitor on`
+        monitor.has_ring = ma_pcm_rb_init(ma_format_f32, 1, RATE, nullptr, nullptr, &monitor.ring) == MA_SUCCESS;
+        if (monitor.has_ring) {
+            monitoring = std::thread(monitor_loop);
+        }
     }
 
     std::string line;
@@ -1414,6 +1534,12 @@ int main(int argc, char ** argv) {
         }
         if (line == "stop") {
             stop_all("{\"stopped\":true}");
+            continue;
+        }
+        if (line == "monitor\ton" || line == "monitor\toff") {
+            const bool on = line == "monitor\ton" && player.sound && monitor.has_ring;
+            monitor.on = on;
+            say(std::string("{\"monitor\":") + (on ? "true" : "false") + "}");
             continue;
         }
         const std::vector<std::string> f = fields(line, 4);
@@ -1508,8 +1634,15 @@ int main(int argc, char ** argv) {
     if (playing.joinable()) {
         playing.join();
     }
+    monitor.quitting = true;
+    if (monitoring.joinable()) {
+        monitoring.join();
+    }
     if (player.sound) {
         ma_device_uninit(&player.device);
+        if (monitor.has_ring) {
+            ma_pcm_rb_uninit(&monitor.ring);
+        }
         ma_pcm_rb_uninit(&player.ring);
         ma_context_uninit(&player.context);
     }

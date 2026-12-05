@@ -2,7 +2,7 @@
 """Smoke test of a built quickai-voice, with no sound (--no-sound plays at real speed into nothing): it starts, loads a
 Kokoro voice, says two sentences in order, the second made while the first is heard, plays a sound file, ends what it
 says at a stop, answers a request it does not know, a speaker the voice lacks and a file that is not there with an error
-and goes on, and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
+and goes on, says what it plays while asked to (`monitor on`), and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
 model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
 request. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
 stretches (and says where it ended), stays quiet on silence, and scores a recording.
@@ -15,6 +15,7 @@ model.int8.onnx, tokens.txt and test_wavs/en.wav), else Omnilingual ASR 300M in 
 models/ the same way; the wake word's model is QUICKAI_WAKE_MODEL (a folder of sherpa-onnx's
 kws-zipformer-gigaspeech-3.3M), else that model (18 MB), downloaded once into models/ the same way."""
 
+import base64
 import hashlib
 import io
 import json
@@ -356,6 +357,34 @@ def main():
     _, e = voice.next()
     _, f = voice.next()
     assert e == {"id": 7, "began": True} and f == {"id": 7, "ended": True}, (e, f)
+
+    # what the device plays is said too (`monitor on`, for QuickAI's echo cancellation): 16 kHz 16-bit samples as base64
+    # every 20 ms while there is sound, the sentence in them; nothing after `monitor off`
+    voice.send("monitor\ton")
+    _, e = voice.next()
+    assert e == {"monitor": True}, e
+    voice.send("say\t8\t3\t1.0\tWhat is played is said.")
+    played, said = [], []
+    while not any(x.get("ended") for x in said):
+        at, x = voice.next()
+        if "played" in x:
+            played.append((at, base64.b64decode(x["played"])))
+        else:
+            said.append(x)
+    assert said == [{"id": 8, "began": True}, {"id": 8, "ended": True}], said
+    samples = [s for _, b in played for s in struct.unpack(f"<{len(b) // 2}h", b)]
+    loud = [i for i, s in enumerate(samples) if abs(s) > 300]
+    assert loud and (loud[-1] - loud[0]) / 16000 > 0.8, f"the sentence is not in what was played ({len(samples)})"
+    gaps = [b[0] - a[0] for a, b in zip(played, played[1:])]
+    assert gaps and max(gaps) < 0.2, max(gaps)
+    voice.send("monitor\toff")
+    while True:
+        _, e = voice.next()
+        if "played" not in e:
+            break
+    assert e == {"monitor": False}, e
+    print(f"monitor: {len(played)} lines, {len(samples) / 16000:.2f} s of what was played, the sentence "
+          f"{(loud[-1] - loud[0]) / 16000:.2f} s of it")
 
     voice.proc.stdin.close()
     assert voice.proc.wait(timeout=30) == 0

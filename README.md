@@ -62,7 +62,12 @@ answer a line of JSON:
    is heard in its turn as a sentence is, with the same answers (QuickAI plays what a speech server made with it).
 5. `stop` drops what waits and stops what is heard: each id given and not yet ended is answered
    `{"id":7,"ended":true,"stopped":true}`, then `{"stopped":true}`.
-6. `quit`, or the end of its input, ends it. A line it does not know is answered `{"error":"not a request: …"}` and it
+6. `monitor<TAB>on` (0.4.0 and later): what the sound device plays is written out too, for QuickAI to take its own voice
+   out of what its microphone hears (echo cancellation): every 20 ms while there is sound, and for a second after it,
+   `{"played":"<base64>"}`, the sound as 16-bit little-endian samples at 16 kHz, mono (the mean of each three samples of
+   the 48 kHz the device plays), silence included; nothing while it has been silent longer than that. Answer:
+   `{"monitor":true}`, or `{"monitor":false}` without a sound device. `monitor<TAB>off` ends it (`{"monitor":false}`).
+7. `quit`, or the end of its input, ends it. A line it does not know is answered `{"error":"not a request: …"}` and it
    goes on; a `play` it cannot read ends it, since what follows cannot be told from requests.
 
 ## Hearing
