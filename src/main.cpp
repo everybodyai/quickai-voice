@@ -1231,6 +1231,8 @@ bool read_samples(std::vector<float> & samples, long count) {
 //                       keyword heard, `at` the seconds of the stretch it had been given then (the word ended
 //                       a little before)
 //   end       the stretch ended: what is left is heard -> {"ended":true}
+//   spell <samples>, then the samples: what the model hears in them, as text and as its tokens (QuickAI learns how a
+//                       person says the word) -> {"spelt":"SABASTIAN","tokens":["▁SA","B","AS","T","IAN"]}
 //   score <samples>, then the samples: the highest threshold at which a recording wakes it -> {"score":0.45}, 0 when
 //             none (Settings' Try it)
 //   quit, or the end of the input, ends it.
@@ -1301,6 +1303,57 @@ int wake(const std::string & encoder, const std::string & decoder, const std::st
     }
     say(std::string("{\"ready\":true,\"version\":") + json(QUICKAI_VOICE_VERSION) + ",\"sherpa_onnx\":" +
         json(SherpaOnnxGetVersionStr()) + "}");
+
+    // `spell`: the same model as a recognizer, made the first time it is asked (QuickAI learns how a person says the
+    // word from the tokens the model hears in their recordings)
+    const SherpaOnnxOnlineRecognizer * recognizer = nullptr;
+    auto spell = [&](const std::vector<float> & heard, long n) -> std::string {
+        if (!recognizer) {
+            SherpaOnnxOnlineRecognizerConfig rc;
+            memset(&rc, 0, sizeof rc);
+            rc.feat_config.sample_rate = HEARD_RATE;
+            rc.feat_config.feature_dim = 80;
+            rc.model_config.transducer.encoder = encoder.c_str();
+            rc.model_config.transducer.decoder = decoder.c_str();
+            rc.model_config.transducer.joiner = joiner.c_str();
+            rc.model_config.tokens = tokens.c_str();
+            rc.model_config.num_threads = threads;
+            rc.model_config.provider = "cpu";
+            rc.decoding_method = "modified_beam_search";
+            rc.max_active_paths = 4;
+            recognizer = SherpaOnnxCreateOnlineRecognizer(&rc);
+            if (!recognizer) {
+                return "{\"error\":\"the model could not be loaded to spell with\"}";
+            }
+        }
+        const SherpaOnnxOnlineStream * st = SherpaOnnxCreateOnlineStream(recognizer);
+        if (!st) {
+            return "{\"error\":\"spell: no stream\"}";
+        }
+        SherpaOnnxOnlineStreamAcceptWaveform(st, HEARD_RATE, heard.data(), static_cast<int32_t>(n));
+        std::vector<float> tail(HEARD_RATE / 2, 0.0f);
+        SherpaOnnxOnlineStreamAcceptWaveform(st, HEARD_RATE, tail.data(), static_cast<int32_t>(tail.size()));
+        SherpaOnnxOnlineStreamInputFinished(st);
+        while (SherpaOnnxIsOnlineStreamReady(recognizer, st)) {
+            SherpaOnnxDecodeOnlineStream(recognizer, st);
+        }
+        const SherpaOnnxOnlineRecognizerResult * r = SherpaOnnxGetOnlineStreamResult(recognizer, st);
+        std::string out = "{\"spelt\":" + json(r && r->text ? r->text : "") + ",\"tokens\":[";
+        for (int32_t i = 0; r && i < r->count; ++i) {
+            // a token that begins a word begins with a space here, and with ▁ in tokens.txt
+            std::string t = r->tokens_arr[i];
+            if (!t.empty() && t[0] == ' ') {
+                t = "\xe2\x96\x81" + t.substr(1);
+            }
+            out += (i ? "," : "") + json(t);
+        }
+        out += "]}";
+        if (r) {
+            SherpaOnnxDestroyOnlineRecognizerResult(r);
+        }
+        SherpaOnnxDestroyOnlineStream(st);
+        return out;
+    };
 
     const SherpaOnnxOnlineStream * stream = nullptr;
     long fed = 0;
@@ -1380,6 +1433,15 @@ int wake(const std::string & encoder, const std::string & decoder, const std::st
             }
             finish();
             say("{\"ended\":true}");
+        } else if (v == "spell") {
+            if (!integer(arg, n) || n < 0 || n > MOST_PIECE) {
+                say("{\"error\":\"spell: too many samples\"}");
+                break;
+            }
+            if (!read_samples(samples, static_cast<long>(n))) {
+                break;
+            }
+            say(spell(samples, static_cast<long>(n)));
         } else if (v == "score") {
             if (!integer(arg, n) || n < 0 || n > MOST_PIECE) {
                 say("{\"error\":\"score: too many samples\"}");
@@ -1434,6 +1496,9 @@ int wake(const std::string & encoder, const std::string & decoder, const std::st
         }
     }
     finish();
+    if (recognizer) {
+        SherpaOnnxDestroyOnlineRecognizer(recognizer);
+    }
     SherpaOnnxDestroyKeywordSpotter(s.kws);
     return 0;
 }

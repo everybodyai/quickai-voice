@@ -5,7 +5,7 @@ says at a stop, answers a request it does not know, a speaker the voice lacks an
 and goes on, says what it plays while asked to (`monitor on`), and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
 model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
 request. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
-stretches (and says where it ended), stays quiet on silence, and scores a recording.
+stretches (and says where it ended), stays quiet on silence, scores a recording, and spells one (what the model hears).
 
     tests/smoke.py <program> [<voice folder>]
 
@@ -229,6 +229,14 @@ def waking(program):
     assert 0.0 < said["score"] <= 0.95, said
     assert ask("score 16000", quiet) == {"score": 0}, "silence scores nothing"
     print(f"waking: the recording scores {said['score']:.2f}")
+    # spell: what the model hears, as text and its own tokens (the recording says "... a lovely child ...")
+    said = ask(f"spell {count}", samples)
+    assert "LOVELY CHILD" in said["spelt"], said
+    assert said["tokens"] and all(t.strip() == t for t in said["tokens"]), said
+    assert "▁LOVE" in said["tokens"], said
+    # silence gives a short word at most (the model says "AND" for pure zeros): QuickAI keeps only spellings close to its word
+    assert len(ask("spell 16000", quiet)["tokens"]) <= 1, "silence spells a short word at most"
+    print(f"waking: spelt {len(said['tokens'])} tokens")
     send("quit")
     assert proc.wait(timeout=30) == 0
 

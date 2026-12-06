@@ -112,7 +112,11 @@ unless given.
    `{"ended":true}`.
 6. `score <samples>` and then the samples: the highest threshold, in steps of 0.05, at which the recording wakes it,
    `{"score":0.45}`, or 0 when none does (QuickAI's Try it).
-7. `quit`, or the end of its input, ends it.
+7. `spell <samples>` and then the samples: what the model hears in them, as text and as its own tokens,
+   `{"spelt":"SABASTIAN","tokens":["▁SA","B","AS","T","IAN"]}` (since 0.5.0). The same model decodes the recording as
+   speech recognition would; QuickAI learns from a person's recordings of the word how the model hears them say it,
+   and listens for those spellings too.
+8. `quit`, or the end of its input, ends it.
 
 The model QuickAI uses is sherpa-onnx's
 [`sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`](https://github.com/k2-fsa/sherpa-onnx/releases/tag/kws-models)
