@@ -20,36 +20,55 @@ SHERPA_ONNX_WINDOWS=sherpa-onnx-v$SHERPA_ONNX_VERSION-win-x64-shared-MT-Release
 SHERPA_ONNX_WINDOWS_SHA256=6dffdc715a4465b989446a6105265d2cb345e7101591a17d35534b6758f6e8df
 SHERPA_ONNX_MACOS=sherpa-onnx-v$SHERPA_ONNX_VERSION-osx-universal2-shared
 SHERPA_ONNX_MACOS_SHA256=2249f97f10df7d828af1b0d10e3d1eeaa2198b60b9a999a7ed853c150181ccfd
+# Android: its libraries for each ABI (jniLibs/<abi>/libsherpa-onnx-c-api.so and libonnxruntime.so, the C++ runtime
+# linked into each), and no headers: the C API's header is taken from the release's source, pinned too.
+SHERPA_ONNX_ANDROID=sherpa-onnx-v$SHERPA_ONNX_VERSION-android
+SHERPA_ONNX_ANDROID_SHA256=2ff63469a71cb6009aa2e3ed5f4a670f8abdcbe4bb9ffd23776afc792a6b4f44
+SHERPA_ONNX_C_API_H="https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v$SHERPA_ONNX_VERSION/sherpa-onnx/c-api/c-api.h"
+SHERPA_ONNX_C_API_H_SHA256=2a1b95084be8fd1deb3228fcad2fd3f7f0258b64582f7402281ec174c7b7f4ce
 
 sha256_of() {
     if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi
 }
 
-# fetch_sherpa linux|windows|macos: sherpa-onnx's build for that system, downloaded once into build/.cache, checked
-# against its pin and unpacked; prints the folder it is in.
+# fetch_pinned <url> <file> <sha256>: the file downloaded once into build/.cache and checked against its pin.
+fetch_pinned() {
+    local file="$CACHE_DIR/$2" got
+    if [ ! -f "$file" ] || [ "$(sha256_of "$file")" != "$3" ]; then
+        echo "==> downloading $2" >&2
+        curl -fL --retry 3 -s -o "$file.part" "$1"
+        mv "$file.part" "$file"
+    fi
+    got="$(sha256_of "$file")"
+    if [ "$got" != "$3" ]; then
+        echo "error: $2 is not the pinned file (sha256 $got)" >&2
+        return 1
+    fi
+}
+
+# fetch_sherpa linux|windows|macos|android: sherpa-onnx's build for that system, downloaded once into build/.cache,
+# checked against its pin and unpacked; prints the folder it is in (for android: jniLibs/<abi>/ and include/).
 fetch_sherpa() {
     local name sum
     case "$1" in
         linux) name=$SHERPA_ONNX_LINUX sum=$SHERPA_ONNX_LINUX_SHA256 ;;
         windows) name=$SHERPA_ONNX_WINDOWS sum=$SHERPA_ONNX_WINDOWS_SHA256 ;;
         macos) name=$SHERPA_ONNX_MACOS sum=$SHERPA_ONNX_MACOS_SHA256 ;;
+        android) name=$SHERPA_ONNX_ANDROID sum=$SHERPA_ONNX_ANDROID_SHA256 ;;
         *) echo "fetch_sherpa: no system $1" >&2; return 1 ;;
     esac
-    local archive="$CACHE_DIR/$name.tar.bz2"
     if [ ! -f "$CACHE_DIR/$name/include/sherpa-onnx/c-api/c-api.h" ]; then
-        if [ ! -f "$archive" ] || [ "$(sha256_of "$archive")" != "$sum" ]; then
-            echo "==> downloading $name.tar.bz2" >&2
-            curl -fL --retry 3 -s -o "$archive.part" "$SHERPA_ONNX_RELEASE/$name.tar.bz2"
-            mv "$archive.part" "$archive"
-        fi
-        local got
-        got="$(sha256_of "$archive")"
-        if [ "$got" != "$sum" ]; then
-            echo "error: $name.tar.bz2 is not the pinned build (sha256 $got)" >&2
-            return 1
-        fi
+        fetch_pinned "$SHERPA_ONNX_RELEASE/$name.tar.bz2" "$name.tar.bz2" "$sum"
         rm -rf "${CACHE_DIR:?}/$name"
-        tar -C "$CACHE_DIR" -xjf "$archive"
+        if [ "$1" = android ]; then
+            # its archive has no folder of its own, and no header
+            fetch_pinned "$SHERPA_ONNX_C_API_H" "c-api-v$SHERPA_ONNX_VERSION.h" "$SHERPA_ONNX_C_API_H_SHA256"
+            mkdir -p "$CACHE_DIR/$name/include/sherpa-onnx/c-api"
+            tar -C "$CACHE_DIR/$name" -xjf "$CACHE_DIR/$name.tar.bz2"
+            cp "$CACHE_DIR/c-api-v$SHERPA_ONNX_VERSION.h" "$CACHE_DIR/$name/include/sherpa-onnx/c-api/c-api.h"
+        else
+            tar -C "$CACHE_DIR" -xjf "$CACHE_DIR/$name.tar.bz2"
+        fi
     fi
     echo "$CACHE_DIR/$name"
 }

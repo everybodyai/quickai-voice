@@ -23,7 +23,7 @@ its own licence) and this program when it is first needed; the packages of Quick
 | The program | [`src/main.cpp`](src/main.cpp) |
 | sherpa-onnx | its own prebuilt shared libraries, release v1.13.8, downloaded and pinned by [`build/common.sh`](build/common.sh) |
 | miniaudio | [`src/third_party/miniaudio.h`](src/third_party/miniaudio.h), v0.11.25 |
-| The builds | [`build/`](build): `linux.sh` (in Docker), `windows.sh` (MSVC), `macos.sh` (on a Mac), `local.sh` |
+| The builds | [`build/`](build): `linux.sh` (in Docker), `windows.sh` (MSVC), `macos.sh` (on a Mac), `android.sh` (NDK), `local.sh` |
 | The test | [`tests/smoke.py`](tests/smoke.py) |
 | Releases | [`.github/workflows/release.yml`](.github/workflows/release.yml) |
 
@@ -145,6 +145,7 @@ names, words of code); 1.13.8 lets espeak-ng say them.
 | `quickai-voice-<version>-linux-x86_64.tar.gz` | `quickai-voice` and sherpa-onnx's `libsherpa-onnx-c-api.so` and `libonnxruntime.so` beside it; glibc 2.29 or newer |
 | `quickai-voice-<version>-windows-x86_64.zip` | `quickai-voice.exe` and `sherpa-onnx-c-api.dll`, `onnxruntime.dll`, `onnxruntime_providers_shared.dll`; all with the C++ runtime linked in (sherpa-onnx's MT build), so nothing is installed beside them |
 | `quickai-voice-<version>-macos-universal.tar.gz` | `quickai-voice` for Apple silicon and Intel and sherpa-onnx's universal libraries, macOS 13.3 or newer |
+| `quickai-voice-<version>-android.tar.gz` | `arm64-v8a/` and `x86_64/`: `quickai-voice` and sherpa-onnx's own Android `libsherpa-onnx-c-api.so` and `libonnxruntime.so` beside it (found there: RUNPATH `$ORIGIN`), Android 9 (API 28) or newer; the C++ runtime linked into each (no `libc++_shared.so`), sound through AAudio. Built by hand for QuickAI for Android, which packs them as native libraries of its app; not a release package |
 
 Each also has `LICENSE`, `LICENSE-sherpa-onnx`, `NOTICE-espeak-ng.txt`, `LICENSE-onnxruntime`,
 `ThirdPartyNotices-onnxruntime.txt`, `LICENSE-miniaudio` and `README.txt`.
@@ -154,6 +155,7 @@ build/linux.sh                       # Docker: Ubuntu 20.04
 build/windows.sh                     # Git Bash on Windows, with Visual Studio's C++ tools, cmake and 7-Zip
 build/macos.sh                       # on a Mac with the Xcode Command Line Tools and cmake
 build/local.sh                       # this computer's cmake and compiler, for development: build/out/local/
+build/android.sh                     # the Android NDK (ANDROID_NDK_HOME or the newest in ~/Android/Sdk/ndk): build/out/android/<abi>/
 tests/smoke.py <program> [<voice>]   # downloads Kokoro v1.0 and Omnilingual ASR in 8 bits into models/ once
 ```
 

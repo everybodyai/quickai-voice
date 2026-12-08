@@ -19,6 +19,12 @@ if (NOT EXISTS "${SHERPA_ONNX_DIR}/include/sherpa-onnx/c-api/c-api.h")
     message(FATAL_ERROR "SHERPA_ONNX_DIR (${SHERPA_ONNX_DIR}) is not an unpacked release of sherpa-onnx")
 endif()
 add_library(sherpa_onnx_c_api SHARED IMPORTED)
+if (ANDROID)
+    # sherpa-onnx's Android release: a folder of libraries for each ABI (build/android.sh)
+    set(SHERPA_ONNX_LIB "${SHERPA_ONNX_DIR}/jniLibs/${ANDROID_ABI}")
+else()
+    set(SHERPA_ONNX_LIB "${SHERPA_ONNX_DIR}/lib")
+endif()
 if (WIN32)
     set_target_properties(sherpa_onnx_c_api PROPERTIES
         IMPORTED_LOCATION "${SHERPA_ONNX_DIR}/lib/sherpa-onnx-c-api.dll"
@@ -26,7 +32,7 @@ if (WIN32)
 elseif (APPLE)
     set_target_properties(sherpa_onnx_c_api PROPERTIES IMPORTED_LOCATION "${SHERPA_ONNX_DIR}/lib/libsherpa-onnx-c-api.dylib")
 else()
-    set_target_properties(sherpa_onnx_c_api PROPERTIES IMPORTED_LOCATION "${SHERPA_ONNX_DIR}/lib/libsherpa-onnx-c-api.so")
+    set_target_properties(sherpa_onnx_c_api PROPERTIES IMPORTED_LOCATION "${SHERPA_ONNX_LIB}/libsherpa-onnx-c-api.so")
 endif()
 set_target_properties(sherpa_onnx_c_api PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${SHERPA_ONNX_DIR}/include")
 
@@ -42,7 +48,19 @@ if (APPLE)
 elseif (UNIX)
     target_link_libraries(quickai-voice PRIVATE m)
     # libsherpa-onnx-c-api.so finds libonnxruntime.so beside itself; the linker is told where that is too
-    target_link_options(quickai-voice PRIVATE "-Wl,-rpath-link,${SHERPA_ONNX_DIR}/lib")
+    target_link_options(quickai-voice PRIVATE "-Wl,-rpath-link,${SHERPA_ONNX_LIB}")
+endif()
+if (ANDROID)
+    # Android's libsherpa-onnx-c-api.so has no RUNPATH, and Android's linker looks for a library's libraries only where
+    # that library says: the program needs libonnxruntime.so itself, so that it is found beside the program first.
+    # miniaudio opens AAudio (libaaudio.so), or OpenSL ES where that fails, when it starts: nothing to link for them.
+    target_link_libraries(quickai-voice PRIVATE
+        -Wl,--push-state,--no-as-needed "${SHERPA_ONNX_LIB}/libonnxruntime.so" -Wl,--pop-state)
+    # CMake gives Android no RPATH (Platform/Android.cmake), but Android's linker reads $ORIGIN (API 24 on), as below
+    foreach (_lang C CXX)
+        set(CMAKE_EXECUTABLE_RUNTIME_${_lang}_FLAG "-Wl,-rpath,")
+        set(CMAKE_EXECUTABLE_RUNTIME_${_lang}_FLAG_SEP ":")
+    endforeach()
 endif()
 
 # The libraries are beside the program in every package, and found there, and nowhere else (not in the build's folders)
