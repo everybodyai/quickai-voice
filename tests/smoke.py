@@ -34,7 +34,7 @@ import wave
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_NAME = "kokoro-int8-multi-lang-v1_0"
 MODEL_URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{MODEL_NAME}.tar.bz2"
-MODEL_SHA256 = "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"
+MODEL_SHA256 = "986f8279096a8feeba7debbb229c9d878cb52caed46ad53279b2a0557bf121d7"
 HEAR_NAME = "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12"
 HEAR_URL = f"https://huggingface.co/csukuangfj/{HEAR_NAME}/resolve/6abf1ece20cd2308bdb7d13cd78ec1c44fa4c094/"
 HEAR_FILES = {

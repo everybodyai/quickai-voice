@@ -18,7 +18,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
+          key: kokoro-int8-986f8279-omnilingual-300m-6abf1ece
       - name: Build (Ubuntu 20.04 in Docker)
         run: build/linux.sh
       - name: Smoke test
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
+          key: kokoro-int8-986f8279-omnilingual-300m-6abf1ece
       - name: Build (MSVC)
         shell: bash
         run: build/windows.sh
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-72c34723-omnilingual-300m-6abf1ece
+          key: kokoro-int8-986f8279-omnilingual-300m-6abf1ece
       - name: Build (Apple silicon and Intel, one program)
         run: build/macos.sh
       - name: Smoke test
