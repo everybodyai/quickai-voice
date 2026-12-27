@@ -6,10 +6,11 @@ sound device through [miniaudio](https://miniaud.io). It makes each sentence int
 when a sentence begins to be heard and when it has been, and stops at once when told. It opens the voice's files and the
 sound device, and connects to nothing.
 
-With `--hear`, it writes down what a person said instead, with Meta's
-[Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) model run by sherpa-onnx: 1600 languages,
-Malayalam, Telugu and Kannada among them, which whisper writes poorly (QuickAI uses
-[quickai-whisper](https://github.com/everybodyai/quickai-whisper) for the others). It then opens the model's files and no
+With `--hear`, it writes down what a person said instead, with Meta's [Omnilingual
+ASR](https://github.com/facebookresearch/omnilingual-asr) model run by sherpa-onnx: 1600 languages, Malayalam, Telugu
+and Kannada among them, which whisper writes poorly; or (0.6.0 and later) with a Parakeet model, for 25 languages of
+Europe, which it writes more accurately and quicker than whisper does. QuickAI uses
+[quickai-whisper](https://github.com/everybodyai/quickai-whisper) for the others. It then opens the model's files and no
 sound device.
 
 With `--wake`, it listens for a wake word in the stretches of sound QuickAI gives it, with a small keyword-spotting model
@@ -32,6 +33,7 @@ its own licence) and this program when it is first needed; the packages of Quick
 ```
 quickai-voice [--threads N] [--verbose] [--no-sound]
 quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
+quickai-voice --hear --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
 quickai-voice --wake --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
 quickai-voice --version
 ```
@@ -85,10 +87,18 @@ either the same way:
 4. `quit`, or the end of its input, ends it. A line that is not a request ends it too, since what follows it cannot be
    told from samples.
 
-The model is sherpa-onnx's 8-bit export of Omnilingual ASR 300M CTC
-([`sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12`](https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12),
-`model.int8.onnx` and `tokens.txt`, 365 MB, Apache-2.0). It writes in the language's own script, without capitals or
-punctuation; a 3-second sentence takes about 0.2 s on a desktop processor.
+The model is one of two kinds:
+
+- `--model`: Omnilingual ASR, one file. It is sherpa-onnx's 8-bit export of Omnilingual ASR 300M CTC
+  ([`sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12`](https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12),
+  `model.int8.onnx` and `tokens.txt`, 365 MB, Apache-2.0). It writes in the language's own script, without capitals or
+  punctuation; a 3-second sentence takes about 0.2 s on a desktop processor.
+- `--encoder`, `--decoder` and `--joiner` (0.6.0 and later): a transducer of NVIDIA NeMo's. It is sherpa-onnx's 8-bit
+  export of Moondream's Parakeet Ultra, trained further from NVIDIA's Parakeet TDT 0.6B v3
+  ([`sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8`](https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8),
+  `encoder.int8.onnx`, `decoder.int8.onnx`, `joiner.int8.onnx` and `tokens.txt`, 672 MB, CC-BY-4.0). It writes 25
+  languages of Europe with capitals and punctuation, and nothing for silence; an 11-second recording takes about 0.3 s on
+  a desktop processor, and the model about 1 GB of memory.
 
 ## The wake word
 

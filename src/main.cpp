@@ -1,6 +1,6 @@
 // quickai-voice: answers read aloud for QuickAI, with a voice of sherpa-onnx (Kokoro, Kitten, Matcha or VITS; espeak-ng
 // says the words a voice's lexicon lacks), and, with --hear, what a person said written down by a speech model of
-// sherpa-onnx (Omnilingual ASR, for the languages whisper writes poorly).
+// sherpa-onnx (Omnilingual ASR, for the languages whisper writes poorly; Parakeet, for the languages of Europe).
 //
 // QuickAI starts it and keeps it running while answers are read: a voice is loaded once, and each sentence is a request
 // on its input, made into sound one ahead of what plays and played on this computer's sound device. Its output says, in
@@ -9,6 +9,7 @@
 //
 //   quickai-voice [--threads N] [--verbose] [--no-sound]
 //   quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]
+//   quickai-voice --hear --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt> [...]
 //   quickai-voice --version
 //
 // --hear speaks quickai-whisper's protocol (README.md), and opens no sound device:
@@ -36,6 +37,7 @@
 #include <chrono>
 #include <cmath>
 #include <condition_variable>
+#include <cctype>
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -974,6 +976,8 @@ int usage(int code) {
           "\n"
           "  quickai-voice [--threads N] [--verbose] [--no-sound]\n"
           "  quickai-voice --hear --model <model.onnx> --tokens <tokens.txt> [--threads N] [--verbose]\n"
+          "  quickai-voice --hear --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt>\n"
+          "                [--threads N] [--verbose]\n"
           "  quickai-voice --wake --encoder <e.onnx> --decoder <d.onnx> --joiner <j.onnx> --tokens <tokens.txt>\n"
           "                [--threads N] [--verbose]\n"
           "  quickai-voice --version\n"
@@ -991,14 +995,35 @@ constexpr int HEARD_RATE = 16000;
 constexpr long SHORTEST = HEARD_RATE / 4;
 constexpr long MOST_SAMPLES = HEARD_RATE * 60L * 10;
 
-// Writes down what was said, a request at a time, with an Omnilingual ASR model (a CTC model of sherpa-onnx's, which
-// tells the language itself), as quickai-whisper does with a whisper model; 0 when its input ended.
-int hear(const std::string & model, const std::string & tokens) {
-    if (model.empty() || tokens.empty()) {
+// `text` without the "<unk>" a model writes for a letter its tokens do not have. Parakeet's have no "ς", which ends every
+// third word of Greek: at the end of a Greek word it is that letter.
+std::string without_unknown(std::string text) {
+    static const std::string unknown = "<unk>";
+    for (size_t at = 0; (at = text.find(unknown, at)) != std::string::npos;) {
+        text.erase(at, unknown.size());
+        const auto byte = [&](size_t i) { return static_cast<unsigned char>(text[i]); };
+        // the letters of Greek are two bytes in UTF-8, the first 0xCE or 0xCF
+        const bool greek = at >= 2 && (byte(at - 2) == 0xCE || byte(at - 2) == 0xCF);
+        const bool ends = at == text.size() || (byte(at) < 0x80 && !isalnum(byte(at)));
+        if (greek && ends) {
+            text.insert(at, "\xCF\x82");
+        }
+    }
+    return text;
+}
+
+// Writes down what was said, a request at a time, as quickai-whisper does with a whisper model; 0 when its input ended.
+// The model tells the language itself. It is an Omnilingual ASR model (`model`: a CTC model of sherpa-onnx's), or one of
+// NVIDIA NeMo's transducers (`encoder`, `decoder` and `joiner`: Parakeet TDT), one or the other.
+int hear(const std::string & model, const std::string & encoder, const std::string & decoder,
+         const std::string & joiner, const std::string & tokens) {
+    const bool transducer = !encoder.empty() && !decoder.empty() && !joiner.empty();
+    const bool some = !encoder.empty() || !decoder.empty() || !joiner.empty();
+    if (tokens.empty() || model.empty() != transducer || some != transducer) {
         return usage(2);
     }
-    for (const std::string * file : {&model, &tokens}) {
-        if (!file_exists(*file)) {
+    for (const std::string * file : {&model, &encoder, &decoder, &joiner, &tokens}) {
+        if (!file->empty() && !file_exists(*file)) {
             say("{\"ready\":false,\"error\":" + json("no file " + *file) + "}");
             return 1;
         }
@@ -1007,7 +1032,14 @@ int hear(const std::string & model, const std::string & tokens) {
     memset(&config, 0, sizeof config);
     config.feat_config.sample_rate = HEARD_RATE;
     config.feat_config.feature_dim = 80;
-    config.model_config.omnilingual.model = model.c_str();
+    if (transducer) {
+        config.model_config.transducer.encoder = encoder.c_str();
+        config.model_config.transducer.decoder = decoder.c_str();
+        config.model_config.transducer.joiner = joiner.c_str();
+        config.model_config.model_type = "nemo_transducer";
+    } else {
+        config.model_config.omnilingual.model = model.c_str();
+    }
     config.model_config.tokens = tokens.c_str();
     config.model_config.num_threads = threads;
     config.model_config.debug = verbose ? 1 : 0;
@@ -1016,7 +1048,7 @@ int hear(const std::string & model, const std::string & tokens) {
     const auto loading = std::chrono::steady_clock::now();
     const SherpaOnnxOfflineRecognizer * recognizer = SherpaOnnxCreateOfflineRecognizer(&config);
     if (!recognizer) {
-        say("{\"ready\":false,\"error\":" + json("the speech model could not be loaded: " + model) + "}");
+        say("{\"ready\":false,\"error\":" + json("the speech model could not be loaded: " + (transducer ? encoder : model)) + "}");
         return 1;
     }
     note("speech model loaded in %.2f s",
@@ -1067,7 +1099,7 @@ int hear(const std::string & model, const std::string & tokens) {
             SherpaOnnxDecodeOfflineStream(recognizer, stream);
             const SherpaOnnxOfflineRecognizerResult * result = SherpaOnnxGetOfflineStreamResult(stream);
             if (result && result->text) {
-                text = result->text;
+                text = without_unknown(result->text);
             }
             if (result) {
                 SherpaOnnxDestroyOfflineRecognizerResult(result);
@@ -1551,7 +1583,7 @@ int main(int argc, char ** argv) {
         }
     }
     if (hearing) {
-        return hear(model, tokens);
+        return hear(model, encoder, decoder, joiner, tokens);
     }
     if (waking) {
         // a wake word is listened for on one thread: it runs all the time, and must cost little

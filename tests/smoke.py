@@ -4,7 +4,7 @@ Kokoro voice, says two sentences in order, the second made while the first is he
 says at a stop, answers a request it does not know, a speaker the voice lacks and a file that is not there with an error
 and goes on, says what it plays while asked to (`monitor on`), and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
 model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
-request. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
+request; and the same with the Parakeet model, which also writes nothing for silence. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
 stretches (and says where it ended), stays quiet on silence, scores a recording, and spells one (what the model hears).
 
     tests/smoke.py <program> [<voice folder>]
@@ -12,7 +12,9 @@ stretches (and says where it ended), stays quiet on silence, scores a recording,
 The voice is QUICKAI_VOICE_MODEL or the second argument (a Kokoro folder of sherpa-onnx), else Kokoro v1.0 in 8 bits
 (132 MB), downloaded once into models/ (pinned by sha256); the speech model is QUICKAI_HEAR_MODEL (a folder with
 model.int8.onnx, tokens.txt and test_wavs/en.wav), else Omnilingual ASR 300M in 8 bits (365 MB), downloaded once into
-models/ the same way; the wake word's model is QUICKAI_WAKE_MODEL (a folder of sherpa-onnx's
+models/ the same way; the other is QUICKAI_PARAKEET_MODEL (a folder with encoder.int8.onnx, decoder.int8.onnx,
+joiner.int8.onnx and tokens.txt), else Parakeet Ultra in 8 bits (672 MB), downloaded once into models/ the same way; the
+wake word's model is QUICKAI_WAKE_MODEL (a folder of sherpa-onnx's
 kws-zipformer-gigaspeech-3.3M), else that model (18 MB), downloaded once into models/ the same way."""
 
 import base64
@@ -41,6 +43,14 @@ HEAR_FILES = {
     "model.int8.onnx": "e7c4e54ee4c4c47829cc6667d5d00ed8ea7bef1dcfeef0fce766f77752a2726c",
     "tokens.txt": "a7a044c52cb29cbe8b0dc1953e92cefd4ca16b0ed968177b6beab21f9a7d0b31",
     "test_wavs/en.wav": "148b936b43ce7c546a866e64da059f0458aee2d65e617f16e9d94f06e8d99ed6",
+}
+PARAKEET_NAME = "sherpa-onnx-nemo-parakeet-tdt-0.6b-ultra-int8"
+PARAKEET_URL = f"https://huggingface.co/csukuangfj/{PARAKEET_NAME}/resolve/4b0343cafa24552cee726dedd0c36d7aaf97d87d/"
+PARAKEET_FILES = {
+    "encoder.int8.onnx": "11c856ea0e80397aeff33bdb14ff80e7adf67d331da1797626a9c57b16aa1250",
+    "decoder.int8.onnx": "1fab98fe6c12aded87d2da66272cc9e148d0a0044ce3850a12fe56302ec4a922",
+    "joiner.int8.onnx": "8a71aaccfdba3d451775507a889afd2257d2e754463fd81095a8c8f290f924c2",
+    "tokens.txt": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
 }
 
 WAKE_NAME = "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01"
@@ -79,17 +89,26 @@ def sha256_of(path):
 
 
 def hear_dir():
-    path = os.environ.get("QUICKAI_HEAR_MODEL")
+    return files_dir("QUICKAI_HEAR_MODEL", HEAR_NAME, HEAR_URL, HEAR_FILES)
+
+
+def parakeet_dir():
+    return files_dir("QUICKAI_PARAKEET_MODEL", PARAKEET_NAME, PARAKEET_URL, PARAKEET_FILES)
+
+
+def files_dir(variable, folder, url, files):
+    """The folder `variable` names, else models/`folder` with `files`, each downloaded once and checked."""
+    path = os.environ.get(variable)
     if path:
         return path
-    path = os.path.join(ROOT, "models", HEAR_NAME)
-    for name, sha256 in HEAR_FILES.items():
+    path = os.path.join(ROOT, "models", folder)
+    for name, sha256 in files.items():
         file = os.path.join(path, name)
         if os.path.exists(file) and sha256_of(file) == sha256:
             continue
         os.makedirs(os.path.dirname(file), exist_ok=True)
-        print(f"downloading {HEAR_URL}{name}", file=sys.stderr)
-        urllib.request.urlretrieve(HEAR_URL + name, file + ".part")
+        print(f"downloading {url}{name}", file=sys.stderr)
+        urllib.request.urlretrieve(url + name, file + ".part")
         digest = sha256_of(file + ".part")
         if digest != sha256:
             sys.exit(f"{file} is not the pinned file (sha256 {digest})")
@@ -116,21 +135,38 @@ def samples_of(wav):
 
 def hearing(program):
     folder = hear_dir()
-    model, tokens = os.path.join(folder, "model.int8.onnx"), os.path.join(folder, "tokens.txt")
-    count, samples = samples_of(os.path.join(folder, "test_wavs", "en.wav"))
+    recording = samples_of(os.path.join(folder, "test_wavs", "en.wav"))
+    hearing_with(program, {"--model": os.path.join(folder, "model.int8.onnx"),
+                           "--tokens": os.path.join(folder, "tokens.txt")}, recording, str)
+    folder = parakeet_dir()
+    parts = {f"--{part}": os.path.join(folder, f"{part}.int8.onnx") for part in ("encoder", "decoder", "joiner")}
+    parts["--tokens"] = os.path.join(folder, "tokens.txt")
+    # Parakeet writes capitals and punctuation
+    hearing_with(program, parts, recording, lambda text: "".join(c for c in text.lower() if c not in ",.!?"))
+    # one kind of model or the other, and all the files of it
+    for wrong in ({**parts, "--model": parts["--encoder"]}, {k: v for k, v in parts.items() if k != "--joiner"}):
+        refused = subprocess.run([program, "--hear", *(a for pair in wrong.items() for a in pair)],
+                                 stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
+        assert refused.returncode == 2 and b"--joiner" in refused.stderr, refused
+
+
+def hearing_with(program, files, recording, plain):
+    """--hear with the model of `files` (each option and its file) writes down `recording`, as `plain` makes it."""
+    count, samples = recording
+    command = [program, "--hear", *(a for pair in files.items() for a in pair)]
 
     # a model that is not there is said, and it ends
-    missing = subprocess.run([program, "--hear", "--model", "/nowhere/model.onnx", "--tokens", tokens],
+    first = command[3]
+    missing = subprocess.run([*command[:3], "/nowhere/model.onnx", *command[4:]],
                              stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
     said = json.loads(missing.stdout.decode().splitlines()[0])
     assert missing.returncode == 1 and said.get("ready") is False and "/nowhere/model.onnx" in said["error"], said
 
-    proc = subprocess.Popen([program, "--hear", "--model", model, "--tokens", tokens],
-                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     started = time.time()
     hello = json.loads(proc.stdout.readline())
     assert hello.get("ready") is True and hello["version"] == open(os.path.join(ROOT, "VERSION")).read().strip(), hello
-    print(f"hearing: the speech model loaded in {time.time() - started:.2f} s")
+    print(f"hearing: {os.path.basename(first)} loaded in {time.time() - started:.2f} s")
 
     def ask(line, payload=b""):
         proc.stdin.write(line.encode() + b"\n" + payload)
@@ -138,7 +174,7 @@ def hearing(program):
         return json.loads(proc.stdout.readline())
 
     said = ask(f"transcribe 1 {count} auto", samples)
-    assert said["id"] == 1 and "ask not what your country can do for you" in said["text"], said
+    assert said["id"] == 1 and "ask not what your country can do for you" in plain(said["text"]), said
     assert said["language"] is None, said
     print(f"a {count / 16000:.1f} s recording written down in {said['ms']} ms: {said['text']}")
     said = ask(f"transcribe 2 {count} en", samples)
@@ -146,6 +182,9 @@ def hearing(program):
     # a click of the button: no words
     said = ask("transcribe 3 100 auto", samples[:400])
     assert said == {"id": 3, "text": "", "language": None, "ms": said["ms"]}, said
+    # silence: no words
+    said = ask("transcribe 4 32000 auto", bytes(4 * 32000))
+    assert said["id"] == 4 and not said["text"].strip(), said
     # a line that is not a request ends it: what follows cannot be told from samples
     said = ask("hello")
     assert said["id"] is None and "not a request" in said["error"], said
