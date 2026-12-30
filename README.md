@@ -55,7 +55,11 @@ answer a line of JSON:
 
    and, for any of them, `"rule_fsts"` and `"rule_fars"` (sherpa-onnx's rules for numbers and dates, Chinese ones in
    Kokoro v1.0). `data_dir` is the voice's `espeak-ng-data` folder: espeak-ng says the words the lexicon lacks, numbers
-   among them. Answer: `{"loaded":true,"speakers":54,"rate":24000}`, or `{"loaded":false,"error":"no file …"}`.
+   among them. Answer: `{"loaded":true,"speakers":54,"rate":24000}`, or `{"loaded":false,"error":"no file …"}`, and it
+   goes on (with the voice there was, if any): a file that is not there, espeak-ng's data missing, damaged or of another
+   version (its four files `phontab`, `phonindex`, `phondata` and `intonations` are checked first), a model that is none.
+   What only shows while it loads, such as files deleted meanwhile, can end the program instead: at once, with a code
+   that is not 0 and a line on the error output.
 3. `say<TAB><id><TAB><speaker><TAB><speed><TAB><text>`: a sentence, `id` a whole number QuickAI chooses, `speaker` the
    voice's speaker (0 for one that has one), `speed` 1.0 as usual (0.25 to 3). Answers `{"id":7,"began":true}` when its
    sound begins to be heard and `{"id":7,"ended":true}` when it all has been, or `{"id":7,"error":"…"}` and nothing

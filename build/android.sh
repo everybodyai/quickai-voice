@@ -14,12 +14,12 @@
 # default. The program is aligned for 16 KB memory pages, which newer phones use, as sherpa-onnx's libraries are.
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
-NDK="${ANDROID_NDK_HOME:-$(ls -d "$SDK"/ndk/* 2>/dev/null | sort -V | tail -1)}"
+NDK="${ANDROID_NDK_HOME:-$({ ls -d "$SDK"/ndk/* 2>/dev/null || true; } | sort -V | tail -1)}"
 if [ ! -f "$NDK/build/cmake/android.toolchain.cmake" ]; then
     echo "error: no Android NDK (set ANDROID_NDK_HOME)" >&2
     exit 1
 fi
-CMAKE_DIR="$(ls -d "$SDK"/cmake/* 2>/dev/null | sort -V | tail -1)"
+CMAKE_DIR="$({ ls -d "$SDK"/cmake/* 2>/dev/null || true; } | sort -V | tail -1)"
 if [ -x "$CMAKE_DIR/bin/cmake" ]; then
     CMAKE="$CMAKE_DIR/bin/cmake" NINJA="$CMAKE_DIR/bin/ninja"
 else

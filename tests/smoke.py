@@ -2,7 +2,8 @@
 """Smoke test of a built quickai-voice, with no sound (--no-sound plays at real speed into nothing): it starts, loads a
 Kokoro voice, says two sentences in order, the second made while the first is heard, plays a sound file, ends what it
 says at a stop, answers a request it does not know, a speaker the voice lacks and a file that is not there with an error
-and goes on, says what it plays while asked to (`monitor on`), and ends at the end of its input. Then, with --hear, it writes down a recording with the Omnilingual ASR
+and goes on, says what it plays while asked to (`monitor on`), and ends at the end of its input. With copies of the voice whose espeak-ng
+data is damaged, missing, or deleted while it is loaded, it answers or ends, and never hangs. Then, with --hear, it writes down a recording with the Omnilingual ASR
 model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
 request; and the same with the Parakeet model, which also writes nothing for silence. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
 stretches (and says where it ended), stays quiet on silence, scores a recording, and spells one (what the model hears).
@@ -24,10 +25,12 @@ import json
 import math
 import os
 import queue
+import shutil
 import struct
 import subprocess
 import sys
 import tarfile
+import tempfile
 import threading
 import time
 import urllib.request
@@ -133,6 +136,18 @@ def samples_of(wav):
     return count, struct.pack(f"<{count}f", *out)
 
 
+def not_ready_with_cut(command):
+    """A model cut short, in place of the first of `command` (its fourth part), is said too, and it ends."""
+    with tempfile.TemporaryDirectory(prefix="quickai-voice-", ignore_cleanup_errors=True) as scratch:
+        cut = os.path.join(scratch, "cut.onnx")
+        with open(command[3], "rb") as whole, open(cut, "wb") as f:
+            f.write(whole.read(5000))
+        tried = subprocess.run([*command[:3], cut, *command[4:]], stdin=subprocess.DEVNULL, capture_output=True,
+                               timeout=60)
+    lines = tried.stdout.decode().splitlines()
+    assert tried.returncode == 1 and lines and json.loads(lines[0]).get("ready") is False, tried
+
+
 def hearing(program):
     folder = hear_dir()
     recording = samples_of(os.path.join(folder, "test_wavs", "en.wav"))
@@ -161,6 +176,7 @@ def hearing_with(program, files, recording, plain):
                              stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
     said = json.loads(missing.stdout.decode().splitlines()[0])
     assert missing.returncode == 1 and said.get("ready") is False and "/nowhere/model.onnx" in said["error"], said
+    not_ready_with_cut(command)
 
     proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     started = time.time()
@@ -214,9 +230,10 @@ def wake_dir():
 def waking(program):
     folder = wake_dir()
     files = [os.path.join(folder, f"{part}-{WAKE_FILES}") for part in ("encoder", "decoder", "joiner")]
-    proc = subprocess.Popen([program, "--wake", "--encoder", files[0], "--decoder", files[1], "--joiner", files[2],
-                             "--tokens", os.path.join(folder, "tokens.txt")],
-                            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    command = [program, "--wake", "--encoder", files[0], "--decoder", files[1], "--joiner", files[2],
+               "--tokens", os.path.join(folder, "tokens.txt")]
+    not_ready_with_cut(command)
+    proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     hello = json.loads(proc.stdout.readline())
     assert hello.get("ready") is True and hello["version"] == open(os.path.join(ROOT, "VERSION")).read().strip(), hello
 
@@ -311,8 +328,9 @@ def tone(seconds=1.0, rate=16000):
 
 
 class Voice:
-    def __init__(self, program):
-        self.proc = subprocess.Popen([program, "--no-sound"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    def __init__(self, program, stderr=None):
+        self.proc = subprocess.Popen([program, "--no-sound"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=stderr)
         self.lines = queue.Queue()
         threading.Thread(target=self._read, daemon=True).start()
 
@@ -330,6 +348,147 @@ class Voice:
             return self.lines.get(timeout=timeout)
         except queue.Empty:
             sys.exit("no answer in time")
+
+
+# how long a load that cannot work may take to be answered, or to end the program
+SOON = 10
+
+
+def damaged(program, folder):
+    """Copies of the voice in `folder` with espeak-ng's data damaged, missing, or deleted while it is loaded: the program
+    answers or ends soon, and never hangs (espeak-ng calls exit() when it cannot read its data). `folder` itself is only
+    read. Every case is tried, then those that failed are said."""
+    wrong = []
+    with tempfile.TemporaryDirectory(prefix="quickai-voice-", ignore_cleanup_errors=True) as scratch:
+        copy = os.path.join(scratch, "voice")
+        data = os.path.join(copy, "espeak-ng-data")
+
+        def fresh():
+            shutil.rmtree(copy, ignore_errors=True)
+            shutil.copytree(folder, copy, dirs_exist_ok=True)
+
+        def case(name, trial):
+            with tempfile.TemporaryFile() as errors:
+                voice = Voice(program, stderr=errors)
+                try:
+                    assert voice.next()[1].get("ready") is True
+                    print(f"{name}: {trial(voice, errors)}")
+                except (AssertionError, OSError, subprocess.TimeoutExpired) as e:
+                    wrong.append(name)
+                    print(f"{name}: FAILED: {e}")
+                finally:
+                    # only the one started here, and only if it is still there
+                    if voice.proc.poll() is None:
+                        voice.proc.kill()
+                    voice.proc.wait()
+
+        def load(voice):
+            voice.send("load\t" + json.dumps(kokoro(copy)))
+            return time.time()
+
+        def answer(voice, seconds):
+            """The next answer, or None once the program has ended."""
+            try:
+                return voice.lines.get(timeout=seconds)[1]
+            except queue.Empty:
+                raise AssertionError(f"neither an answer nor an end within {seconds:.0f} s") from None
+
+        def ended_by_itself(voice, errors):
+            code = voice.proc.wait(timeout=SOON)
+            errors.seek(0)
+            said = errors.read().decode(errors="replace")
+            assert code != 0 and said.strip(), f"ended with {code}, saying {said!r}"
+            return code, said
+
+        loads = []
+
+        def refused_then_good(path, damage, end):
+            def trial(voice, _errors):
+                with open(path, "rb") as f:
+                    whole = f.read()
+                damage(path)
+                try:
+                    started = load(voice)
+                    said = answer(voice, SOON)
+                    took = time.time() - started
+                finally:
+                    # whole again, for the load below and for the next case
+                    with open(path, "wb") as f:
+                        f.write(whole)
+                assert said and said.get("loaded") is False and said["error"], said
+                assert not path.startswith(data) or os.path.basename(path) in said["error"], said
+                # it goes on: the same program loads the voice once it is whole again, and speaks
+                started = load(voice)
+                said = answer(voice, 60)
+                assert said and said.get("loaded") is True, said
+                loads.append(time.time() - started)
+                voice.send("say\t1\t3\t1.0\tA xylophonist.")
+                assert [answer(voice, 60) for _ in range(2)] == [{"id": 1, "began": True}, {"id": 1, "ended": True}]
+                end(voice)
+                assert voice.proc.wait(timeout=SOON) == 0
+                return f"refused in {took:.2f} s, then loaded whole in {loads[-1]:.2f} s"
+            return trial
+
+        def empty(path):
+            os.truncate(path, 0)
+
+        def half(path):
+            os.truncate(path, os.path.getsize(path) // 2)
+
+        def garbled(path):
+            with open(path, "r+b") as f:
+                f.write(b"\xa5" * 4)
+
+        def say_quit(voice):
+            voice.send("quit")
+
+        def close(voice):
+            voice.proc.stdin.close()
+
+        fresh()
+        for name, damage, end in (("phondata", empty, say_quit), ("phondata", os.remove, close),
+                                  ("phondata", garbled, close), ("phontab", half, close), ("phontab", garbled, close),
+                                  ("phonindex", half, close), ("intonations", empty, close)):
+            case(f"{name}, {damage.__name__}", refused_then_good(os.path.join(data, name), damage, end))
+        # and a model that is cut short, which onnxruntime throws an exception for
+        case("the model, half", refused_then_good(kokoro(copy)["model"], half, close))
+
+        # what is wrong cannot all be found before the load. espeak-ng takes a folder of this name in its data's place,
+        # finds nothing in it and calls exit(), each time: the program ends at once, and says so
+        def exit_called(voice, errors):
+            started = load(voice)
+            said = answer(voice, 60)
+            assert said is None, said
+            code, why = ended_by_itself(voice, errors)
+            # on Windows the library's exit() is its own, and only the library says why
+            assert os.name == "nt" or "a library ended the program" in why, why
+            return f"ended with {code} in {time.time() - started:.2f} s"
+
+        fresh()
+        os.mkdir(os.path.join(data, "espeak-ng-data"))
+        case("exit() called by espeak-ng", exit_called)
+
+        # the voice's folder deleted while it is loaded, at several moments: espeak-ng reads its data towards the end
+        def deleted(after):
+            def trial(voice, errors):
+                started = load(voice)
+                time.sleep(after)
+                shutil.rmtree(copy, ignore_errors=True)
+                said = answer(voice, after + SOON)
+                took = time.time() - started
+                if said is None:
+                    return f"ended with {ended_by_itself(voice, errors)[0]} in {took:.2f} s"
+                assert "loaded" in said, said
+                voice.proc.stdin.close()
+                assert voice.proc.wait(timeout=SOON) == 0
+                return f"answered in {took:.2f} s: {json.dumps(said)}"
+            return trial
+
+        usual = min(loads, default=1.2)
+        for part in (0.3, 0.6, 0.7, 0.8, 0.9):
+            fresh()
+            case(f"folder deleted {usual * part:.2f} s into the load", deleted(usual * part))
+    assert not wrong, f"a damaged voice: {', '.join(wrong)}"
 
 
 def main():
@@ -436,6 +595,7 @@ def main():
     voice.proc.stdin.close()
     assert voice.proc.wait(timeout=30) == 0
 
+    damaged(program, folder)
     hearing(program)
     waking(program)
     print("all well")

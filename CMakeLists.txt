@@ -42,6 +42,11 @@ add_executable(quickai-voice src/main.cpp src/miniaudio.c)
 target_include_directories(quickai-voice PRIVATE src/third_party)
 target_compile_definitions(quickai-voice PRIVATE QUICKAI_VOICE_VERSION="${QUICKAI_VOICE_VERSION}")
 target_link_libraries(quickai-voice PRIVATE sherpa_onnx_c_api Threads::Threads ${CMAKE_DL_LIBS})
+if (MSVC)
+    # onnxruntime's exceptions come through sherpa-onnx's C API (made_or_null): CMake's /EHsc takes it that no extern "C"
+    # function throws, and may leave the catch out
+    target_compile_options(quickai-voice PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/EHs> $<$<COMPILE_LANGUAGE:CXX>:/EHc->)
+endif()
 if (APPLE)
     # miniaudio's Core Audio
     target_link_libraries(quickai-voice PRIVATE "-framework CoreFoundation" "-framework CoreAudio" "-framework AudioToolbox")

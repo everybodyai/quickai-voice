@@ -44,6 +44,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <exception>
 #include <map>
 #include <mutex>
 #include <set>
@@ -330,6 +331,95 @@ bool file_exists(const std::string & path) {
     return true;
 }
 
+// the whole of a file, or false
+bool read_file(const std::string & path, std::vector<unsigned char> & out) {
+    FILE * f = fopen(path.c_str(), "rb");
+    if (!f) {
+        return false;
+    }
+    out.clear();
+    unsigned char part[1 << 16];
+    size_t got;
+    while ((got = fread(part, 1, sizeof part, f)) > 0) {
+        out.insert(out.end(), part, part + got);
+    }
+    fclose(f);
+    return true;
+}
+
+// Whether `tab` (phontab) and `index` (phonindex) hold together: a count of tables, then for each its count of phonemes,
+// the table it builds on (1 is the first, 0 none), two bytes, its name, and 16 bytes a phoneme, with where in phonindex
+// its program begins at the ninth. espeak-ng follows all of these without a look at how long the files are, and crashes,
+// or says other words, where one is cut short or damaged.
+bool phoneme_tables_whole(const std::vector<unsigned char> & tab, const std::vector<unsigned char> & index) {
+    constexpr size_t MOST_TABLES = 150, NAME = 32, PHONEME = 16;
+    if (tab.size() < 4 || tab[0] == 0 || tab[0] > MOST_TABLES) {
+        return false;
+    }
+    size_t at = 4;
+    for (size_t table = 0; table < tab[0]; ++table) {
+        if (tab.size() - at < 4 + NAME) {
+            return false;
+        }
+        const size_t phonemes = tab[at];
+        // a table builds on one before it, never on itself
+        if (tab[at + 1] > table || !memchr(&tab[at + 4], '\0', NAME)) {
+            return false;
+        }
+        at += 4 + NAME;
+        if (tab.size() - at < phonemes * PHONEME) {
+            return false;
+        }
+        for (size_t k = 0; k < phonemes; ++k, at += PHONEME) {
+            const size_t program = tab[at + 8] | (tab[at + 9] << 8);
+            if (program >= index.size() / 2) {
+                return false;
+            }
+        }
+    }
+    return at == tab.size();
+}
+
+// What is wrong with espeak-ng's data in `dir`, or "" when espeak-ng can start with it: the four files it reads then,
+// what phondata begins with (the data's version and its rate, little-endian; those of the espeak-ng in sherpa-onnx
+// 1.13.8), and the phoneme tables. espeak-ng ends the whole program over the first two (library_exit), so they are
+// checked first. The rest of phondata, and intonations, are for espeak-ng's own voice, which is never heard here.
+std::string wrong_with_espeak_data(const std::string & dir) {
+    static const unsigned char begins[8] = {0x01, 0x48, 0x01, 0x00, 0x22, 0x56, 0x00, 0x00};
+    std::map<std::string, std::vector<unsigned char>> files;
+    for (const char * name : {"phontab", "phonindex", "phondata", "intonations"}) {
+        const std::string path = dir + "/" + name;
+        if (!read_file(path, files[name])) {
+            return "no file " + path + " (data_dir)";
+        }
+        if (files[name].empty()) {
+            return "nothing in " + path + " (data_dir)";
+        }
+    }
+    const std::vector<unsigned char> & phondata = files["phondata"];
+    if (phondata.size() < sizeof begins || memcmp(phondata.data(), begins, sizeof begins) != 0) {
+        return "damaged, or of another espeak-ng: " + dir + "/phondata (data_dir)";
+    }
+    if (!phoneme_tables_whole(files["phontab"], files["phonindex"])) {
+        return "damaged: " + dir + "/phontab or phonindex (data_dir)";
+    }
+    return "";
+}
+
+// What `make` makes with sherpa-onnx, or nullptr: onnxruntime's exceptions (a model that is cut short, or none) come
+// through sherpa-onnx's C API, and would end the program.
+template <typename Make>
+auto made_or_null(Make make) -> decltype(make()) {
+    try {
+        return make();
+    } catch (const std::exception & e) {
+        note("%s", e.what());
+    } catch (...) {
+        note("sherpa-onnx threw what is no std::exception");
+    }
+    return nullptr;
+}
+
 // The voice a load describes, made and put in place of the one there was. The files are checked first, so that what
 // is missing is said by its name (sherpa-onnx says it only on its error output).
 std::string load_voice(const std::map<std::string, std::string> & given, int & speakers, int & rate) {
@@ -372,6 +462,12 @@ std::string load_voice(const std::map<std::string, std::string> & given, int & s
             break;
         }
         start = comma + 1;
+    }
+    if (!get("data_dir").empty()) {
+        const std::string wrong = wrong_with_espeak_data(get("data_dir"));
+        if (!wrong.empty()) {
+            return wrong;
+        }
     }
 
     SherpaOnnxOfflineTtsConfig config;
@@ -418,7 +514,7 @@ std::string load_voice(const std::map<std::string, std::string> & given, int & s
         config.model.matcha.length_scale = 1.0f;
     }
     const auto started = std::chrono::steady_clock::now();
-    const SherpaOnnxOfflineTts * made = SherpaOnnxCreateOfflineTts(&config);
+    const SherpaOnnxOfflineTts * made = made_or_null([&] { return SherpaOnnxCreateOfflineTts(&config); });
     if (!made) {
         return "the voice could not be loaded (--verbose says why)";
     }
@@ -1046,7 +1142,8 @@ int hear(const std::string & model, const std::string & encoder, const std::stri
     config.model_config.provider = "cpu";
     config.decoding_method = "greedy_search";
     const auto loading = std::chrono::steady_clock::now();
-    const SherpaOnnxOfflineRecognizer * recognizer = SherpaOnnxCreateOfflineRecognizer(&config);
+    const SherpaOnnxOfflineRecognizer * recognizer =
+        made_or_null([&] { return SherpaOnnxCreateOfflineRecognizer(&config); });
     if (!recognizer) {
         say("{\"ready\":false,\"error\":" + json("the speech model could not be loaded: " + (transducer ? encoder : model)) + "}");
         return 1;
@@ -1328,7 +1425,7 @@ int wake(const std::string & encoder, const std::string & decoder, const std::st
     }
     config.keywords_buf = placeholder.c_str();
     config.keywords_buf_size = static_cast<int32_t>(placeholder.size());
-    s.kws = SherpaOnnxCreateKeywordSpotter(&config);
+    s.kws = made_or_null([&] { return SherpaOnnxCreateKeywordSpotter(&config); });
     if (!s.kws) {
         say("{\"ready\":false,\"error\":" + json("the wake-word model could not be loaded: " + encoder) + "}");
         return 1;
@@ -1353,7 +1450,7 @@ int wake(const std::string & encoder, const std::string & decoder, const std::st
             rc.model_config.provider = "cpu";
             rc.decoding_method = "modified_beam_search";
             rc.max_active_paths = 4;
-            recognizer = SherpaOnnxCreateOnlineRecognizer(&rc);
+            recognizer = made_or_null([&] { return SherpaOnnxCreateOnlineRecognizer(&rc); });
             if (!recognizer) {
                 return "{\"error\":\"the model could not be loaded to spell with\"}";
             }
@@ -1535,9 +1632,24 @@ int wake(const std::string & encoder, const std::string & decoder, const std::st
     return 0;
 }
 
-}  // namespace
+// ---- the end --------------------------------------------------------------------------------------------------------
 
-int main(int argc, char ** argv) {
+// set once run() has returned: the exit that follows is the program's own
+std::atomic<bool> done{false};
+
+// Called by exit(). espeak-ng calls exit(1) when it cannot read its data, and a voice's files can vanish after they were
+// checked. exit() would go on to destroy the globals above while threads still wait on them, and in glibc a condition
+// variable's end waits for those threads for ever. So the program ends here, before that. (A DLL of sherpa-onnx's on
+// Windows has a C runtime of its own: its exit() does not come by here, and does not touch these globals either.)
+void library_exit() {
+    if (done) {
+        return;
+    }
+    fputs("quickai-voice: a library ended the program (what it could not read is said above)\n", stderr);
+    std::_Exit(1);
+}
+
+int run(int argc, char ** argv) {
 #ifdef _WIN32
     // the sound files of play are bytes: no translation of line ends on either side
     _setmode(_fileno(stdin), _O_BINARY);
@@ -1749,4 +1861,14 @@ int main(int argc, char ** argv) {
         voice.tts = nullptr;
     }
     return 0;
+}
+
+}  // namespace
+
+int main(int argc, char ** argv) {
+    // registered after the globals were made, so called before they are destroyed
+    std::atexit(library_exit);
+    const int code = run(argc, argv);
+    done = true;
+    return code;
 }
