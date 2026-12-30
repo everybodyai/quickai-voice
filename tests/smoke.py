@@ -435,6 +435,12 @@ def damaged(program, folder):
         def half(path):
             os.truncate(path, os.path.getsize(path) // 2)
 
+        def blank(path):
+            # as a loss of power can leave a file: as long as it was, and nothing but zeros
+            size = os.path.getsize(path)
+            with open(path, "wb") as f:
+                f.write(bytes(size))
+
         def garbled(path):
             with open(path, "r+b") as f:
                 f.write(b"\xa5" * 4)
@@ -448,7 +454,8 @@ def damaged(program, folder):
         fresh()
         for name, damage, end in (("phondata", empty, say_quit), ("phondata", os.remove, close),
                                   ("phondata", garbled, close), ("phontab", half, close), ("phontab", garbled, close),
-                                  ("phonindex", half, close), ("intonations", empty, close)):
+                                  ("phonindex", half, close), ("phonindex", blank, close),
+                                  ("intonations", empty, close)):
             case(f"{name}, {damage.__name__}", refused_then_good(os.path.join(data, name), damage, end))
         # and a model that is cut short, which onnxruntime throws an exception for
         case("the model, half", refused_then_good(kokoro(copy)["model"], half, close))

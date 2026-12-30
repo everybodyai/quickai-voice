@@ -347,13 +347,90 @@ bool read_file(const std::string & path, std::vector<unsigned char> & out) {
     return true;
 }
 
+// Where the instructions of `index` (phonindex) begin: true for each of its 16-bit words that is one. Empty when it
+// does not read as instructions from its start to its end, or a jump or a call goes elsewhere than to one. phonindex is
+// a small program for each phoneme, which espeak-ng (InterpretPhoneme in its synthdata.c) runs without a look at where
+// the file ends: one of the right length that is blank or damaged would crash it.
+std::vector<bool> instructions_of(const std::vector<unsigned char> & index) {
+    const size_t words = index.size() / 2;
+    const auto word = [&](size_t i) { return static_cast<unsigned>(index[2 * i] | (index[2 * i + 1] << 8)); };
+    std::vector<bool> begins(words, false);
+    std::vector<size_t> targets;
+    // the first word is none: a phoneme whose program is 0 has no program
+    size_t at = 1;
+    while (at < words) {
+        const unsigned instruction = word(at), kind = (instruction >> 8) & 0xF, data = instruction & 0xFF;
+        size_t length = 1;
+        bool known = true;
+        switch (instruction >> 12) {
+            case 0:
+                if (kind == 0) {
+                    known = data >= 1 && data <= 3;  // return, continue, not
+                } else if (kind == 0xD) {
+                    length = 1 + std::min(8u, (data + 1) / 2);  // the name in IPA, two bytes a word, 16 at most
+                } else {
+                    known = kind < 0xD;
+                }
+                break;
+            case 1:  // change the phoneme, by its stress
+                known = kind < 8;
+                break;
+            case 2:
+            case 3:  // a condition
+                length = kind == 6 || kind == 0xD ? 2 : 1;
+                break;
+            case 6:
+                if (kind >> 1 == 0 || kind >> 1 == 4) {  // jump, always or where the condition is false
+                    targets.push_back(at + data);
+                } else {
+                    // by the type of the next vowel or the last one: six choices of two words each
+                    known = kind >> 1 == 5 || kind >> 1 == 6;
+                    length = 13;
+                }
+                break;
+            case 9:  // call, and the envelopes of pitch and loudness
+                known = kind >= 1 && kind <= 3;
+                length = 2;
+                if (kind == 1 && at + 1 < words) {
+                    targets.push_back((static_cast<size_t>(instruction & 0xF) << 16) | word(at + 1));
+                }
+                break;
+            case 0xA:  // how a vowel begins and ends
+                known = kind == 1 || kind == 2;
+                length = 4;
+                break;
+            case 0xB:
+            case 0xC:
+            case 0xD:
+            case 0xE:
+            case 0xF:  // sounds
+                length = 2;
+                break;
+            default:
+                known = false;
+        }
+        if (!known || length > words - at) {
+            return {};
+        }
+        begins[at] = true;
+        at += length;
+    }
+    for (size_t target : targets) {
+        if (target >= words || !begins[target]) {
+            return {};
+        }
+    }
+    return begins;
+}
+
 // Whether `tab` (phontab) and `index` (phonindex) hold together: a count of tables, then for each its count of phonemes,
 // the table it builds on (1 is the first, 0 none), two bytes, its name, and 16 bytes a phoneme, with where in phonindex
-// its program begins at the ninth. espeak-ng follows all of these without a look at how long the files are, and crashes,
-// or says other words, where one is cut short or damaged.
+// its program begins at the ninth (0: none). espeak-ng follows all of these without a look at how long the files are,
+// and crashes, or says other words, where one is cut short or damaged.
 bool phoneme_tables_whole(const std::vector<unsigned char> & tab, const std::vector<unsigned char> & index) {
     constexpr size_t MOST_TABLES = 150, NAME = 32, PHONEME = 16;
-    if (tab.size() < 4 || tab[0] == 0 || tab[0] > MOST_TABLES) {
+    const std::vector<bool> begins = instructions_of(index);
+    if (begins.empty() || tab.size() < 4 || tab[0] == 0 || tab[0] > MOST_TABLES) {
         return false;
     }
     size_t at = 4;
@@ -372,7 +449,7 @@ bool phoneme_tables_whole(const std::vector<unsigned char> & tab, const std::vec
         }
         for (size_t k = 0; k < phonemes; ++k, at += PHONEME) {
             const size_t program = tab[at + 8] | (tab[at + 9] << 8);
-            if (program >= index.size() / 2) {
+            if (program != 0 && (program >= begins.size() || !begins[program])) {
                 return false;
             }
         }
