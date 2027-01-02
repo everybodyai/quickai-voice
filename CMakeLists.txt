@@ -54,6 +54,8 @@ if (QUICKAI_VOICE_MITHI)
     target_include_directories(mithi PUBLIC src PRIVATE "${ONNXRUNTIME_INCLUDE_DIR}" "${ESPEAK_NG_DIR}/src/include")
     target_link_libraries(mithi PUBLIC espeak-ng)
     if (MSVC)
+        target_compile_options(espeak-ng PRIVATE "/FI${CMAKE_CURRENT_SOURCE_DIR}/src/msvc_espeak.h" /wd4005 /wd4068
+                               /wd4090 /wd4244 /wd4267 /wd4996)
         # its letters are UTF-8 in the source
         target_compile_options(mithi PRIVATE /utf-8)
     endif()
