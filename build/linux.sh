@@ -7,7 +7,7 @@ IMAGE=quickai-voice/linux:focal
 docker build -q -t "$IMAGE" -f "$BUILD_DIR/docker/linux.Dockerfile" "$BUILD_DIR/docker" >/dev/null
 echo "==> Linux"
 docker run --rm -u "$(id -u):$(id -g)" -v "$ROOT_DIR:/src" -w /src "$IMAGE" sh -c "
-    cmake -S . -B build/out/linux-build -DSHERPA_ONNX_DIR=/src/build/.cache/$(basename "$SHERPA") >/dev/null &&
+    cmake -S . -B build/out/linux-build -DSHERPA_ONNX_DIR=/src/build/.cache/$(basename "$SHERPA") $(mithi_options /src) >/dev/null &&
     cmake --build build/out/linux-build -j \$(nproc) --target quickai-voice"
 PKG="quickai-voice-$VERSION-linux-x86_64"
 OUT="$ROOT_DIR/build/out/$PKG"

@@ -8,7 +8,7 @@ SHERPA="$(fetch_sherpa windows)"
 win() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }
 echo "==> Windows"
 cmake -S "$(win "$ROOT_DIR")" -B "$(win "$ROOT_DIR/build/out/windows-build")" -A x64 \
-    -DSHERPA_ONNX_DIR="$(win "$SHERPA")" >/dev/null
+    -DSHERPA_ONNX_DIR="$(win "$SHERPA")" $(mithi_options) >/dev/null
 cmake --build "$(win "$ROOT_DIR/build/out/windows-build")" --config Release --target quickai-voice
 PKG="quickai-voice-$VERSION-windows-x86_64"
 OUT="$ROOT_DIR/build/out/$PKG"

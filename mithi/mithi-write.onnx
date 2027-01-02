@@ -1,0 +1,4945 @@
+quickai-voice tools/mithi2.8.02Mithi v2 Flash, Apache-2.0:‚∑	
+(
+w.start.bf16w.start"Cast*	
+to†
+2
+w.tok.weight.bf16w.tok.weight"Cast*	
+to†
+@
+w.code_emb.0.weight.bf16w.code_emb.0.weight"Cast*	
+to†
+@
+w.code_emb.1.weight.bf16w.code_emb.1.weight"Cast*	
+to†
+@
+w.code_emb.2.weight.bf16w.code_emb.2.weight"Cast*	
+to†
+@
+w.code_emb.3.weight.bf16w.code_emb.3.weight"Cast*	
+to†
+@
+w.code_emb.4.weight.bf16w.code_emb.4.weight"Cast*	
+to†
+@
+w.code_emb.5.weight.bf16w.code_emb.5.weight"Cast*	
+to†
+@
+w.code_emb.6.weight.bf16w.code_emb.6.weight"Cast*	
+to†
+@
+w.code_emb.7.weight.bf16w.code_emb.7.weight"Cast*	
+to†
+@
+w.code_emb.8.weight.bf16w.code_emb.8.weight"Cast*	
+to†
+@
+w.code_emb.9.weight.bf16w.code_emb.9.weight"Cast*	
+to†
+B
+w.code_emb.10.weight.bf16w.code_emb.10.weight"Cast*	
+to†
+B
+w.code_emb.11.weight.bf16w.code_emb.11.weight"Cast*	
+to†
+B
+w.code_emb.12.weight.bf16w.code_emb.12.weight"Cast*	
+to†
+h
+,w.dec.layers.0.self_attn.in_proj_weight.bf16'w.dec.layers.0.self_attn.in_proj_weight"Cast*	
+to†
+d
+*w.dec.layers.0.self_attn.in_proj_bias.bf16%w.dec.layers.0.self_attn.in_proj_bias"Cast*	
+to†
+j
+-w.dec.layers.0.self_attn.out_proj.weight.bf16(w.dec.layers.0.self_attn.out_proj.weight"Cast*	
+to†
+f
++w.dec.layers.0.self_attn.out_proj.bias.bf16&w.dec.layers.0.self_attn.out_proj.bias"Cast*	
+to†
+r
+1w.dec.layers.0.multihead_attn.in_proj_weight.bf16,w.dec.layers.0.multihead_attn.in_proj_weight"Cast*	
+to†
+n
+/w.dec.layers.0.multihead_attn.in_proj_bias.bf16*w.dec.layers.0.multihead_attn.in_proj_bias"Cast*	
+to†
+t
+2w.dec.layers.0.multihead_attn.out_proj.weight.bf16-w.dec.layers.0.multihead_attn.out_proj.weight"Cast*	
+to†
+p
+0w.dec.layers.0.multihead_attn.out_proj.bias.bf16+w.dec.layers.0.multihead_attn.out_proj.bias"Cast*	
+to†
+T
+"w.dec.layers.0.linear1.weight.bf16w.dec.layers.0.linear1.weight"Cast*	
+to†
+P
+ w.dec.layers.0.linear1.bias.bf16w.dec.layers.0.linear1.bias"Cast*	
+to†
+T
+"w.dec.layers.0.linear2.weight.bf16w.dec.layers.0.linear2.weight"Cast*	
+to†
+P
+ w.dec.layers.0.linear2.bias.bf16w.dec.layers.0.linear2.bias"Cast*	
+to†
+P
+ w.dec.layers.0.norm1.weight.bf16w.dec.layers.0.norm1.weight"Cast*	
+to†
+L
+w.dec.layers.0.norm1.bias.bf16w.dec.layers.0.norm1.bias"Cast*	
+to†
+P
+ w.dec.layers.0.norm2.weight.bf16w.dec.layers.0.norm2.weight"Cast*	
+to†
+L
+w.dec.layers.0.norm2.bias.bf16w.dec.layers.0.norm2.bias"Cast*	
+to†
+P
+ w.dec.layers.0.norm3.weight.bf16w.dec.layers.0.norm3.weight"Cast*	
+to†
+L
+w.dec.layers.0.norm3.bias.bf16w.dec.layers.0.norm3.bias"Cast*	
+to†
+h
+,w.dec.layers.1.self_attn.in_proj_weight.bf16'w.dec.layers.1.self_attn.in_proj_weight"Cast*	
+to†
+d
+*w.dec.layers.1.self_attn.in_proj_bias.bf16%w.dec.layers.1.self_attn.in_proj_bias"Cast*	
+to†
+j
+-w.dec.layers.1.self_attn.out_proj.weight.bf16(w.dec.layers.1.self_attn.out_proj.weight"Cast*	
+to†
+f
++w.dec.layers.1.self_attn.out_proj.bias.bf16&w.dec.layers.1.self_attn.out_proj.bias"Cast*	
+to†
+r
+1w.dec.layers.1.multihead_attn.in_proj_weight.bf16,w.dec.layers.1.multihead_attn.in_proj_weight"Cast*	
+to†
+n
+/w.dec.layers.1.multihead_attn.in_proj_bias.bf16*w.dec.layers.1.multihead_attn.in_proj_bias"Cast*	
+to†
+t
+2w.dec.layers.1.multihead_attn.out_proj.weight.bf16-w.dec.layers.1.multihead_attn.out_proj.weight"Cast*	
+to†
+p
+0w.dec.layers.1.multihead_attn.out_proj.bias.bf16+w.dec.layers.1.multihead_attn.out_proj.bias"Cast*	
+to†
+T
+"w.dec.layers.1.linear1.weight.bf16w.dec.layers.1.linear1.weight"Cast*	
+to†
+P
+ w.dec.layers.1.linear1.bias.bf16w.dec.layers.1.linear1.bias"Cast*	
+to†
+T
+"w.dec.layers.1.linear2.weight.bf16w.dec.layers.1.linear2.weight"Cast*	
+to†
+P
+ w.dec.layers.1.linear2.bias.bf16w.dec.layers.1.linear2.bias"Cast*	
+to†
+P
+ w.dec.layers.1.norm1.weight.bf16w.dec.layers.1.norm1.weight"Cast*	
+to†
+L
+w.dec.layers.1.norm1.bias.bf16w.dec.layers.1.norm1.bias"Cast*	
+to†
+P
+ w.dec.layers.1.norm2.weight.bf16w.dec.layers.1.norm2.weight"Cast*	
+to†
+L
+w.dec.layers.1.norm2.bias.bf16w.dec.layers.1.norm2.bias"Cast*	
+to†
+P
+ w.dec.layers.1.norm3.weight.bf16w.dec.layers.1.norm3.weight"Cast*	
+to†
+L
+w.dec.layers.1.norm3.bias.bf16w.dec.layers.1.norm3.bias"Cast*	
+to†
+h
+,w.dec.layers.2.self_attn.in_proj_weight.bf16'w.dec.layers.2.self_attn.in_proj_weight"Cast*	
+to†
+d
+*w.dec.layers.2.self_attn.in_proj_bias.bf16%w.dec.layers.2.self_attn.in_proj_bias"Cast*	
+to†
+j
+-w.dec.layers.2.self_attn.out_proj.weight.bf16(w.dec.layers.2.self_attn.out_proj.weight"Cast*	
+to†
+f
++w.dec.layers.2.self_attn.out_proj.bias.bf16&w.dec.layers.2.self_attn.out_proj.bias"Cast*	
+to†
+r
+1w.dec.layers.2.multihead_attn.in_proj_weight.bf16,w.dec.layers.2.multihead_attn.in_proj_weight"Cast*	
+to†
+n
+/w.dec.layers.2.multihead_attn.in_proj_bias.bf16*w.dec.layers.2.multihead_attn.in_proj_bias"Cast*	
+to†
+t
+2w.dec.layers.2.multihead_attn.out_proj.weight.bf16-w.dec.layers.2.multihead_attn.out_proj.weight"Cast*	
+to†
+p
+0w.dec.layers.2.multihead_attn.out_proj.bias.bf16+w.dec.layers.2.multihead_attn.out_proj.bias"Cast*	
+to†
+T
+"w.dec.layers.2.linear1.weight.bf16w.dec.layers.2.linear1.weight"Cast*	
+to†
+P
+ w.dec.layers.2.linear1.bias.bf16w.dec.layers.2.linear1.bias"Cast*	
+to†
+T
+"w.dec.layers.2.linear2.weight.bf16w.dec.layers.2.linear2.weight"Cast*	
+to†
+P
+ w.dec.layers.2.linear2.bias.bf16w.dec.layers.2.linear2.bias"Cast*	
+to†
+P
+ w.dec.layers.2.norm1.weight.bf16w.dec.layers.2.norm1.weight"Cast*	
+to†
+L
+w.dec.layers.2.norm1.bias.bf16w.dec.layers.2.norm1.bias"Cast*	
+to†
+P
+ w.dec.layers.2.norm2.weight.bf16w.dec.layers.2.norm2.weight"Cast*	
+to†
+L
+w.dec.layers.2.norm2.bias.bf16w.dec.layers.2.norm2.bias"Cast*	
+to†
+P
+ w.dec.layers.2.norm3.weight.bf16w.dec.layers.2.norm3.weight"Cast*	
+to†
+L
+w.dec.layers.2.norm3.bias.bf16w.dec.layers.2.norm3.bias"Cast*	
+to†
+h
+,w.dec.layers.3.self_attn.in_proj_weight.bf16'w.dec.layers.3.self_attn.in_proj_weight"Cast*	
+to†
+d
+*w.dec.layers.3.self_attn.in_proj_bias.bf16%w.dec.layers.3.self_attn.in_proj_bias"Cast*	
+to†
+j
+-w.dec.layers.3.self_attn.out_proj.weight.bf16(w.dec.layers.3.self_attn.out_proj.weight"Cast*	
+to†
+f
++w.dec.layers.3.self_attn.out_proj.bias.bf16&w.dec.layers.3.self_attn.out_proj.bias"Cast*	
+to†
+r
+1w.dec.layers.3.multihead_attn.in_proj_weight.bf16,w.dec.layers.3.multihead_attn.in_proj_weight"Cast*	
+to†
+n
+/w.dec.layers.3.multihead_attn.in_proj_bias.bf16*w.dec.layers.3.multihead_attn.in_proj_bias"Cast*	
+to†
+t
+2w.dec.layers.3.multihead_attn.out_proj.weight.bf16-w.dec.layers.3.multihead_attn.out_proj.weight"Cast*	
+to†
+p
+0w.dec.layers.3.multihead_attn.out_proj.bias.bf16+w.dec.layers.3.multihead_attn.out_proj.bias"Cast*	
+to†
+T
+"w.dec.layers.3.linear1.weight.bf16w.dec.layers.3.linear1.weight"Cast*	
+to†
+P
+ w.dec.layers.3.linear1.bias.bf16w.dec.layers.3.linear1.bias"Cast*	
+to†
+T
+"w.dec.layers.3.linear2.weight.bf16w.dec.layers.3.linear2.weight"Cast*	
+to†
+P
+ w.dec.layers.3.linear2.bias.bf16w.dec.layers.3.linear2.bias"Cast*	
+to†
+P
+ w.dec.layers.3.norm1.weight.bf16w.dec.layers.3.norm1.weight"Cast*	
+to†
+L
+w.dec.layers.3.norm1.bias.bf16w.dec.layers.3.norm1.bias"Cast*	
+to†
+P
+ w.dec.layers.3.norm2.weight.bf16w.dec.layers.3.norm2.weight"Cast*	
+to†
+L
+w.dec.layers.3.norm2.bias.bf16w.dec.layers.3.norm2.bias"Cast*	
+to†
+P
+ w.dec.layers.3.norm3.weight.bf16w.dec.layers.3.norm3.weight"Cast*	
+to†
+L
+w.dec.layers.3.norm3.bias.bf16w.dec.layers.3.norm3.bias"Cast*	
+to†
+<
+w.dec_norm.weight.bf16w.dec_norm.weight"Cast*	
+to†
+8
+w.dec_norm.bias.bf16w.dec_norm.bias"Cast*	
+to†
+>
+w.depth.0.0.weight.bf16w.depth.0.0.weight"Cast*	
+to†
+:
+w.depth.0.0.bias.bf16w.depth.0.0.bias"Cast*	
+to†
+>
+w.depth.0.2.weight.bf16w.depth.0.2.weight"Cast*	
+to†
+:
+w.depth.0.2.bias.bf16w.depth.0.2.bias"Cast*	
+to†
+>
+w.depth.1.0.weight.bf16w.depth.1.0.weight"Cast*	
+to†
+:
+w.depth.1.0.bias.bf16w.depth.1.0.bias"Cast*	
+to†
+>
+w.depth.1.2.weight.bf16w.depth.1.2.weight"Cast*	
+to†
+:
+w.depth.1.2.bias.bf16w.depth.1.2.bias"Cast*	
+to†
+>
+w.depth.2.0.weight.bf16w.depth.2.0.weight"Cast*	
+to†
+:
+w.depth.2.0.bias.bf16w.depth.2.0.bias"Cast*	
+to†
+>
+w.depth.2.2.weight.bf16w.depth.2.2.weight"Cast*	
+to†
+:
+w.depth.2.2.bias.bf16w.depth.2.2.bias"Cast*	
+to†
+>
+w.depth.3.0.weight.bf16w.depth.3.0.weight"Cast*	
+to†
+:
+w.depth.3.0.bias.bf16w.depth.3.0.bias"Cast*	
+to†
+>
+w.depth.3.2.weight.bf16w.depth.3.2.weight"Cast*	
+to†
+:
+w.depth.3.2.bias.bf16w.depth.3.2.bias"Cast*	
+to†
+>
+w.depth.4.0.weight.bf16w.depth.4.0.weight"Cast*	
+to†
+:
+w.depth.4.0.bias.bf16w.depth.4.0.bias"Cast*	
+to†
+>
+w.depth.4.2.weight.bf16w.depth.4.2.weight"Cast*	
+to†
+:
+w.depth.4.2.bias.bf16w.depth.4.2.bias"Cast*	
+to†
+>
+w.depth.5.0.weight.bf16w.depth.5.0.weight"Cast*	
+to†
+:
+w.depth.5.0.bias.bf16w.depth.5.0.bias"Cast*	
+to†
+>
+w.depth.5.2.weight.bf16w.depth.5.2.weight"Cast*	
+to†
+:
+w.depth.5.2.bias.bf16w.depth.5.2.bias"Cast*	
+to†
+>
+w.depth.6.0.weight.bf16w.depth.6.0.weight"Cast*	
+to†
+:
+w.depth.6.0.bias.bf16w.depth.6.0.bias"Cast*	
+to†
+>
+w.depth.6.2.weight.bf16w.depth.6.2.weight"Cast*	
+to†
+:
+w.depth.6.2.bias.bf16w.depth.6.2.bias"Cast*	
+to†
+>
+w.depth.7.0.weight.bf16w.depth.7.0.weight"Cast*	
+to†
+:
+w.depth.7.0.bias.bf16w.depth.7.0.bias"Cast*	
+to†
+>
+w.depth.7.2.weight.bf16w.depth.7.2.weight"Cast*	
+to†
+:
+w.depth.7.2.bias.bf16w.depth.7.2.bias"Cast*	
+to†
+>
+w.depth.8.0.weight.bf16w.depth.8.0.weight"Cast*	
+to†
+:
+w.depth.8.0.bias.bf16w.depth.8.0.bias"Cast*	
+to†
+>
+w.depth.8.2.weight.bf16w.depth.8.2.weight"Cast*	
+to†
+:
+w.depth.8.2.bias.bf16w.depth.8.2.bias"Cast*	
+to†
+>
+w.depth.9.0.weight.bf16w.depth.9.0.weight"Cast*	
+to†
+:
+w.depth.9.0.bias.bf16w.depth.9.0.bias"Cast*	
+to†
+>
+w.depth.9.2.weight.bf16w.depth.9.2.weight"Cast*	
+to†
+:
+w.depth.9.2.bias.bf16w.depth.9.2.bias"Cast*	
+to†
+@
+w.depth.10.0.weight.bf16w.depth.10.0.weight"Cast*	
+to†
+<
+w.depth.10.0.bias.bf16w.depth.10.0.bias"Cast*	
+to†
+@
+w.depth.10.2.weight.bf16w.depth.10.2.weight"Cast*	
+to†
+<
+w.depth.10.2.bias.bf16w.depth.10.2.bias"Cast*	
+to†
+@
+w.depth.11.0.weight.bf16w.depth.11.0.weight"Cast*	
+to†
+<
+w.depth.11.0.bias.bf16w.depth.11.0.bias"Cast*	
+to†
+@
+w.depth.11.2.weight.bf16w.depth.11.2.weight"Cast*	
+to†
+<
+w.depth.11.2.bias.bf16w.depth.11.2.bias"Cast*	
+to†
+@
+w.depth.12.0.weight.bf16w.depth.12.0.weight"Cast*	
+to†
+<
+w.depth.12.0.bias.bf16w.depth.12.0.bias"Cast*	
+to†
+@
+w.depth.12.2.weight.bf16w.depth.12.2.weight"Cast*	
+to†
+<
+w.depth.12.2.bias.bf16w.depth.12.2.bias"Cast*	
+to†
+C/Constant_output_0	/Constant"Constant*
+value*J        †
+N
+last_row
+/Constant_output_0/Gather_output_0/Gather"Gather*
+axis †
+Y/code_emb.0/Constant_output_0/code_emb.0/Constant"Constant*
+value*Jˇˇˇˇˇˇˇˇ†
+`
+w.code_emb.0.weight
+/Gather_output_0/code_emb.0/Gather_output_0/code_emb.0/Gather"Gather
+G/Constant_1_output_0/Constant_1"Constant*
+value*J       †
+T
+last_row
+/Constant_1_output_0/Gather_1_output_0	/Gather_1"Gather*
+axis †
+b
+w.code_emb.1.weight
+/Gather_1_output_0/code_emb.1/Gather_output_0/code_emb.1/Gather"Gather
+T
+/code_emb.0/Gather_output_0
+/code_emb.1/Gather_output_0/Add_output_0/Add"Add
+G/Constant_2_output_0/Constant_2"Constant*
+value*J       †
+T
+last_row
+/Constant_2_output_0/Gather_2_output_0	/Gather_2"Gather*
+axis †
+b
+w.code_emb.2.weight
+/Gather_2_output_0/code_emb.2/Gather_output_0/code_emb.2/Gather"Gather
+J
+/Add_output_0
+/code_emb.2/Gather_output_0/Add_1_output_0/Add_1"Add
+G/Constant_3_output_0/Constant_3"Constant*
+value*J       †
+T
+last_row
+/Constant_3_output_0/Gather_3_output_0	/Gather_3"Gather*
+axis †
+b
+w.code_emb.3.weight
+/Gather_3_output_0/code_emb.3/Gather_output_0/code_emb.3/Gather"Gather
+L
+/Add_1_output_0
+/code_emb.3/Gather_output_0/Add_2_output_0/Add_2"Add
+G/Constant_4_output_0/Constant_4"Constant*
+value*J       †
+T
+last_row
+/Constant_4_output_0/Gather_4_output_0	/Gather_4"Gather*
+axis †
+b
+w.code_emb.4.weight
+/Gather_4_output_0/code_emb.4/Gather_output_0/code_emb.4/Gather"Gather
+L
+/Add_2_output_0
+/code_emb.4/Gather_output_0/Add_3_output_0/Add_3"Add
+G/Constant_5_output_0/Constant_5"Constant*
+value*J       †
+T
+last_row
+/Constant_5_output_0/Gather_5_output_0	/Gather_5"Gather*
+axis †
+b
+w.code_emb.5.weight
+/Gather_5_output_0/code_emb.5/Gather_output_0/code_emb.5/Gather"Gather
+L
+/Add_3_output_0
+/code_emb.5/Gather_output_0/Add_4_output_0/Add_4"Add
+G/Constant_6_output_0/Constant_6"Constant*
+value*J       †
+T
+last_row
+/Constant_6_output_0/Gather_6_output_0	/Gather_6"Gather*
+axis †
+b
+w.code_emb.6.weight
+/Gather_6_output_0/code_emb.6/Gather_output_0/code_emb.6/Gather"Gather
+L
+/Add_4_output_0
+/code_emb.6/Gather_output_0/Add_5_output_0/Add_5"Add
+G/Constant_7_output_0/Constant_7"Constant*
+value*J       †
+T
+last_row
+/Constant_7_output_0/Gather_7_output_0	/Gather_7"Gather*
+axis †
+b
+w.code_emb.7.weight
+/Gather_7_output_0/code_emb.7/Gather_output_0/code_emb.7/Gather"Gather
+L
+/Add_5_output_0
+/code_emb.7/Gather_output_0/Add_6_output_0/Add_6"Add
+G/Constant_8_output_0/Constant_8"Constant*
+value*J       †
+T
+last_row
+/Constant_8_output_0/Gather_8_output_0	/Gather_8"Gather*
+axis †
+b
+w.code_emb.8.weight
+/Gather_8_output_0/code_emb.8/Gather_output_0/code_emb.8/Gather"Gather
+L
+/Add_6_output_0
+/code_emb.8/Gather_output_0/Add_7_output_0/Add_7"Add
+G/Constant_9_output_0/Constant_9"Constant*
+value*J	       †
+T
+last_row
+/Constant_9_output_0/Gather_9_output_0	/Gather_9"Gather*
+axis †
+b
+w.code_emb.9.weight
+/Gather_9_output_0/code_emb.9/Gather_output_0/code_emb.9/Gather"Gather
+L
+/Add_7_output_0
+/code_emb.9/Gather_output_0/Add_8_output_0/Add_8"Add
+I/Constant_10_output_0/Constant_10"Constant*
+value*J
+       †
+W
+last_row
+/Constant_10_output_0/Gather_10_output_0
+/Gather_10"Gather*
+axis †
+f
+w.code_emb.10.weight
+/Gather_10_output_0/code_emb.10/Gather_output_0/code_emb.10/Gather"Gather
+M
+/Add_8_output_0
+/code_emb.10/Gather_output_0/Add_9_output_0/Add_9"Add
+I/Constant_11_output_0/Constant_11"Constant*
+value*J       †
+W
+last_row
+/Constant_11_output_0/Gather_11_output_0
+/Gather_11"Gather*
+axis †
+f
+w.code_emb.11.weight
+/Gather_11_output_0/code_emb.11/Gather_output_0/code_emb.11/Gather"Gather
+O
+/Add_9_output_0
+/code_emb.11/Gather_output_0/Add_10_output_0/Add_10"Add
+I/Constant_12_output_0/Constant_12"Constant*
+value*J       †
+W
+last_row
+/Constant_12_output_0/Gather_12_output_0
+/Gather_12"Gather*
+axis †
+f
+w.code_emb.12.weight
+/Gather_12_output_0/code_emb.12/Gather_output_0/code_emb.12/Gather"Gather
+P
+/Add_10_output_0
+/code_emb.12/Gather_output_0/Add_11_output_0/Add_11"Add
+Q
+heard
+/Constant_output_0/Gather_13_output_0
+/Gather_13"Gather*
+axis †
+O
+/Gather_13_output_0
+at/Gather_14_output_0
+/Gather_14"Gather*
+axis †
+@
+w.tok.weight
+token/tok/Gather_output_0/tok/Gather"Gather
+K
+/Gather_14_output_0
+/tok/Gather_output_0/Add_12_output_0/Add_12"Add
+B
+first
+w.start
+/Add_11_output_0/Where_output_0/Where"Where
+C
+/Add_12_output_0
+/Where_output_0/Add_13_output_0/Add_13"Add
+[/Constant_13_output_0/Constant_13"Constant**
+value*J              Ä      †
+a
+/Add_13_output_0
+/Constant_13_output_0/Reshape_output_0/Reshape"Reshape*
+	allowzero †
+«
+/Reshape_output_0
+w.dec.layers.0.norm1.weight
+w.dec.layers.0.norm1.bias"/norm1/LayerNormalization_output_0/norm1/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+I/Constant_14_output_0/Constant_14"Constant*
+value*JÄ      †
+K/Constant_15_output_0/Constant_15"Constant*
+value*J        †
+W
+/Constant_output_0
+/Constant_15_output_0/Unsqueeze_output_0
+/Unsqueeze"	Unsqueeze
+K/Constant_16_output_0/Constant_16"Constant*
+value*J        †
+[
+/Constant_output_0
+/Constant_16_output_0/Unsqueeze_1_output_0/Unsqueeze_1"	Unsqueeze
+K/Constant_17_output_0/Constant_17"Constant*
+value*J        †
+^
+/Constant_14_output_0
+/Constant_17_output_0/Unsqueeze_2_output_0/Unsqueeze_2"	Unsqueeze
+K/Constant_18_output_0/Constant_18"Constant*
+value*J        †
+]
+/Constant_1_output_0
+/Constant_18_output_0/Unsqueeze_3_output_0/Unsqueeze_3"	Unsqueeze
+£
+'w.dec.layers.0.self_attn.in_proj_weight
+/Unsqueeze_1_output_0
+/Unsqueeze_2_output_0
+/Unsqueeze_output_0
+/Unsqueeze_3_output_0/Slice_output_0/Slice"Slice
+K/Constant_19_output_0/Constant_19"Constant*
+value*J        †
+[
+/Constant_output_0
+/Constant_19_output_0/Unsqueeze_4_output_0/Unsqueeze_4"	Unsqueeze
+K/Constant_20_output_0/Constant_20"Constant*
+value*J        †
+[
+/Constant_output_0
+/Constant_20_output_0/Unsqueeze_5_output_0/Unsqueeze_5"	Unsqueeze
+K/Constant_21_output_0/Constant_21"Constant*
+value*J        †
+^
+/Constant_14_output_0
+/Constant_21_output_0/Unsqueeze_6_output_0/Unsqueeze_6"	Unsqueeze
+K/Constant_22_output_0/Constant_22"Constant*
+value*J        †
+]
+/Constant_1_output_0
+/Constant_22_output_0/Unsqueeze_7_output_0/Unsqueeze_7"	Unsqueeze
+ß
+%w.dec.layers.0.self_attn.in_proj_bias
+/Unsqueeze_5_output_0
+/Unsqueeze_6_output_0
+/Unsqueeze_4_output_0
+/Unsqueeze_7_output_0/Slice_1_output_0/Slice_1"Slice
+L
+/Slice_output_0/Transpose_output_0
+/Transpose"	Transpose*
+perm@@ †
+\
+"/norm1/LayerNormalization_output_0
+/Transpose_output_0/MatMul_output_0/MatMul"MatMul
+E
+/Slice_1_output_0
+/MatMul_output_0/Add_14_output_0/Add_14"Add
+I/Constant_23_output_0/Constant_23"Constant*
+value*J@       †
+Ionnx::Unsqueeze_295Constant_465"Constant*
+value*J        †
+[
+/Constant_1_output_0
+onnx::Unsqueeze_295/Unsqueeze_8_output_0/Unsqueeze_8"	Unsqueeze
+Ionnx::Unsqueeze_297Constant_467"Constant*
+value*J        †
+d
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_297/Unsqueeze_9_output_0/Unsqueeze_9"	Unsqueeze
+Ionnx::Unsqueeze_299Constant_469"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_299/Unsqueeze_10_output_0/Unsqueeze_10"	Unsqueeze
+Ionnx::Unsqueeze_301Constant_471"Constant*
+value*J        †
+^
+/Constant_23_output_0
+onnx::Unsqueeze_301/Unsqueeze_11_output_0/Unsqueeze_11"	Unsqueeze
+é
+/Unsqueeze_8_output_0
+/Unsqueeze_9_output_0
+/Unsqueeze_10_output_0
+/Unsqueeze_11_output_0/Concat_output_0/Concat"Concat*
+axis †
+`
+/Add_14_output_0
+/Concat_output_0/Reshape_1_output_0
+/Reshape_1"Reshape*
+	allowzero †
+X
+/Reshape_1_output_0/Transpose_1_output_0/Transpose_1"	Transpose*
+perm@ @@@†
+I/Constant_24_output_0/Constant_24"Constant*
+value*J       †
+K/Constant_25_output_0/Constant_25"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_25_output_0/Unsqueeze_12_output_0/Unsqueeze_12"	Unsqueeze
+K/Constant_26_output_0/Constant_26"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_26_output_0/Unsqueeze_13_output_0/Unsqueeze_13"	Unsqueeze
+K/Constant_27_output_0/Constant_27"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_27_output_0/Unsqueeze_14_output_0/Unsqueeze_14"	Unsqueeze
+K/Constant_28_output_0/Constant_28"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_28_output_0/Unsqueeze_15_output_0/Unsqueeze_15"	Unsqueeze
+≠
+'w.dec.layers.0.self_attn.in_proj_weight
+/Unsqueeze_13_output_0
+/Unsqueeze_14_output_0
+/Unsqueeze_12_output_0
+/Unsqueeze_15_output_0/Slice_2_output_0/Slice_2"Slice
+K/Constant_29_output_0/Constant_29"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_29_output_0/Unsqueeze_16_output_0/Unsqueeze_16"	Unsqueeze
+K/Constant_30_output_0/Constant_30"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_30_output_0/Unsqueeze_17_output_0/Unsqueeze_17"	Unsqueeze
+K/Constant_31_output_0/Constant_31"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_31_output_0/Unsqueeze_18_output_0/Unsqueeze_18"	Unsqueeze
+K/Constant_32_output_0/Constant_32"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_32_output_0/Unsqueeze_19_output_0/Unsqueeze_19"	Unsqueeze
+´
+%w.dec.layers.0.self_attn.in_proj_bias
+/Unsqueeze_17_output_0
+/Unsqueeze_18_output_0
+/Unsqueeze_16_output_0
+/Unsqueeze_19_output_0/Slice_3_output_0/Slice_3"Slice
+R
+/Slice_2_output_0/Transpose_2_output_0/Transpose_2"	Transpose*
+perm@@ †
+b
+"/norm1/LayerNormalization_output_0
+/Transpose_2_output_0/MatMul_1_output_0	/MatMul_1"MatMul
+G
+/Slice_3_output_0
+/MatMul_1_output_0/Add_15_output_0/Add_15"Add
+I/Constant_33_output_0/Constant_33"Constant*
+value*J@       †
+Ionnx::Unsqueeze_329Constant_499"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_329/Unsqueeze_20_output_0/Unsqueeze_20"	Unsqueeze
+Ionnx::Unsqueeze_331Constant_501"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_331/Unsqueeze_21_output_0/Unsqueeze_21"	Unsqueeze
+Ionnx::Unsqueeze_333Constant_503"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_333/Unsqueeze_22_output_0/Unsqueeze_22"	Unsqueeze
+Ionnx::Unsqueeze_335Constant_505"Constant*
+value*J        †
+^
+/Constant_33_output_0
+onnx::Unsqueeze_335/Unsqueeze_23_output_0/Unsqueeze_23"	Unsqueeze
+î
+/Unsqueeze_20_output_0
+/Unsqueeze_21_output_0
+/Unsqueeze_22_output_0
+/Unsqueeze_23_output_0/Concat_1_output_0	/Concat_1"Concat*
+axis †
+b
+/Add_15_output_0
+/Concat_1_output_0/Reshape_2_output_0
+/Reshape_2"Reshape*
+	allowzero †
+X
+/Reshape_2_output_0/Transpose_3_output_0/Transpose_3"	Transpose*
+perm@ @@@†
+I/Constant_34_output_0/Constant_34"Constant*
+value*JÄ      †
+K/Constant_35_output_0/Constant_35"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_35_output_0/Unsqueeze_24_output_0/Unsqueeze_24"	Unsqueeze
+K/Constant_36_output_0/Constant_36"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_36_output_0/Unsqueeze_25_output_0/Unsqueeze_25"	Unsqueeze
+K/Constant_37_output_0/Constant_37"Constant*
+value*J        †
+`
+/Constant_34_output_0
+/Constant_37_output_0/Unsqueeze_26_output_0/Unsqueeze_26"	Unsqueeze
+K/Constant_38_output_0/Constant_38"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_38_output_0/Unsqueeze_27_output_0/Unsqueeze_27"	Unsqueeze
+≠
+'w.dec.layers.0.self_attn.in_proj_weight
+/Unsqueeze_25_output_0
+/Unsqueeze_26_output_0
+/Unsqueeze_24_output_0
+/Unsqueeze_27_output_0/Slice_4_output_0/Slice_4"Slice
+K/Constant_39_output_0/Constant_39"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_39_output_0/Unsqueeze_28_output_0/Unsqueeze_28"	Unsqueeze
+K/Constant_40_output_0/Constant_40"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_40_output_0/Unsqueeze_29_output_0/Unsqueeze_29"	Unsqueeze
+K/Constant_41_output_0/Constant_41"Constant*
+value*J        †
+`
+/Constant_34_output_0
+/Constant_41_output_0/Unsqueeze_30_output_0/Unsqueeze_30"	Unsqueeze
+K/Constant_42_output_0/Constant_42"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_42_output_0/Unsqueeze_31_output_0/Unsqueeze_31"	Unsqueeze
+´
+%w.dec.layers.0.self_attn.in_proj_bias
+/Unsqueeze_29_output_0
+/Unsqueeze_30_output_0
+/Unsqueeze_28_output_0
+/Unsqueeze_31_output_0/Slice_5_output_0/Slice_5"Slice
+R
+/Slice_4_output_0/Transpose_4_output_0/Transpose_4"	Transpose*
+perm@@ †
+b
+"/norm1/LayerNormalization_output_0
+/Transpose_4_output_0/MatMul_2_output_0	/MatMul_2"MatMul
+G
+/Slice_5_output_0
+/MatMul_2_output_0/Add_16_output_0/Add_16"Add
+I/Constant_43_output_0/Constant_43"Constant*
+value*J@       †
+Ionnx::Unsqueeze_363Constant_533"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_363/Unsqueeze_32_output_0/Unsqueeze_32"	Unsqueeze
+Ionnx::Unsqueeze_365Constant_535"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_365/Unsqueeze_33_output_0/Unsqueeze_33"	Unsqueeze
+Ionnx::Unsqueeze_367Constant_537"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_367/Unsqueeze_34_output_0/Unsqueeze_34"	Unsqueeze
+Ionnx::Unsqueeze_369Constant_539"Constant*
+value*J        †
+^
+/Constant_43_output_0
+onnx::Unsqueeze_369/Unsqueeze_35_output_0/Unsqueeze_35"	Unsqueeze
+î
+/Unsqueeze_32_output_0
+/Unsqueeze_33_output_0
+/Unsqueeze_34_output_0
+/Unsqueeze_35_output_0/Concat_2_output_0	/Concat_2"Concat*
+axis †
+b
+/Add_16_output_0
+/Concat_2_output_0/Reshape_3_output_0
+/Reshape_3"Reshape*
+	allowzero †
+X
+/Reshape_3_output_0/Transpose_5_output_0/Transpose_5"	Transpose*
+perm@ @@@†
+M
+k
+/Constant_output_0/Gather_15_output_0
+/Gather_15"Gather*
+axis †
+`
+/Gather_15_output_0
+/Transpose_3_output_0/Concat_3_output_0	/Concat_3"Concat*
+axis†
+M
+v
+/Constant_output_0/Gather_16_output_0
+/Gather_16"Gather*
+axis †
+`
+/Gather_16_output_0
+/Transpose_5_output_0/Concat_4_output_0	/Concat_4"Concat*
+axis†
+W
+/Concat_3_output_0/Transpose_6_output_0/Transpose_6"	Transpose*
+perm@ @@@†
+U
+/Transpose_1_output_0
+/Transpose_6_output_0/MatMul_3_output_0	/MatMul_3"MatMul
+E/Constant_44_output_0/Constant_44"Constant*
+value*J   A†
+E
+/MatMul_3_output_0
+/Constant_44_output_0/Div_output_0/Div"Div
+K
+/Div_output_0/Softmax_output_0/Softmax"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+N
+/Softmax_output_0
+/Concat_4_output_0/MatMul_4_output_0	/MatMul_4"MatMul
+W
+/MatMul_4_output_0/Transpose_7_output_0/Transpose_7"	Transpose*
+perm@ @@@†
+I/Constant_45_output_0/Constant_45"Constant*
+value*JÄ      †
+Ionnx::Unsqueeze_386Constant_556"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_386/Unsqueeze_36_output_0/Unsqueeze_36"	Unsqueeze
+Ionnx::Unsqueeze_388Constant_558"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_388/Unsqueeze_37_output_0/Unsqueeze_37"	Unsqueeze
+Ionnx::Unsqueeze_390Constant_560"Constant*
+value*J        †
+^
+/Constant_45_output_0
+onnx::Unsqueeze_390/Unsqueeze_38_output_0/Unsqueeze_38"	Unsqueeze
+|
+/Unsqueeze_36_output_0
+/Unsqueeze_37_output_0
+/Unsqueeze_38_output_0/Concat_5_output_0	/Concat_5"Concat*
+axis †
+g
+/Transpose_7_output_0
+/Concat_5_output_0/Reshape_4_output_0
+/Reshape_4"Reshape*
+	allowzero †
+w
+(w.dec.layers.0.self_attn.out_proj.weight/out_proj/Transpose_output_0/out_proj/Transpose"	Transpose*
+perm@@ †
+h
+/Reshape_4_output_0
+/out_proj/Transpose_output_0/out_proj/MatMul_output_0/out_proj/MatMul"MatMul
+o
+&w.dec.layers.0.self_attn.out_proj.bias
+/out_proj/MatMul_output_0/out_proj/Add_output_0/out_proj/Add"Add
+K
+/Reshape_output_0
+/out_proj/Add_output_0/Add_17_output_0/Add_17"Add
+∆
+/Add_17_output_0
+w.dec.layers.0.norm2.weight
+w.dec.layers.0.norm2.bias"/norm2/LayerNormalization_output_0/norm2/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+K/Constant_46_output_0/Constant_46"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_46_output_0/Unsqueeze_39_output_0/Unsqueeze_39"	Unsqueeze
+K/Constant_47_output_0/Constant_47"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_47_output_0/Unsqueeze_40_output_0/Unsqueeze_40"	Unsqueeze
+K/Constant_48_output_0/Constant_48"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_48_output_0/Unsqueeze_41_output_0/Unsqueeze_41"	Unsqueeze
+K/Constant_49_output_0/Constant_49"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_49_output_0/Unsqueeze_42_output_0/Unsqueeze_42"	Unsqueeze
+≤
+,w.dec.layers.0.multihead_attn.in_proj_weight
+/Unsqueeze_40_output_0
+/Unsqueeze_41_output_0
+/Unsqueeze_39_output_0
+/Unsqueeze_42_output_0/Slice_6_output_0/Slice_6"Slice
+K/Constant_50_output_0/Constant_50"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_50_output_0/Unsqueeze_43_output_0/Unsqueeze_43"	Unsqueeze
+K/Constant_51_output_0/Constant_51"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_51_output_0/Unsqueeze_44_output_0/Unsqueeze_44"	Unsqueeze
+K/Constant_52_output_0/Constant_52"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_52_output_0/Unsqueeze_45_output_0/Unsqueeze_45"	Unsqueeze
+K/Constant_53_output_0/Constant_53"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_53_output_0/Unsqueeze_46_output_0/Unsqueeze_46"	Unsqueeze
+∞
+*w.dec.layers.0.multihead_attn.in_proj_bias
+/Unsqueeze_44_output_0
+/Unsqueeze_45_output_0
+/Unsqueeze_43_output_0
+/Unsqueeze_46_output_0/Slice_7_output_0/Slice_7"Slice
+R
+/Slice_6_output_0/Transpose_8_output_0/Transpose_8"	Transpose*
+perm@@ †
+b
+"/norm2/LayerNormalization_output_0
+/Transpose_8_output_0/MatMul_5_output_0	/MatMul_5"MatMul
+G
+/Slice_7_output_0
+/MatMul_5_output_0/Add_18_output_0/Add_18"Add
+I/Constant_54_output_0/Constant_54"Constant*
+value*J@       †
+Ionnx::Unsqueeze_421Constant_591"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_421/Unsqueeze_47_output_0/Unsqueeze_47"	Unsqueeze
+Ionnx::Unsqueeze_423Constant_593"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_423/Unsqueeze_48_output_0/Unsqueeze_48"	Unsqueeze
+Ionnx::Unsqueeze_425Constant_595"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_425/Unsqueeze_49_output_0/Unsqueeze_49"	Unsqueeze
+Ionnx::Unsqueeze_427Constant_597"Constant*
+value*J        †
+^
+/Constant_54_output_0
+onnx::Unsqueeze_427/Unsqueeze_50_output_0/Unsqueeze_50"	Unsqueeze
+î
+/Unsqueeze_47_output_0
+/Unsqueeze_48_output_0
+/Unsqueeze_49_output_0
+/Unsqueeze_50_output_0/Concat_6_output_0	/Concat_6"Concat*
+axis †
+b
+/Add_18_output_0
+/Concat_6_output_0/Reshape_5_output_0
+/Reshape_5"Reshape*
+	allowzero †
+X
+/Reshape_5_output_0/Transpose_9_output_0/Transpose_9"	Transpose*
+perm@ @@@†
+N
+ck
+/Constant_output_0/Gather_17_output_0
+/Gather_17"Gather*
+axis †
+N
+cv
+/Constant_output_0/Gather_18_output_0
+/Gather_18"Gather*
+axis †
+Z
+/Gather_17_output_0/Transpose_10_output_0/Transpose_10"	Transpose*
+perm@ @@@†
+V
+/Transpose_9_output_0
+/Transpose_10_output_0/MatMul_6_output_0	/MatMul_6"MatMul
+E/Constant_55_output_0/Constant_55"Constant*
+value*J   A†
+I
+/MatMul_6_output_0
+/Constant_55_output_0/Div_1_output_0/Div_1"Div
+Q
+/Div_1_output_0/Softmax_1_output_0
+/Softmax_1"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+Q
+/Softmax_1_output_0
+/Gather_18_output_0/MatMul_7_output_0	/MatMul_7"MatMul
+Y
+/MatMul_7_output_0/Transpose_11_output_0/Transpose_11"	Transpose*
+perm@ @@@†
+I/Constant_56_output_0/Constant_56"Constant*
+value*JÄ      †
+Ionnx::Unsqueeze_442Constant_612"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_442/Unsqueeze_51_output_0/Unsqueeze_51"	Unsqueeze
+Ionnx::Unsqueeze_444Constant_614"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_444/Unsqueeze_52_output_0/Unsqueeze_52"	Unsqueeze
+Ionnx::Unsqueeze_446Constant_616"Constant*
+value*J        †
+^
+/Constant_56_output_0
+onnx::Unsqueeze_446/Unsqueeze_53_output_0/Unsqueeze_53"	Unsqueeze
+|
+/Unsqueeze_51_output_0
+/Unsqueeze_52_output_0
+/Unsqueeze_53_output_0/Concat_7_output_0	/Concat_7"Concat*
+axis †
+h
+/Transpose_11_output_0
+/Concat_7_output_0/Reshape_6_output_0
+/Reshape_6"Reshape*
+	allowzero †
+Ä
+-w.dec.layers.0.multihead_attn.out_proj.weight/out_proj_1/Transpose_output_0/out_proj_1/Transpose"	Transpose*
+perm@@ †
+n
+/Reshape_6_output_0
+/out_proj_1/Transpose_output_0/out_proj_1/MatMul_output_0/out_proj_1/MatMul"MatMul
+z
++w.dec.layers.0.multihead_attn.out_proj.bias
+/out_proj_1/MatMul_output_0/out_proj_1/Add_output_0/out_proj_1/Add"Add
+L
+/Add_17_output_0
+/out_proj_1/Add_output_0/Add_19_output_0/Add_19"Add
+∆
+/Add_19_output_0
+w.dec.layers.0.norm3.weight
+w.dec.layers.0.norm3.bias"/norm3/LayerNormalization_output_0/norm3/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+j
+w.dec.layers.0.linear1.weight/linear1/Transpose_output_0/linear1/Transpose"	Transpose*
+perm@@ †
+t
+"/norm3/LayerNormalization_output_0
+/linear1/Transpose_output_0/linear1/MatMul_output_0/linear1/MatMul"MatMul
+a
+w.dec.layers.0.linear1.bias
+/linear1/MatMul_output_0/linear1/Add_output_0/linear1/Add"Add
+4
+/linear1/Add_output_0/Relu_output_0/Relu"Relu
+j
+w.dec.layers.0.linear2.weight/linear2/Transpose_output_0/linear2/Transpose"	Transpose*
+perm@@ †
+`
+/Relu_output_0
+/linear2/Transpose_output_0/linear2/MatMul_output_0/linear2/MatMul"MatMul
+a
+w.dec.layers.0.linear2.bias
+/linear2/MatMul_output_0/linear2/Add_output_0/linear2/Add"Add
+I
+/Add_19_output_0
+/linear2/Add_output_0/Add_20_output_0/Add_20"Add
+ 
+/Add_20_output_0
+w.dec.layers.1.norm1.weight
+w.dec.layers.1.norm1.bias$/norm1_1/LayerNormalization_output_0/norm1_1/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+K/Constant_57_output_0/Constant_57"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_57_output_0/Unsqueeze_54_output_0/Unsqueeze_54"	Unsqueeze
+K/Constant_58_output_0/Constant_58"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_58_output_0/Unsqueeze_55_output_0/Unsqueeze_55"	Unsqueeze
+K/Constant_59_output_0/Constant_59"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_59_output_0/Unsqueeze_56_output_0/Unsqueeze_56"	Unsqueeze
+K/Constant_60_output_0/Constant_60"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_60_output_0/Unsqueeze_57_output_0/Unsqueeze_57"	Unsqueeze
+≠
+'w.dec.layers.1.self_attn.in_proj_weight
+/Unsqueeze_55_output_0
+/Unsqueeze_56_output_0
+/Unsqueeze_54_output_0
+/Unsqueeze_57_output_0/Slice_8_output_0/Slice_8"Slice
+K/Constant_61_output_0/Constant_61"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_61_output_0/Unsqueeze_58_output_0/Unsqueeze_58"	Unsqueeze
+K/Constant_62_output_0/Constant_62"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_62_output_0/Unsqueeze_59_output_0/Unsqueeze_59"	Unsqueeze
+K/Constant_63_output_0/Constant_63"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_63_output_0/Unsqueeze_60_output_0/Unsqueeze_60"	Unsqueeze
+K/Constant_64_output_0/Constant_64"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_64_output_0/Unsqueeze_61_output_0/Unsqueeze_61"	Unsqueeze
+´
+%w.dec.layers.1.self_attn.in_proj_bias
+/Unsqueeze_59_output_0
+/Unsqueeze_60_output_0
+/Unsqueeze_58_output_0
+/Unsqueeze_61_output_0/Slice_9_output_0/Slice_9"Slice
+T
+/Slice_8_output_0/Transpose_12_output_0/Transpose_12"	Transpose*
+perm@@ †
+e
+$/norm1_1/LayerNormalization_output_0
+/Transpose_12_output_0/MatMul_8_output_0	/MatMul_8"MatMul
+G
+/Slice_9_output_0
+/MatMul_8_output_0/Add_21_output_0/Add_21"Add
+I/Constant_65_output_0/Constant_65"Constant*
+value*J@       †
+Ionnx::Unsqueeze_486Constant_656"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_486/Unsqueeze_62_output_0/Unsqueeze_62"	Unsqueeze
+Ionnx::Unsqueeze_488Constant_658"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_488/Unsqueeze_63_output_0/Unsqueeze_63"	Unsqueeze
+Ionnx::Unsqueeze_490Constant_660"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_490/Unsqueeze_64_output_0/Unsqueeze_64"	Unsqueeze
+Ionnx::Unsqueeze_492Constant_662"Constant*
+value*J        †
+^
+/Constant_65_output_0
+onnx::Unsqueeze_492/Unsqueeze_65_output_0/Unsqueeze_65"	Unsqueeze
+î
+/Unsqueeze_62_output_0
+/Unsqueeze_63_output_0
+/Unsqueeze_64_output_0
+/Unsqueeze_65_output_0/Concat_8_output_0	/Concat_8"Concat*
+axis †
+b
+/Add_21_output_0
+/Concat_8_output_0/Reshape_7_output_0
+/Reshape_7"Reshape*
+	allowzero †
+Z
+/Reshape_7_output_0/Transpose_13_output_0/Transpose_13"	Transpose*
+perm@ @@@†
+K/Constant_66_output_0/Constant_66"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_66_output_0/Unsqueeze_66_output_0/Unsqueeze_66"	Unsqueeze
+K/Constant_67_output_0/Constant_67"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_67_output_0/Unsqueeze_67_output_0/Unsqueeze_67"	Unsqueeze
+K/Constant_68_output_0/Constant_68"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_68_output_0/Unsqueeze_68_output_0/Unsqueeze_68"	Unsqueeze
+K/Constant_69_output_0/Constant_69"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_69_output_0/Unsqueeze_69_output_0/Unsqueeze_69"	Unsqueeze
+Ø
+'w.dec.layers.1.self_attn.in_proj_weight
+/Unsqueeze_67_output_0
+/Unsqueeze_68_output_0
+/Unsqueeze_66_output_0
+/Unsqueeze_69_output_0/Slice_10_output_0	/Slice_10"Slice
+K/Constant_70_output_0/Constant_70"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_70_output_0/Unsqueeze_70_output_0/Unsqueeze_70"	Unsqueeze
+K/Constant_71_output_0/Constant_71"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_71_output_0/Unsqueeze_71_output_0/Unsqueeze_71"	Unsqueeze
+K/Constant_72_output_0/Constant_72"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_72_output_0/Unsqueeze_72_output_0/Unsqueeze_72"	Unsqueeze
+K/Constant_73_output_0/Constant_73"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_73_output_0/Unsqueeze_73_output_0/Unsqueeze_73"	Unsqueeze
+≠
+%w.dec.layers.1.self_attn.in_proj_bias
+/Unsqueeze_71_output_0
+/Unsqueeze_72_output_0
+/Unsqueeze_70_output_0
+/Unsqueeze_73_output_0/Slice_11_output_0	/Slice_11"Slice
+U
+/Slice_10_output_0/Transpose_14_output_0/Transpose_14"	Transpose*
+perm@@ †
+e
+$/norm1_1/LayerNormalization_output_0
+/Transpose_14_output_0/MatMul_9_output_0	/MatMul_9"MatMul
+H
+/Slice_11_output_0
+/MatMul_9_output_0/Add_22_output_0/Add_22"Add
+I/Constant_74_output_0/Constant_74"Constant*
+value*J@       †
+Ionnx::Unsqueeze_519Constant_689"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_519/Unsqueeze_74_output_0/Unsqueeze_74"	Unsqueeze
+Ionnx::Unsqueeze_521Constant_691"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_521/Unsqueeze_75_output_0/Unsqueeze_75"	Unsqueeze
+Ionnx::Unsqueeze_523Constant_693"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_523/Unsqueeze_76_output_0/Unsqueeze_76"	Unsqueeze
+Ionnx::Unsqueeze_525Constant_695"Constant*
+value*J        †
+^
+/Constant_74_output_0
+onnx::Unsqueeze_525/Unsqueeze_77_output_0/Unsqueeze_77"	Unsqueeze
+î
+/Unsqueeze_74_output_0
+/Unsqueeze_75_output_0
+/Unsqueeze_76_output_0
+/Unsqueeze_77_output_0/Concat_9_output_0	/Concat_9"Concat*
+axis †
+b
+/Add_22_output_0
+/Concat_9_output_0/Reshape_8_output_0
+/Reshape_8"Reshape*
+	allowzero †
+Z
+/Reshape_8_output_0/Transpose_15_output_0/Transpose_15"	Transpose*
+perm@ @@@†
+K/Constant_75_output_0/Constant_75"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_75_output_0/Unsqueeze_78_output_0/Unsqueeze_78"	Unsqueeze
+K/Constant_76_output_0/Constant_76"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_76_output_0/Unsqueeze_79_output_0/Unsqueeze_79"	Unsqueeze
+K/Constant_77_output_0/Constant_77"Constant*
+value*J        †
+`
+/Constant_34_output_0
+/Constant_77_output_0/Unsqueeze_80_output_0/Unsqueeze_80"	Unsqueeze
+K/Constant_78_output_0/Constant_78"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_78_output_0/Unsqueeze_81_output_0/Unsqueeze_81"	Unsqueeze
+Ø
+'w.dec.layers.1.self_attn.in_proj_weight
+/Unsqueeze_79_output_0
+/Unsqueeze_80_output_0
+/Unsqueeze_78_output_0
+/Unsqueeze_81_output_0/Slice_12_output_0	/Slice_12"Slice
+K/Constant_79_output_0/Constant_79"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_79_output_0/Unsqueeze_82_output_0/Unsqueeze_82"	Unsqueeze
+K/Constant_80_output_0/Constant_80"Constant*
+value*J        †
+`
+/Constant_24_output_0
+/Constant_80_output_0/Unsqueeze_83_output_0/Unsqueeze_83"	Unsqueeze
+K/Constant_81_output_0/Constant_81"Constant*
+value*J        †
+`
+/Constant_34_output_0
+/Constant_81_output_0/Unsqueeze_84_output_0/Unsqueeze_84"	Unsqueeze
+K/Constant_82_output_0/Constant_82"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_82_output_0/Unsqueeze_85_output_0/Unsqueeze_85"	Unsqueeze
+≠
+%w.dec.layers.1.self_attn.in_proj_bias
+/Unsqueeze_83_output_0
+/Unsqueeze_84_output_0
+/Unsqueeze_82_output_0
+/Unsqueeze_85_output_0/Slice_13_output_0	/Slice_13"Slice
+U
+/Slice_12_output_0/Transpose_16_output_0/Transpose_16"	Transpose*
+perm@@ †
+g
+$/norm1_1/LayerNormalization_output_0
+/Transpose_16_output_0/MatMul_10_output_0
+/MatMul_10"MatMul
+I
+/Slice_13_output_0
+/MatMul_10_output_0/Add_23_output_0/Add_23"Add
+I/Constant_83_output_0/Constant_83"Constant*
+value*J@       †
+Ionnx::Unsqueeze_552Constant_722"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_552/Unsqueeze_86_output_0/Unsqueeze_86"	Unsqueeze
+Ionnx::Unsqueeze_554Constant_724"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_554/Unsqueeze_87_output_0/Unsqueeze_87"	Unsqueeze
+Ionnx::Unsqueeze_556Constant_726"Constant*
+value*J        †
+]
+/Constant_6_output_0
+onnx::Unsqueeze_556/Unsqueeze_88_output_0/Unsqueeze_88"	Unsqueeze
+Ionnx::Unsqueeze_558Constant_728"Constant*
+value*J        †
+^
+/Constant_83_output_0
+onnx::Unsqueeze_558/Unsqueeze_89_output_0/Unsqueeze_89"	Unsqueeze
+ñ
+/Unsqueeze_86_output_0
+/Unsqueeze_87_output_0
+/Unsqueeze_88_output_0
+/Unsqueeze_89_output_0/Concat_10_output_0
+/Concat_10"Concat*
+axis †
+c
+/Add_23_output_0
+/Concat_10_output_0/Reshape_9_output_0
+/Reshape_9"Reshape*
+	allowzero †
+Z
+/Reshape_9_output_0/Transpose_17_output_0/Transpose_17"	Transpose*
+perm@ @@@†
+O
+k
+/Constant_1_output_0/Gather_19_output_0
+/Gather_19"Gather*
+axis †
+c
+/Gather_19_output_0
+/Transpose_15_output_0/Concat_11_output_0
+/Concat_11"Concat*
+axis†
+O
+v
+/Constant_1_output_0/Gather_20_output_0
+/Gather_20"Gather*
+axis †
+c
+/Gather_20_output_0
+/Transpose_17_output_0/Concat_12_output_0
+/Concat_12"Concat*
+axis†
+Z
+/Concat_11_output_0/Transpose_18_output_0/Transpose_18"	Transpose*
+perm@ @@@†
+Y
+/Transpose_13_output_0
+/Transpose_18_output_0/MatMul_11_output_0
+/MatMul_11"MatMul
+E/Constant_84_output_0/Constant_84"Constant*
+value*J   A†
+J
+/MatMul_11_output_0
+/Constant_84_output_0/Div_2_output_0/Div_2"Div
+Q
+/Div_2_output_0/Softmax_2_output_0
+/Softmax_2"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+S
+/Softmax_2_output_0
+/Concat_12_output_0/MatMul_12_output_0
+/MatMul_12"MatMul
+Z
+/MatMul_12_output_0/Transpose_19_output_0/Transpose_19"	Transpose*
+perm@ @@@†
+I/Constant_85_output_0/Constant_85"Constant*
+value*JÄ      †
+Ionnx::Unsqueeze_575Constant_745"Constant*
+value*J        †
+]
+/Constant_1_output_0
+onnx::Unsqueeze_575/Unsqueeze_90_output_0/Unsqueeze_90"	Unsqueeze
+Ionnx::Unsqueeze_577Constant_747"Constant*
+value*J        †
+f
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_577/Unsqueeze_91_output_0/Unsqueeze_91"	Unsqueeze
+Ionnx::Unsqueeze_579Constant_749"Constant*
+value*J        †
+^
+/Constant_85_output_0
+onnx::Unsqueeze_579/Unsqueeze_92_output_0/Unsqueeze_92"	Unsqueeze
+~
+/Unsqueeze_90_output_0
+/Unsqueeze_91_output_0
+/Unsqueeze_92_output_0/Concat_13_output_0
+/Concat_13"Concat*
+axis †
+k
+/Transpose_19_output_0
+/Concat_13_output_0/Reshape_10_output_0/Reshape_10"Reshape*
+	allowzero †
+{
+(w.dec.layers.1.self_attn.out_proj.weight/out_proj_2/Transpose_output_0/out_proj_2/Transpose"	Transpose*
+perm@@ †
+o
+/Reshape_10_output_0
+/out_proj_2/Transpose_output_0/out_proj_2/MatMul_output_0/out_proj_2/MatMul"MatMul
+u
+&w.dec.layers.1.self_attn.out_proj.bias
+/out_proj_2/MatMul_output_0/out_proj_2/Add_output_0/out_proj_2/Add"Add
+L
+/Add_20_output_0
+/out_proj_2/Add_output_0/Add_24_output_0/Add_24"Add
+ 
+/Add_24_output_0
+w.dec.layers.1.norm2.weight
+w.dec.layers.1.norm2.bias$/norm2_1/LayerNormalization_output_0/norm2_1/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+K/Constant_86_output_0/Constant_86"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_86_output_0/Unsqueeze_93_output_0/Unsqueeze_93"	Unsqueeze
+K/Constant_87_output_0/Constant_87"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_87_output_0/Unsqueeze_94_output_0/Unsqueeze_94"	Unsqueeze
+K/Constant_88_output_0/Constant_88"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_88_output_0/Unsqueeze_95_output_0/Unsqueeze_95"	Unsqueeze
+K/Constant_89_output_0/Constant_89"Constant*
+value*J        †
+_
+/Constant_1_output_0
+/Constant_89_output_0/Unsqueeze_96_output_0/Unsqueeze_96"	Unsqueeze
+¥
+,w.dec.layers.1.multihead_attn.in_proj_weight
+/Unsqueeze_94_output_0
+/Unsqueeze_95_output_0
+/Unsqueeze_93_output_0
+/Unsqueeze_96_output_0/Slice_14_output_0	/Slice_14"Slice
+K/Constant_90_output_0/Constant_90"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_90_output_0/Unsqueeze_97_output_0/Unsqueeze_97"	Unsqueeze
+K/Constant_91_output_0/Constant_91"Constant*
+value*J        †
+]
+/Constant_output_0
+/Constant_91_output_0/Unsqueeze_98_output_0/Unsqueeze_98"	Unsqueeze
+K/Constant_92_output_0/Constant_92"Constant*
+value*J        †
+`
+/Constant_14_output_0
+/Constant_92_output_0/Unsqueeze_99_output_0/Unsqueeze_99"	Unsqueeze
+K/Constant_93_output_0/Constant_93"Constant*
+value*J        †
+a
+/Constant_1_output_0
+/Constant_93_output_0/Unsqueeze_100_output_0/Unsqueeze_100"	Unsqueeze
+≥
+*w.dec.layers.1.multihead_attn.in_proj_bias
+/Unsqueeze_98_output_0
+/Unsqueeze_99_output_0
+/Unsqueeze_97_output_0
+/Unsqueeze_100_output_0/Slice_15_output_0	/Slice_15"Slice
+U
+/Slice_14_output_0/Transpose_20_output_0/Transpose_20"	Transpose*
+perm@@ †
+g
+$/norm2_1/LayerNormalization_output_0
+/Transpose_20_output_0/MatMul_13_output_0
+/MatMul_13"MatMul
+I
+/Slice_15_output_0
+/MatMul_13_output_0/Add_25_output_0/Add_25"Add
+I/Constant_94_output_0/Constant_94"Constant*
+value*J@       †
+Ionnx::Unsqueeze_610Constant_780"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_610/Unsqueeze_101_output_0/Unsqueeze_101"	Unsqueeze
+Ionnx::Unsqueeze_612Constant_782"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_612/Unsqueeze_102_output_0/Unsqueeze_102"	Unsqueeze
+Ionnx::Unsqueeze_614Constant_784"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_614/Unsqueeze_103_output_0/Unsqueeze_103"	Unsqueeze
+Ionnx::Unsqueeze_616Constant_786"Constant*
+value*J        †
+`
+/Constant_94_output_0
+onnx::Unsqueeze_616/Unsqueeze_104_output_0/Unsqueeze_104"	Unsqueeze
+ö
+/Unsqueeze_101_output_0
+/Unsqueeze_102_output_0
+/Unsqueeze_103_output_0
+/Unsqueeze_104_output_0/Concat_14_output_0
+/Concat_14"Concat*
+axis †
+e
+/Add_25_output_0
+/Concat_14_output_0/Reshape_11_output_0/Reshape_11"Reshape*
+	allowzero †
+[
+/Reshape_11_output_0/Transpose_21_output_0/Transpose_21"	Transpose*
+perm@ @@@†
+P
+ck
+/Constant_1_output_0/Gather_21_output_0
+/Gather_21"Gather*
+axis †
+P
+cv
+/Constant_1_output_0/Gather_22_output_0
+/Gather_22"Gather*
+axis †
+Z
+/Gather_21_output_0/Transpose_22_output_0/Transpose_22"	Transpose*
+perm@ @@@†
+Y
+/Transpose_21_output_0
+/Transpose_22_output_0/MatMul_14_output_0
+/MatMul_14"MatMul
+E/Constant_95_output_0/Constant_95"Constant*
+value*J   A†
+J
+/MatMul_14_output_0
+/Constant_95_output_0/Div_3_output_0/Div_3"Div
+Q
+/Div_3_output_0/Softmax_3_output_0
+/Softmax_3"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+S
+/Softmax_3_output_0
+/Gather_22_output_0/MatMul_15_output_0
+/MatMul_15"MatMul
+Z
+/MatMul_15_output_0/Transpose_23_output_0/Transpose_23"	Transpose*
+perm@ @@@†
+I/Constant_96_output_0/Constant_96"Constant*
+value*JÄ      †
+Ionnx::Unsqueeze_631Constant_801"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_631/Unsqueeze_105_output_0/Unsqueeze_105"	Unsqueeze
+Ionnx::Unsqueeze_633Constant_803"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_633/Unsqueeze_106_output_0/Unsqueeze_106"	Unsqueeze
+Ionnx::Unsqueeze_635Constant_805"Constant*
+value*J        †
+`
+/Constant_96_output_0
+onnx::Unsqueeze_635/Unsqueeze_107_output_0/Unsqueeze_107"	Unsqueeze
+Å
+/Unsqueeze_105_output_0
+/Unsqueeze_106_output_0
+/Unsqueeze_107_output_0/Concat_15_output_0
+/Concat_15"Concat*
+axis †
+k
+/Transpose_23_output_0
+/Concat_15_output_0/Reshape_12_output_0/Reshape_12"Reshape*
+	allowzero †
+Ä
+-w.dec.layers.1.multihead_attn.out_proj.weight/out_proj_3/Transpose_output_0/out_proj_3/Transpose"	Transpose*
+perm@@ †
+o
+/Reshape_12_output_0
+/out_proj_3/Transpose_output_0/out_proj_3/MatMul_output_0/out_proj_3/MatMul"MatMul
+z
++w.dec.layers.1.multihead_attn.out_proj.bias
+/out_proj_3/MatMul_output_0/out_proj_3/Add_output_0/out_proj_3/Add"Add
+L
+/Add_24_output_0
+/out_proj_3/Add_output_0/Add_26_output_0/Add_26"Add
+ 
+/Add_26_output_0
+w.dec.layers.1.norm3.weight
+w.dec.layers.1.norm3.bias$/norm3_1/LayerNormalization_output_0/norm3_1/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+n
+w.dec.layers.1.linear1.weight/linear1_1/Transpose_output_0/linear1_1/Transpose"	Transpose*
+perm@@ †
+|
+$/norm3_1/LayerNormalization_output_0
+/linear1_1/Transpose_output_0/linear1_1/MatMul_output_0/linear1_1/MatMul"MatMul
+g
+w.dec.layers.1.linear1.bias
+/linear1_1/MatMul_output_0/linear1_1/Add_output_0/linear1_1/Add"Add
+:
+/linear1_1/Add_output_0/Relu_1_output_0/Relu_1"Relu
+n
+w.dec.layers.1.linear2.weight/linear2_1/Transpose_output_0/linear2_1/Transpose"	Transpose*
+perm@@ †
+h
+/Relu_1_output_0
+/linear2_1/Transpose_output_0/linear2_1/MatMul_output_0/linear2_1/MatMul"MatMul
+g
+w.dec.layers.1.linear2.bias
+/linear2_1/MatMul_output_0/linear2_1/Add_output_0/linear2_1/Add"Add
+K
+/Add_26_output_0
+/linear2_1/Add_output_0/Add_27_output_0/Add_27"Add
+ 
+/Add_27_output_0
+w.dec.layers.2.norm1.weight
+w.dec.layers.2.norm1.bias$/norm1_2/LayerNormalization_output_0/norm1_2/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+K/Constant_97_output_0/Constant_97"Constant*
+value*J        †
+_
+/Constant_output_0
+/Constant_97_output_0/Unsqueeze_108_output_0/Unsqueeze_108"	Unsqueeze
+K/Constant_98_output_0/Constant_98"Constant*
+value*J        †
+_
+/Constant_output_0
+/Constant_98_output_0/Unsqueeze_109_output_0/Unsqueeze_109"	Unsqueeze
+K/Constant_99_output_0/Constant_99"Constant*
+value*J        †
+b
+/Constant_14_output_0
+/Constant_99_output_0/Unsqueeze_110_output_0/Unsqueeze_110"	Unsqueeze
+M/Constant_100_output_0/Constant_100"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_100_output_0/Unsqueeze_111_output_0/Unsqueeze_111"	Unsqueeze
+≥
+'w.dec.layers.2.self_attn.in_proj_weight
+/Unsqueeze_109_output_0
+/Unsqueeze_110_output_0
+/Unsqueeze_108_output_0
+/Unsqueeze_111_output_0/Slice_16_output_0	/Slice_16"Slice
+M/Constant_101_output_0/Constant_101"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_101_output_0/Unsqueeze_112_output_0/Unsqueeze_112"	Unsqueeze
+M/Constant_102_output_0/Constant_102"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_102_output_0/Unsqueeze_113_output_0/Unsqueeze_113"	Unsqueeze
+M/Constant_103_output_0/Constant_103"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_103_output_0/Unsqueeze_114_output_0/Unsqueeze_114"	Unsqueeze
+M/Constant_104_output_0/Constant_104"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_104_output_0/Unsqueeze_115_output_0/Unsqueeze_115"	Unsqueeze
+±
+%w.dec.layers.2.self_attn.in_proj_bias
+/Unsqueeze_113_output_0
+/Unsqueeze_114_output_0
+/Unsqueeze_112_output_0
+/Unsqueeze_115_output_0/Slice_17_output_0	/Slice_17"Slice
+U
+/Slice_16_output_0/Transpose_24_output_0/Transpose_24"	Transpose*
+perm@@ †
+g
+$/norm1_2/LayerNormalization_output_0
+/Transpose_24_output_0/MatMul_16_output_0
+/MatMul_16"MatMul
+I
+/Slice_17_output_0
+/MatMul_16_output_0/Add_28_output_0/Add_28"Add
+K/Constant_105_output_0/Constant_105"Constant*
+value*J@       †
+Ionnx::Unsqueeze_675Constant_845"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_675/Unsqueeze_116_output_0/Unsqueeze_116"	Unsqueeze
+Ionnx::Unsqueeze_677Constant_847"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_677/Unsqueeze_117_output_0/Unsqueeze_117"	Unsqueeze
+Ionnx::Unsqueeze_679Constant_849"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_679/Unsqueeze_118_output_0/Unsqueeze_118"	Unsqueeze
+Ionnx::Unsqueeze_681Constant_851"Constant*
+value*J        †
+a
+/Constant_105_output_0
+onnx::Unsqueeze_681/Unsqueeze_119_output_0/Unsqueeze_119"	Unsqueeze
+ö
+/Unsqueeze_116_output_0
+/Unsqueeze_117_output_0
+/Unsqueeze_118_output_0
+/Unsqueeze_119_output_0/Concat_16_output_0
+/Concat_16"Concat*
+axis †
+e
+/Add_28_output_0
+/Concat_16_output_0/Reshape_13_output_0/Reshape_13"Reshape*
+	allowzero †
+[
+/Reshape_13_output_0/Transpose_25_output_0/Transpose_25"	Transpose*
+perm@ @@@†
+M/Constant_106_output_0/Constant_106"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_106_output_0/Unsqueeze_120_output_0/Unsqueeze_120"	Unsqueeze
+M/Constant_107_output_0/Constant_107"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_107_output_0/Unsqueeze_121_output_0/Unsqueeze_121"	Unsqueeze
+M/Constant_108_output_0/Constant_108"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_108_output_0/Unsqueeze_122_output_0/Unsqueeze_122"	Unsqueeze
+M/Constant_109_output_0/Constant_109"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_109_output_0/Unsqueeze_123_output_0/Unsqueeze_123"	Unsqueeze
+≥
+'w.dec.layers.2.self_attn.in_proj_weight
+/Unsqueeze_121_output_0
+/Unsqueeze_122_output_0
+/Unsqueeze_120_output_0
+/Unsqueeze_123_output_0/Slice_18_output_0	/Slice_18"Slice
+M/Constant_110_output_0/Constant_110"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_110_output_0/Unsqueeze_124_output_0/Unsqueeze_124"	Unsqueeze
+M/Constant_111_output_0/Constant_111"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_111_output_0/Unsqueeze_125_output_0/Unsqueeze_125"	Unsqueeze
+M/Constant_112_output_0/Constant_112"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_112_output_0/Unsqueeze_126_output_0/Unsqueeze_126"	Unsqueeze
+M/Constant_113_output_0/Constant_113"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_113_output_0/Unsqueeze_127_output_0/Unsqueeze_127"	Unsqueeze
+±
+%w.dec.layers.2.self_attn.in_proj_bias
+/Unsqueeze_125_output_0
+/Unsqueeze_126_output_0
+/Unsqueeze_124_output_0
+/Unsqueeze_127_output_0/Slice_19_output_0	/Slice_19"Slice
+U
+/Slice_18_output_0/Transpose_26_output_0/Transpose_26"	Transpose*
+perm@@ †
+g
+$/norm1_2/LayerNormalization_output_0
+/Transpose_26_output_0/MatMul_17_output_0
+/MatMul_17"MatMul
+I
+/Slice_19_output_0
+/MatMul_17_output_0/Add_29_output_0/Add_29"Add
+K/Constant_114_output_0/Constant_114"Constant*
+value*J@       †
+Ionnx::Unsqueeze_708Constant_878"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_708/Unsqueeze_128_output_0/Unsqueeze_128"	Unsqueeze
+Ionnx::Unsqueeze_710Constant_880"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_710/Unsqueeze_129_output_0/Unsqueeze_129"	Unsqueeze
+Ionnx::Unsqueeze_712Constant_882"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_712/Unsqueeze_130_output_0/Unsqueeze_130"	Unsqueeze
+Ionnx::Unsqueeze_714Constant_884"Constant*
+value*J        †
+a
+/Constant_114_output_0
+onnx::Unsqueeze_714/Unsqueeze_131_output_0/Unsqueeze_131"	Unsqueeze
+ö
+/Unsqueeze_128_output_0
+/Unsqueeze_129_output_0
+/Unsqueeze_130_output_0
+/Unsqueeze_131_output_0/Concat_17_output_0
+/Concat_17"Concat*
+axis †
+e
+/Add_29_output_0
+/Concat_17_output_0/Reshape_14_output_0/Reshape_14"Reshape*
+	allowzero †
+[
+/Reshape_14_output_0/Transpose_27_output_0/Transpose_27"	Transpose*
+perm@ @@@†
+M/Constant_115_output_0/Constant_115"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_115_output_0/Unsqueeze_132_output_0/Unsqueeze_132"	Unsqueeze
+M/Constant_116_output_0/Constant_116"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_116_output_0/Unsqueeze_133_output_0/Unsqueeze_133"	Unsqueeze
+M/Constant_117_output_0/Constant_117"Constant*
+value*J        †
+c
+/Constant_34_output_0
+/Constant_117_output_0/Unsqueeze_134_output_0/Unsqueeze_134"	Unsqueeze
+M/Constant_118_output_0/Constant_118"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_118_output_0/Unsqueeze_135_output_0/Unsqueeze_135"	Unsqueeze
+≥
+'w.dec.layers.2.self_attn.in_proj_weight
+/Unsqueeze_133_output_0
+/Unsqueeze_134_output_0
+/Unsqueeze_132_output_0
+/Unsqueeze_135_output_0/Slice_20_output_0	/Slice_20"Slice
+M/Constant_119_output_0/Constant_119"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_119_output_0/Unsqueeze_136_output_0/Unsqueeze_136"	Unsqueeze
+M/Constant_120_output_0/Constant_120"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_120_output_0/Unsqueeze_137_output_0/Unsqueeze_137"	Unsqueeze
+M/Constant_121_output_0/Constant_121"Constant*
+value*J        †
+c
+/Constant_34_output_0
+/Constant_121_output_0/Unsqueeze_138_output_0/Unsqueeze_138"	Unsqueeze
+M/Constant_122_output_0/Constant_122"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_122_output_0/Unsqueeze_139_output_0/Unsqueeze_139"	Unsqueeze
+±
+%w.dec.layers.2.self_attn.in_proj_bias
+/Unsqueeze_137_output_0
+/Unsqueeze_138_output_0
+/Unsqueeze_136_output_0
+/Unsqueeze_139_output_0/Slice_21_output_0	/Slice_21"Slice
+U
+/Slice_20_output_0/Transpose_28_output_0/Transpose_28"	Transpose*
+perm@@ †
+g
+$/norm1_2/LayerNormalization_output_0
+/Transpose_28_output_0/MatMul_18_output_0
+/MatMul_18"MatMul
+I
+/Slice_21_output_0
+/MatMul_18_output_0/Add_30_output_0/Add_30"Add
+K/Constant_123_output_0/Constant_123"Constant*
+value*J@       †
+Ionnx::Unsqueeze_741Constant_911"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_741/Unsqueeze_140_output_0/Unsqueeze_140"	Unsqueeze
+Ionnx::Unsqueeze_743Constant_913"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_743/Unsqueeze_141_output_0/Unsqueeze_141"	Unsqueeze
+Ionnx::Unsqueeze_745Constant_915"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_745/Unsqueeze_142_output_0/Unsqueeze_142"	Unsqueeze
+Ionnx::Unsqueeze_747Constant_917"Constant*
+value*J        †
+a
+/Constant_123_output_0
+onnx::Unsqueeze_747/Unsqueeze_143_output_0/Unsqueeze_143"	Unsqueeze
+ö
+/Unsqueeze_140_output_0
+/Unsqueeze_141_output_0
+/Unsqueeze_142_output_0
+/Unsqueeze_143_output_0/Concat_18_output_0
+/Concat_18"Concat*
+axis †
+e
+/Add_30_output_0
+/Concat_18_output_0/Reshape_15_output_0/Reshape_15"Reshape*
+	allowzero †
+[
+/Reshape_15_output_0/Transpose_29_output_0/Transpose_29"	Transpose*
+perm@ @@@†
+O
+k
+/Constant_2_output_0/Gather_23_output_0
+/Gather_23"Gather*
+axis †
+c
+/Gather_23_output_0
+/Transpose_27_output_0/Concat_19_output_0
+/Concat_19"Concat*
+axis†
+O
+v
+/Constant_2_output_0/Gather_24_output_0
+/Gather_24"Gather*
+axis †
+c
+/Gather_24_output_0
+/Transpose_29_output_0/Concat_20_output_0
+/Concat_20"Concat*
+axis†
+Z
+/Concat_19_output_0/Transpose_30_output_0/Transpose_30"	Transpose*
+perm@ @@@†
+Y
+/Transpose_25_output_0
+/Transpose_30_output_0/MatMul_19_output_0
+/MatMul_19"MatMul
+G/Constant_124_output_0/Constant_124"Constant*
+value*J   A†
+K
+/MatMul_19_output_0
+/Constant_124_output_0/Div_4_output_0/Div_4"Div
+Q
+/Div_4_output_0/Softmax_4_output_0
+/Softmax_4"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+S
+/Softmax_4_output_0
+/Concat_20_output_0/MatMul_20_output_0
+/MatMul_20"MatMul
+Z
+/MatMul_20_output_0/Transpose_31_output_0/Transpose_31"	Transpose*
+perm@ @@@†
+K/Constant_125_output_0/Constant_125"Constant*
+value*JÄ      †
+Ionnx::Unsqueeze_764Constant_934"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_764/Unsqueeze_144_output_0/Unsqueeze_144"	Unsqueeze
+Ionnx::Unsqueeze_766Constant_936"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_766/Unsqueeze_145_output_0/Unsqueeze_145"	Unsqueeze
+Ionnx::Unsqueeze_768Constant_938"Constant*
+value*J        †
+a
+/Constant_125_output_0
+onnx::Unsqueeze_768/Unsqueeze_146_output_0/Unsqueeze_146"	Unsqueeze
+Å
+/Unsqueeze_144_output_0
+/Unsqueeze_145_output_0
+/Unsqueeze_146_output_0/Concat_21_output_0
+/Concat_21"Concat*
+axis †
+k
+/Transpose_31_output_0
+/Concat_21_output_0/Reshape_16_output_0/Reshape_16"Reshape*
+	allowzero †
+{
+(w.dec.layers.2.self_attn.out_proj.weight/out_proj_4/Transpose_output_0/out_proj_4/Transpose"	Transpose*
+perm@@ †
+o
+/Reshape_16_output_0
+/out_proj_4/Transpose_output_0/out_proj_4/MatMul_output_0/out_proj_4/MatMul"MatMul
+u
+&w.dec.layers.2.self_attn.out_proj.bias
+/out_proj_4/MatMul_output_0/out_proj_4/Add_output_0/out_proj_4/Add"Add
+L
+/Add_27_output_0
+/out_proj_4/Add_output_0/Add_31_output_0/Add_31"Add
+ 
+/Add_31_output_0
+w.dec.layers.2.norm2.weight
+w.dec.layers.2.norm2.bias$/norm2_2/LayerNormalization_output_0/norm2_2/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+M/Constant_126_output_0/Constant_126"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_126_output_0/Unsqueeze_147_output_0/Unsqueeze_147"	Unsqueeze
+M/Constant_127_output_0/Constant_127"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_127_output_0/Unsqueeze_148_output_0/Unsqueeze_148"	Unsqueeze
+M/Constant_128_output_0/Constant_128"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_128_output_0/Unsqueeze_149_output_0/Unsqueeze_149"	Unsqueeze
+M/Constant_129_output_0/Constant_129"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_129_output_0/Unsqueeze_150_output_0/Unsqueeze_150"	Unsqueeze
+∏
+,w.dec.layers.2.multihead_attn.in_proj_weight
+/Unsqueeze_148_output_0
+/Unsqueeze_149_output_0
+/Unsqueeze_147_output_0
+/Unsqueeze_150_output_0/Slice_22_output_0	/Slice_22"Slice
+M/Constant_130_output_0/Constant_130"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_130_output_0/Unsqueeze_151_output_0/Unsqueeze_151"	Unsqueeze
+M/Constant_131_output_0/Constant_131"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_131_output_0/Unsqueeze_152_output_0/Unsqueeze_152"	Unsqueeze
+M/Constant_132_output_0/Constant_132"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_132_output_0/Unsqueeze_153_output_0/Unsqueeze_153"	Unsqueeze
+M/Constant_133_output_0/Constant_133"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_133_output_0/Unsqueeze_154_output_0/Unsqueeze_154"	Unsqueeze
+∂
+*w.dec.layers.2.multihead_attn.in_proj_bias
+/Unsqueeze_152_output_0
+/Unsqueeze_153_output_0
+/Unsqueeze_151_output_0
+/Unsqueeze_154_output_0/Slice_23_output_0	/Slice_23"Slice
+U
+/Slice_22_output_0/Transpose_32_output_0/Transpose_32"	Transpose*
+perm@@ †
+g
+$/norm2_2/LayerNormalization_output_0
+/Transpose_32_output_0/MatMul_21_output_0
+/MatMul_21"MatMul
+I
+/Slice_23_output_0
+/MatMul_21_output_0/Add_32_output_0/Add_32"Add
+K/Constant_134_output_0/Constant_134"Constant*
+value*J@       †
+Ionnx::Unsqueeze_799Constant_969"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_799/Unsqueeze_155_output_0/Unsqueeze_155"	Unsqueeze
+Ionnx::Unsqueeze_801Constant_971"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_801/Unsqueeze_156_output_0/Unsqueeze_156"	Unsqueeze
+Ionnx::Unsqueeze_803Constant_973"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_803/Unsqueeze_157_output_0/Unsqueeze_157"	Unsqueeze
+Ionnx::Unsqueeze_805Constant_975"Constant*
+value*J        †
+a
+/Constant_134_output_0
+onnx::Unsqueeze_805/Unsqueeze_158_output_0/Unsqueeze_158"	Unsqueeze
+ö
+/Unsqueeze_155_output_0
+/Unsqueeze_156_output_0
+/Unsqueeze_157_output_0
+/Unsqueeze_158_output_0/Concat_22_output_0
+/Concat_22"Concat*
+axis †
+e
+/Add_32_output_0
+/Concat_22_output_0/Reshape_17_output_0/Reshape_17"Reshape*
+	allowzero †
+[
+/Reshape_17_output_0/Transpose_33_output_0/Transpose_33"	Transpose*
+perm@ @@@†
+P
+ck
+/Constant_2_output_0/Gather_25_output_0
+/Gather_25"Gather*
+axis †
+P
+cv
+/Constant_2_output_0/Gather_26_output_0
+/Gather_26"Gather*
+axis †
+Z
+/Gather_25_output_0/Transpose_34_output_0/Transpose_34"	Transpose*
+perm@ @@@†
+Y
+/Transpose_33_output_0
+/Transpose_34_output_0/MatMul_22_output_0
+/MatMul_22"MatMul
+G/Constant_135_output_0/Constant_135"Constant*
+value*J   A†
+K
+/MatMul_22_output_0
+/Constant_135_output_0/Div_5_output_0/Div_5"Div
+Q
+/Div_5_output_0/Softmax_5_output_0
+/Softmax_5"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+S
+/Softmax_5_output_0
+/Gather_26_output_0/MatMul_23_output_0
+/MatMul_23"MatMul
+Z
+/MatMul_23_output_0/Transpose_35_output_0/Transpose_35"	Transpose*
+perm@ @@@†
+K/Constant_136_output_0/Constant_136"Constant*
+value*JÄ      †
+Ionnx::Unsqueeze_820Constant_990"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_820/Unsqueeze_159_output_0/Unsqueeze_159"	Unsqueeze
+Ionnx::Unsqueeze_822Constant_992"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_822/Unsqueeze_160_output_0/Unsqueeze_160"	Unsqueeze
+Ionnx::Unsqueeze_824Constant_994"Constant*
+value*J        †
+a
+/Constant_136_output_0
+onnx::Unsqueeze_824/Unsqueeze_161_output_0/Unsqueeze_161"	Unsqueeze
+Å
+/Unsqueeze_159_output_0
+/Unsqueeze_160_output_0
+/Unsqueeze_161_output_0/Concat_23_output_0
+/Concat_23"Concat*
+axis †
+k
+/Transpose_35_output_0
+/Concat_23_output_0/Reshape_18_output_0/Reshape_18"Reshape*
+	allowzero †
+Ä
+-w.dec.layers.2.multihead_attn.out_proj.weight/out_proj_5/Transpose_output_0/out_proj_5/Transpose"	Transpose*
+perm@@ †
+o
+/Reshape_18_output_0
+/out_proj_5/Transpose_output_0/out_proj_5/MatMul_output_0/out_proj_5/MatMul"MatMul
+z
++w.dec.layers.2.multihead_attn.out_proj.bias
+/out_proj_5/MatMul_output_0/out_proj_5/Add_output_0/out_proj_5/Add"Add
+L
+/Add_31_output_0
+/out_proj_5/Add_output_0/Add_33_output_0/Add_33"Add
+ 
+/Add_33_output_0
+w.dec.layers.2.norm3.weight
+w.dec.layers.2.norm3.bias$/norm3_2/LayerNormalization_output_0/norm3_2/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+n
+w.dec.layers.2.linear1.weight/linear1_2/Transpose_output_0/linear1_2/Transpose"	Transpose*
+perm@@ †
+|
+$/norm3_2/LayerNormalization_output_0
+/linear1_2/Transpose_output_0/linear1_2/MatMul_output_0/linear1_2/MatMul"MatMul
+g
+w.dec.layers.2.linear1.bias
+/linear1_2/MatMul_output_0/linear1_2/Add_output_0/linear1_2/Add"Add
+:
+/linear1_2/Add_output_0/Relu_2_output_0/Relu_2"Relu
+n
+w.dec.layers.2.linear2.weight/linear2_2/Transpose_output_0/linear2_2/Transpose"	Transpose*
+perm@@ †
+h
+/Relu_2_output_0
+/linear2_2/Transpose_output_0/linear2_2/MatMul_output_0/linear2_2/MatMul"MatMul
+g
+w.dec.layers.2.linear2.bias
+/linear2_2/MatMul_output_0/linear2_2/Add_output_0/linear2_2/Add"Add
+K
+/Add_33_output_0
+/linear2_2/Add_output_0/Add_34_output_0/Add_34"Add
+ 
+/Add_34_output_0
+w.dec.layers.3.norm1.weight
+w.dec.layers.3.norm1.bias$/norm1_3/LayerNormalization_output_0/norm1_3/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+M/Constant_137_output_0/Constant_137"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_137_output_0/Unsqueeze_162_output_0/Unsqueeze_162"	Unsqueeze
+M/Constant_138_output_0/Constant_138"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_138_output_0/Unsqueeze_163_output_0/Unsqueeze_163"	Unsqueeze
+M/Constant_139_output_0/Constant_139"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_139_output_0/Unsqueeze_164_output_0/Unsqueeze_164"	Unsqueeze
+M/Constant_140_output_0/Constant_140"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_140_output_0/Unsqueeze_165_output_0/Unsqueeze_165"	Unsqueeze
+≥
+'w.dec.layers.3.self_attn.in_proj_weight
+/Unsqueeze_163_output_0
+/Unsqueeze_164_output_0
+/Unsqueeze_162_output_0
+/Unsqueeze_165_output_0/Slice_24_output_0	/Slice_24"Slice
+M/Constant_141_output_0/Constant_141"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_141_output_0/Unsqueeze_166_output_0/Unsqueeze_166"	Unsqueeze
+M/Constant_142_output_0/Constant_142"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_142_output_0/Unsqueeze_167_output_0/Unsqueeze_167"	Unsqueeze
+M/Constant_143_output_0/Constant_143"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_143_output_0/Unsqueeze_168_output_0/Unsqueeze_168"	Unsqueeze
+M/Constant_144_output_0/Constant_144"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_144_output_0/Unsqueeze_169_output_0/Unsqueeze_169"	Unsqueeze
+±
+%w.dec.layers.3.self_attn.in_proj_bias
+/Unsqueeze_167_output_0
+/Unsqueeze_168_output_0
+/Unsqueeze_166_output_0
+/Unsqueeze_169_output_0/Slice_25_output_0	/Slice_25"Slice
+U
+/Slice_24_output_0/Transpose_36_output_0/Transpose_36"	Transpose*
+perm@@ †
+g
+$/norm1_3/LayerNormalization_output_0
+/Transpose_36_output_0/MatMul_24_output_0
+/MatMul_24"MatMul
+I
+/Slice_25_output_0
+/MatMul_24_output_0/Add_35_output_0/Add_35"Add
+K/Constant_145_output_0/Constant_145"Constant*
+value*J@       †
+Jonnx::Unsqueeze_864Constant_1034"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_864/Unsqueeze_170_output_0/Unsqueeze_170"	Unsqueeze
+Jonnx::Unsqueeze_866Constant_1036"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_866/Unsqueeze_171_output_0/Unsqueeze_171"	Unsqueeze
+Jonnx::Unsqueeze_868Constant_1038"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_868/Unsqueeze_172_output_0/Unsqueeze_172"	Unsqueeze
+Jonnx::Unsqueeze_870Constant_1040"Constant*
+value*J        †
+a
+/Constant_145_output_0
+onnx::Unsqueeze_870/Unsqueeze_173_output_0/Unsqueeze_173"	Unsqueeze
+ö
+/Unsqueeze_170_output_0
+/Unsqueeze_171_output_0
+/Unsqueeze_172_output_0
+/Unsqueeze_173_output_0/Concat_24_output_0
+/Concat_24"Concat*
+axis †
+e
+/Add_35_output_0
+/Concat_24_output_0/Reshape_19_output_0/Reshape_19"Reshape*
+	allowzero †
+[
+/Reshape_19_output_0/Transpose_37_output_0/Transpose_37"	Transpose*
+perm@ @@@†
+M/Constant_146_output_0/Constant_146"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_146_output_0/Unsqueeze_174_output_0/Unsqueeze_174"	Unsqueeze
+M/Constant_147_output_0/Constant_147"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_147_output_0/Unsqueeze_175_output_0/Unsqueeze_175"	Unsqueeze
+M/Constant_148_output_0/Constant_148"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_148_output_0/Unsqueeze_176_output_0/Unsqueeze_176"	Unsqueeze
+M/Constant_149_output_0/Constant_149"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_149_output_0/Unsqueeze_177_output_0/Unsqueeze_177"	Unsqueeze
+≥
+'w.dec.layers.3.self_attn.in_proj_weight
+/Unsqueeze_175_output_0
+/Unsqueeze_176_output_0
+/Unsqueeze_174_output_0
+/Unsqueeze_177_output_0/Slice_26_output_0	/Slice_26"Slice
+M/Constant_150_output_0/Constant_150"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_150_output_0/Unsqueeze_178_output_0/Unsqueeze_178"	Unsqueeze
+M/Constant_151_output_0/Constant_151"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_151_output_0/Unsqueeze_179_output_0/Unsqueeze_179"	Unsqueeze
+M/Constant_152_output_0/Constant_152"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_152_output_0/Unsqueeze_180_output_0/Unsqueeze_180"	Unsqueeze
+M/Constant_153_output_0/Constant_153"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_153_output_0/Unsqueeze_181_output_0/Unsqueeze_181"	Unsqueeze
+±
+%w.dec.layers.3.self_attn.in_proj_bias
+/Unsqueeze_179_output_0
+/Unsqueeze_180_output_0
+/Unsqueeze_178_output_0
+/Unsqueeze_181_output_0/Slice_27_output_0	/Slice_27"Slice
+U
+/Slice_26_output_0/Transpose_38_output_0/Transpose_38"	Transpose*
+perm@@ †
+g
+$/norm1_3/LayerNormalization_output_0
+/Transpose_38_output_0/MatMul_25_output_0
+/MatMul_25"MatMul
+I
+/Slice_27_output_0
+/MatMul_25_output_0/Add_36_output_0/Add_36"Add
+K/Constant_154_output_0/Constant_154"Constant*
+value*J@       †
+Jonnx::Unsqueeze_897Constant_1067"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_897/Unsqueeze_182_output_0/Unsqueeze_182"	Unsqueeze
+Jonnx::Unsqueeze_899Constant_1069"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_899/Unsqueeze_183_output_0/Unsqueeze_183"	Unsqueeze
+Jonnx::Unsqueeze_901Constant_1071"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_901/Unsqueeze_184_output_0/Unsqueeze_184"	Unsqueeze
+Jonnx::Unsqueeze_903Constant_1073"Constant*
+value*J        †
+a
+/Constant_154_output_0
+onnx::Unsqueeze_903/Unsqueeze_185_output_0/Unsqueeze_185"	Unsqueeze
+ö
+/Unsqueeze_182_output_0
+/Unsqueeze_183_output_0
+/Unsqueeze_184_output_0
+/Unsqueeze_185_output_0/Concat_25_output_0
+/Concat_25"Concat*
+axis †
+e
+/Add_36_output_0
+/Concat_25_output_0/Reshape_20_output_0/Reshape_20"Reshape*
+	allowzero †
+[
+/Reshape_20_output_0/Transpose_39_output_0/Transpose_39"	Transpose*
+perm@ @@@†
+M/Constant_155_output_0/Constant_155"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_155_output_0/Unsqueeze_186_output_0/Unsqueeze_186"	Unsqueeze
+M/Constant_156_output_0/Constant_156"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_156_output_0/Unsqueeze_187_output_0/Unsqueeze_187"	Unsqueeze
+M/Constant_157_output_0/Constant_157"Constant*
+value*J        †
+c
+/Constant_34_output_0
+/Constant_157_output_0/Unsqueeze_188_output_0/Unsqueeze_188"	Unsqueeze
+M/Constant_158_output_0/Constant_158"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_158_output_0/Unsqueeze_189_output_0/Unsqueeze_189"	Unsqueeze
+≥
+'w.dec.layers.3.self_attn.in_proj_weight
+/Unsqueeze_187_output_0
+/Unsqueeze_188_output_0
+/Unsqueeze_186_output_0
+/Unsqueeze_189_output_0/Slice_28_output_0	/Slice_28"Slice
+M/Constant_159_output_0/Constant_159"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_159_output_0/Unsqueeze_190_output_0/Unsqueeze_190"	Unsqueeze
+M/Constant_160_output_0/Constant_160"Constant*
+value*J        †
+c
+/Constant_24_output_0
+/Constant_160_output_0/Unsqueeze_191_output_0/Unsqueeze_191"	Unsqueeze
+M/Constant_161_output_0/Constant_161"Constant*
+value*J        †
+c
+/Constant_34_output_0
+/Constant_161_output_0/Unsqueeze_192_output_0/Unsqueeze_192"	Unsqueeze
+M/Constant_162_output_0/Constant_162"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_162_output_0/Unsqueeze_193_output_0/Unsqueeze_193"	Unsqueeze
+±
+%w.dec.layers.3.self_attn.in_proj_bias
+/Unsqueeze_191_output_0
+/Unsqueeze_192_output_0
+/Unsqueeze_190_output_0
+/Unsqueeze_193_output_0/Slice_29_output_0	/Slice_29"Slice
+U
+/Slice_28_output_0/Transpose_40_output_0/Transpose_40"	Transpose*
+perm@@ †
+g
+$/norm1_3/LayerNormalization_output_0
+/Transpose_40_output_0/MatMul_26_output_0
+/MatMul_26"MatMul
+I
+/Slice_29_output_0
+/MatMul_26_output_0/Add_37_output_0/Add_37"Add
+K/Constant_163_output_0/Constant_163"Constant*
+value*J@       †
+Jonnx::Unsqueeze_930Constant_1100"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_930/Unsqueeze_194_output_0/Unsqueeze_194"	Unsqueeze
+Jonnx::Unsqueeze_932Constant_1102"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_932/Unsqueeze_195_output_0/Unsqueeze_195"	Unsqueeze
+Jonnx::Unsqueeze_934Constant_1104"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_934/Unsqueeze_196_output_0/Unsqueeze_196"	Unsqueeze
+Jonnx::Unsqueeze_936Constant_1106"Constant*
+value*J        †
+a
+/Constant_163_output_0
+onnx::Unsqueeze_936/Unsqueeze_197_output_0/Unsqueeze_197"	Unsqueeze
+ö
+/Unsqueeze_194_output_0
+/Unsqueeze_195_output_0
+/Unsqueeze_196_output_0
+/Unsqueeze_197_output_0/Concat_26_output_0
+/Concat_26"Concat*
+axis †
+e
+/Add_37_output_0
+/Concat_26_output_0/Reshape_21_output_0/Reshape_21"Reshape*
+	allowzero †
+[
+/Reshape_21_output_0/Transpose_41_output_0/Transpose_41"	Transpose*
+perm@ @@@†
+O
+k
+/Constant_3_output_0/Gather_27_output_0
+/Gather_27"Gather*
+axis †
+c
+/Gather_27_output_0
+/Transpose_39_output_0/Concat_27_output_0
+/Concat_27"Concat*
+axis†
+O
+v
+/Constant_3_output_0/Gather_28_output_0
+/Gather_28"Gather*
+axis †
+c
+/Gather_28_output_0
+/Transpose_41_output_0/Concat_28_output_0
+/Concat_28"Concat*
+axis†
+Z
+/Concat_27_output_0/Transpose_42_output_0/Transpose_42"	Transpose*
+perm@ @@@†
+Y
+/Transpose_37_output_0
+/Transpose_42_output_0/MatMul_27_output_0
+/MatMul_27"MatMul
+G/Constant_164_output_0/Constant_164"Constant*
+value*J   A†
+K
+/MatMul_27_output_0
+/Constant_164_output_0/Div_6_output_0/Div_6"Div
+Q
+/Div_6_output_0/Softmax_6_output_0
+/Softmax_6"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+S
+/Softmax_6_output_0
+/Concat_28_output_0/MatMul_28_output_0
+/MatMul_28"MatMul
+Z
+/MatMul_28_output_0/Transpose_43_output_0/Transpose_43"	Transpose*
+perm@ @@@†
+K/Constant_165_output_0/Constant_165"Constant*
+value*JÄ      †
+Jonnx::Unsqueeze_953Constant_1123"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_953/Unsqueeze_198_output_0/Unsqueeze_198"	Unsqueeze
+Jonnx::Unsqueeze_955Constant_1125"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_955/Unsqueeze_199_output_0/Unsqueeze_199"	Unsqueeze
+Jonnx::Unsqueeze_957Constant_1127"Constant*
+value*J        †
+a
+/Constant_165_output_0
+onnx::Unsqueeze_957/Unsqueeze_200_output_0/Unsqueeze_200"	Unsqueeze
+Å
+/Unsqueeze_198_output_0
+/Unsqueeze_199_output_0
+/Unsqueeze_200_output_0/Concat_29_output_0
+/Concat_29"Concat*
+axis †
+k
+/Transpose_43_output_0
+/Concat_29_output_0/Reshape_22_output_0/Reshape_22"Reshape*
+	allowzero †
+{
+(w.dec.layers.3.self_attn.out_proj.weight/out_proj_6/Transpose_output_0/out_proj_6/Transpose"	Transpose*
+perm@@ †
+o
+/Reshape_22_output_0
+/out_proj_6/Transpose_output_0/out_proj_6/MatMul_output_0/out_proj_6/MatMul"MatMul
+u
+&w.dec.layers.3.self_attn.out_proj.bias
+/out_proj_6/MatMul_output_0/out_proj_6/Add_output_0/out_proj_6/Add"Add
+L
+/Add_34_output_0
+/out_proj_6/Add_output_0/Add_38_output_0/Add_38"Add
+ 
+/Add_38_output_0
+w.dec.layers.3.norm2.weight
+w.dec.layers.3.norm2.bias$/norm2_3/LayerNormalization_output_0/norm2_3/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+M/Constant_166_output_0/Constant_166"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_166_output_0/Unsqueeze_201_output_0/Unsqueeze_201"	Unsqueeze
+M/Constant_167_output_0/Constant_167"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_167_output_0/Unsqueeze_202_output_0/Unsqueeze_202"	Unsqueeze
+M/Constant_168_output_0/Constant_168"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_168_output_0/Unsqueeze_203_output_0/Unsqueeze_203"	Unsqueeze
+M/Constant_169_output_0/Constant_169"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_169_output_0/Unsqueeze_204_output_0/Unsqueeze_204"	Unsqueeze
+∏
+,w.dec.layers.3.multihead_attn.in_proj_weight
+/Unsqueeze_202_output_0
+/Unsqueeze_203_output_0
+/Unsqueeze_201_output_0
+/Unsqueeze_204_output_0/Slice_30_output_0	/Slice_30"Slice
+M/Constant_170_output_0/Constant_170"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_170_output_0/Unsqueeze_205_output_0/Unsqueeze_205"	Unsqueeze
+M/Constant_171_output_0/Constant_171"Constant*
+value*J        †
+`
+/Constant_output_0
+/Constant_171_output_0/Unsqueeze_206_output_0/Unsqueeze_206"	Unsqueeze
+M/Constant_172_output_0/Constant_172"Constant*
+value*J        †
+c
+/Constant_14_output_0
+/Constant_172_output_0/Unsqueeze_207_output_0/Unsqueeze_207"	Unsqueeze
+M/Constant_173_output_0/Constant_173"Constant*
+value*J        †
+b
+/Constant_1_output_0
+/Constant_173_output_0/Unsqueeze_208_output_0/Unsqueeze_208"	Unsqueeze
+∂
+*w.dec.layers.3.multihead_attn.in_proj_bias
+/Unsqueeze_206_output_0
+/Unsqueeze_207_output_0
+/Unsqueeze_205_output_0
+/Unsqueeze_208_output_0/Slice_31_output_0	/Slice_31"Slice
+U
+/Slice_30_output_0/Transpose_44_output_0/Transpose_44"	Transpose*
+perm@@ †
+g
+$/norm2_3/LayerNormalization_output_0
+/Transpose_44_output_0/MatMul_29_output_0
+/MatMul_29"MatMul
+I
+/Slice_31_output_0
+/MatMul_29_output_0/Add_39_output_0/Add_39"Add
+K/Constant_174_output_0/Constant_174"Constant*
+value*J@       †
+Jonnx::Unsqueeze_988Constant_1158"Constant*
+value*J        †
+_
+/Constant_1_output_0
+onnx::Unsqueeze_988/Unsqueeze_209_output_0/Unsqueeze_209"	Unsqueeze
+Jonnx::Unsqueeze_990Constant_1160"Constant*
+value*J        †
+h
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_990/Unsqueeze_210_output_0/Unsqueeze_210"	Unsqueeze
+Jonnx::Unsqueeze_992Constant_1162"Constant*
+value*J        †
+_
+/Constant_6_output_0
+onnx::Unsqueeze_992/Unsqueeze_211_output_0/Unsqueeze_211"	Unsqueeze
+Jonnx::Unsqueeze_994Constant_1164"Constant*
+value*J        †
+a
+/Constant_174_output_0
+onnx::Unsqueeze_994/Unsqueeze_212_output_0/Unsqueeze_212"	Unsqueeze
+ö
+/Unsqueeze_209_output_0
+/Unsqueeze_210_output_0
+/Unsqueeze_211_output_0
+/Unsqueeze_212_output_0/Concat_30_output_0
+/Concat_30"Concat*
+axis †
+e
+/Add_39_output_0
+/Concat_30_output_0/Reshape_23_output_0/Reshape_23"Reshape*
+	allowzero †
+[
+/Reshape_23_output_0/Transpose_45_output_0/Transpose_45"	Transpose*
+perm@ @@@†
+P
+ck
+/Constant_3_output_0/Gather_29_output_0
+/Gather_29"Gather*
+axis †
+P
+cv
+/Constant_3_output_0/Gather_30_output_0
+/Gather_30"Gather*
+axis †
+Z
+/Gather_29_output_0/Transpose_46_output_0/Transpose_46"	Transpose*
+perm@ @@@†
+Y
+/Transpose_45_output_0
+/Transpose_46_output_0/MatMul_30_output_0
+/MatMul_30"MatMul
+G/Constant_175_output_0/Constant_175"Constant*
+value*J   A†
+K
+/MatMul_30_output_0
+/Constant_175_output_0/Div_7_output_0/Div_7"Div
+Q
+/Div_7_output_0/Softmax_7_output_0
+/Softmax_7"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+S
+/Softmax_7_output_0
+/Gather_30_output_0/MatMul_31_output_0
+/MatMul_31"MatMul
+Z
+/MatMul_31_output_0/Transpose_47_output_0/Transpose_47"	Transpose*
+perm@ @@@†
+K/Constant_176_output_0/Constant_176"Constant*
+value*JÄ      †
+Konnx::Unsqueeze_1009Constant_1179"Constant*
+value*J        †
+`
+/Constant_1_output_0
+onnx::Unsqueeze_1009/Unsqueeze_213_output_0/Unsqueeze_213"	Unsqueeze
+Konnx::Unsqueeze_1011Constant_1181"Constant*
+value*J        †
+i
+/code_emb.0/Constant_output_0
+onnx::Unsqueeze_1011/Unsqueeze_214_output_0/Unsqueeze_214"	Unsqueeze
+Konnx::Unsqueeze_1013Constant_1183"Constant*
+value*J        †
+b
+/Constant_176_output_0
+onnx::Unsqueeze_1013/Unsqueeze_215_output_0/Unsqueeze_215"	Unsqueeze
+Å
+/Unsqueeze_213_output_0
+/Unsqueeze_214_output_0
+/Unsqueeze_215_output_0/Concat_31_output_0
+/Concat_31"Concat*
+axis †
+k
+/Transpose_47_output_0
+/Concat_31_output_0/Reshape_24_output_0/Reshape_24"Reshape*
+	allowzero †
+Ä
+-w.dec.layers.3.multihead_attn.out_proj.weight/out_proj_7/Transpose_output_0/out_proj_7/Transpose"	Transpose*
+perm@@ †
+o
+/Reshape_24_output_0
+/out_proj_7/Transpose_output_0/out_proj_7/MatMul_output_0/out_proj_7/MatMul"MatMul
+z
++w.dec.layers.3.multihead_attn.out_proj.bias
+/out_proj_7/MatMul_output_0/out_proj_7/Add_output_0/out_proj_7/Add"Add
+L
+/Add_38_output_0
+/out_proj_7/Add_output_0/Add_40_output_0/Add_40"Add
+ 
+/Add_40_output_0
+w.dec.layers.3.norm3.weight
+w.dec.layers.3.norm3.bias$/norm3_3/LayerNormalization_output_0/norm3_3/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+n
+w.dec.layers.3.linear1.weight/linear1_3/Transpose_output_0/linear1_3/Transpose"	Transpose*
+perm@@ †
+|
+$/norm3_3/LayerNormalization_output_0
+/linear1_3/Transpose_output_0/linear1_3/MatMul_output_0/linear1_3/MatMul"MatMul
+g
+w.dec.layers.3.linear1.bias
+/linear1_3/MatMul_output_0/linear1_3/Add_output_0/linear1_3/Add"Add
+:
+/linear1_3/Add_output_0/Relu_3_output_0/Relu_3"Relu
+n
+w.dec.layers.3.linear2.weight/linear2_3/Transpose_output_0/linear2_3/Transpose"	Transpose*
+perm@@ †
+h
+/Relu_3_output_0
+/linear2_3/Transpose_output_0/linear2_3/MatMul_output_0/linear2_3/MatMul"MatMul
+g
+w.dec.layers.3.linear2.bias
+/linear2_3/MatMul_output_0/linear2_3/Add_output_0/linear2_3/Add"Add
+K
+/Add_40_output_0
+/linear2_3/Add_output_0/Add_41_output_0/Add_41"Add
+∏
+/Add_41_output_0
+w.dec_norm.weight
+w.dec_norm.bias%/dec_norm/LayerNormalization_output_0/dec_norm/LayerNormalization"LayerNormalization*
+axisˇˇˇˇˇˇˇˇˇ†*
+epsilon¨≈'7†
+q
+%/dec_norm/LayerNormalization_output_0
+/Constant_output_0/Gather_31_output_0
+/Gather_31"Gather*
+axis †
+_
+/Gather_31_output_0
+/Constant_output_0/Gather_32_output_0
+/Gather_32"Gather*
+axis †
+s
+w.depth.0.0.weight%/depth.0/depth.0.0/Transpose_output_0/depth.0/depth.0.0/Transpose"	Transpose*
+perm@@ †
+É
+/Gather_32_output_0
+%/depth.0/depth.0.0/Transpose_output_0"/depth.0/depth.0.0/MatMul_output_0/depth.0/depth.0.0/MatMul"MatMul
+t
+w.depth.0.0.bias
+"/depth.0/depth.0.0/MatMul_output_0/depth.0/depth.0.0/Add_output_0/depth.0/depth.0.0/Add"Add
+c$/depth.0/depth.0.1/Constant_output_0/depth.0/depth.0.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.0/depth.0.0/Add_output_0
+$/depth.0/depth.0.1/Constant_output_0/depth.0/depth.0.1/Div_output_0/depth.0/depth.0.1/Div"Div
+_
+/depth.0/depth.0.1/Div_output_0/depth.0/depth.0.1/Erf_output_0/depth.0/depth.0.1/Erf"Erf
+g&/depth.0/depth.0.1/Constant_1_output_0/depth.0/depth.0.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.0/depth.0.1/Erf_output_0
+&/depth.0/depth.0.1/Constant_1_output_0/depth.0/depth.0.1/Add_output_0/depth.0/depth.0.1/Add"Add
+Ä
+/depth.0/depth.0.0/Add_output_0
+/depth.0/depth.0.1/Add_output_0/depth.0/depth.0.1/Mul_output_0/depth.0/depth.0.1/Mul"Mul
+g&/depth.0/depth.0.1/Constant_2_output_0/depth.0/depth.0.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.0/depth.0.1/Mul_output_0
+&/depth.0/depth.0.1/Constant_2_output_0!/depth.0/depth.0.1/Mul_1_output_0/depth.0/depth.0.1/Mul_1"Mul
+s
+w.depth.0.2.weight%/depth.0/depth.0.2/Transpose_output_0/depth.0/depth.0.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.0/depth.0.1/Mul_1_output_0
+%/depth.0/depth.0.2/Transpose_output_0"/depth.0/depth.0.2/MatMul_output_0/depth.0/depth.0.2/MatMul"MatMul
+t
+w.depth.0.2.bias
+"/depth.0/depth.0.2/MatMul_output_0/depth.0/depth.0.2/Add_output_0/depth.0/depth.0.2/Add"Add
+R
+chance
+/Constant_output_0/Gather_33_output_0
+/Gather_33"Gather*
+axis †
+G/Constant_177_output_0/Constant_177"Constant*
+value*J333?†
+W
+/depth.0/depth.0.2/Add_output_0
+/Constant_177_output_0/Div_8_output_0/Div_8"Div
+Q
+/Div_8_output_0/Softmax_8_output_0
+/Softmax_8"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_178_output_0/Constant_178"Constant*
+value*Jˇˇˇˇ†
+P
+/Softmax_8_output_0
+/Constant_178_output_0/CumSum_output_0/CumSum"CumSum
+g
+/CumSum_output_0
+/code_emb.0/Constant_output_0/Gather_34_output_0
+/Gather_34"Gather*
+axis †
+D
+/Gather_33_output_0
+/Gather_34_output_0/Mul_output_0/Mul"Mul
+>
+/CumSum_output_0
+/Mul_output_0/Less_output_0/Less"Less
+8
+/Less_output_0/Cast_output_0/Cast"Cast*	
+to†
+M
+/Cast_output_0/ReduceSum_output_0
+/ReduceSum"	ReduceSum*
+keepdims †
+K/Constant_179_output_0/Constant_179"Constant*
+value*J?       †
+D
+/Constant_179_output_0/Cast_1_output_0/Cast_1"Cast*	
+to†
+>
+/Cast_1_output_0/Cast_2_output_0/Cast_2"Cast*	
+to†
+F
+/ReduceSum_output_0
+ 
+/Cast_2_output_0/Clip_output_0/Clip"Clip
+b
+w.code_emb.0.weight
+/Clip_output_0/code_emb.0_1/Gather_output_0/code_emb.0_1/Gather"Gather
+T
+/Gather_32_output_0
+/code_emb.0_1/Gather_output_0/Add_42_output_0/Add_42"Add
+s
+w.depth.1.0.weight%/depth.1/depth.1.0/Transpose_output_0/depth.1/depth.1.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_42_output_0
+%/depth.1/depth.1.0/Transpose_output_0"/depth.1/depth.1.0/MatMul_output_0/depth.1/depth.1.0/MatMul"MatMul
+t
+w.depth.1.0.bias
+"/depth.1/depth.1.0/MatMul_output_0/depth.1/depth.1.0/Add_output_0/depth.1/depth.1.0/Add"Add
+c$/depth.1/depth.1.1/Constant_output_0/depth.1/depth.1.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.1/depth.1.0/Add_output_0
+$/depth.1/depth.1.1/Constant_output_0/depth.1/depth.1.1/Div_output_0/depth.1/depth.1.1/Div"Div
+_
+/depth.1/depth.1.1/Div_output_0/depth.1/depth.1.1/Erf_output_0/depth.1/depth.1.1/Erf"Erf
+g&/depth.1/depth.1.1/Constant_1_output_0/depth.1/depth.1.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.1/depth.1.1/Erf_output_0
+&/depth.1/depth.1.1/Constant_1_output_0/depth.1/depth.1.1/Add_output_0/depth.1/depth.1.1/Add"Add
+Ä
+/depth.1/depth.1.0/Add_output_0
+/depth.1/depth.1.1/Add_output_0/depth.1/depth.1.1/Mul_output_0/depth.1/depth.1.1/Mul"Mul
+g&/depth.1/depth.1.1/Constant_2_output_0/depth.1/depth.1.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.1/depth.1.1/Mul_output_0
+&/depth.1/depth.1.1/Constant_2_output_0!/depth.1/depth.1.1/Mul_1_output_0/depth.1/depth.1.1/Mul_1"Mul
+s
+w.depth.1.2.weight%/depth.1/depth.1.2/Transpose_output_0/depth.1/depth.1.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.1/depth.1.1/Mul_1_output_0
+%/depth.1/depth.1.2/Transpose_output_0"/depth.1/depth.1.2/MatMul_output_0/depth.1/depth.1.2/MatMul"MatMul
+t
+w.depth.1.2.bias
+"/depth.1/depth.1.2/MatMul_output_0/depth.1/depth.1.2/Add_output_0/depth.1/depth.1.2/Add"Add
+Ö
+/depth.1/depth.1.2/Add_output_0/ArgMax_output_0/ArgMax"ArgMax*
+axisˇˇˇˇˇˇˇˇˇ†*
+keepdims †*
+select_last_index †
+d
+w.code_emb.1.weight
+/ArgMax_output_0/code_emb.1_1/Gather_output_0/code_emb.1_1/Gather"Gather
+Q
+/Add_42_output_0
+/code_emb.1_1/Gather_output_0/Add_43_output_0/Add_43"Add
+s
+w.depth.2.0.weight%/depth.2/depth.2.0/Transpose_output_0/depth.2/depth.2.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_43_output_0
+%/depth.2/depth.2.0/Transpose_output_0"/depth.2/depth.2.0/MatMul_output_0/depth.2/depth.2.0/MatMul"MatMul
+t
+w.depth.2.0.bias
+"/depth.2/depth.2.0/MatMul_output_0/depth.2/depth.2.0/Add_output_0/depth.2/depth.2.0/Add"Add
+c$/depth.2/depth.2.1/Constant_output_0/depth.2/depth.2.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.2/depth.2.0/Add_output_0
+$/depth.2/depth.2.1/Constant_output_0/depth.2/depth.2.1/Div_output_0/depth.2/depth.2.1/Div"Div
+_
+/depth.2/depth.2.1/Div_output_0/depth.2/depth.2.1/Erf_output_0/depth.2/depth.2.1/Erf"Erf
+g&/depth.2/depth.2.1/Constant_1_output_0/depth.2/depth.2.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.2/depth.2.1/Erf_output_0
+&/depth.2/depth.2.1/Constant_1_output_0/depth.2/depth.2.1/Add_output_0/depth.2/depth.2.1/Add"Add
+Ä
+/depth.2/depth.2.0/Add_output_0
+/depth.2/depth.2.1/Add_output_0/depth.2/depth.2.1/Mul_output_0/depth.2/depth.2.1/Mul"Mul
+g&/depth.2/depth.2.1/Constant_2_output_0/depth.2/depth.2.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.2/depth.2.1/Mul_output_0
+&/depth.2/depth.2.1/Constant_2_output_0!/depth.2/depth.2.1/Mul_1_output_0/depth.2/depth.2.1/Mul_1"Mul
+s
+w.depth.2.2.weight%/depth.2/depth.2.2/Transpose_output_0/depth.2/depth.2.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.2/depth.2.1/Mul_1_output_0
+%/depth.2/depth.2.2/Transpose_output_0"/depth.2/depth.2.2/MatMul_output_0/depth.2/depth.2.2/MatMul"MatMul
+t
+w.depth.2.2.bias
+"/depth.2/depth.2.2/MatMul_output_0/depth.2/depth.2.2/Add_output_0/depth.2/depth.2.2/Add"Add
+T
+chance
+/Constant_2_output_0/Gather_35_output_0
+/Gather_35"Gather*
+axis †
+G/Constant_180_output_0/Constant_180"Constant*
+value*J333?†
+W
+/depth.2/depth.2.2/Add_output_0
+/Constant_180_output_0/Div_9_output_0/Div_9"Div
+Q
+/Div_9_output_0/Softmax_9_output_0
+/Softmax_9"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_181_output_0/Constant_181"Constant*
+value*Jˇˇˇˇ†
+T
+/Softmax_9_output_0
+/Constant_181_output_0/CumSum_1_output_0	/CumSum_1"CumSum
+i
+/CumSum_1_output_0
+/code_emb.0/Constant_output_0/Gather_36_output_0
+/Gather_36"Gather*
+axis †
+H
+/Gather_35_output_0
+/Gather_36_output_0/Mul_1_output_0/Mul_1"Mul
+F
+/CumSum_1_output_0
+/Mul_1_output_0/Less_1_output_0/Less_1"Less
+>
+/Less_1_output_0/Cast_3_output_0/Cast_3"Cast*	
+to†
+S
+/Cast_3_output_0/ReduceSum_1_output_0/ReduceSum_1"	ReduceSum*
+keepdims †
+K/Constant_182_output_0/Constant_182"Constant*
+value*J       †
+D
+/Constant_182_output_0/Cast_4_output_0/Cast_4"Cast*	
+to†
+>
+/Cast_4_output_0/Cast_5_output_0/Cast_5"Cast*	
+to†
+L
+/ReduceSum_1_output_0
+ 
+/Cast_5_output_0/Clip_1_output_0/Clip_1"Clip
+K/Constant_183_output_0/Constant_183"Constant*
+value*J        †
+J
+/ArgMax_output_0
+/Constant_183_output_0/Equal_output_0/Equal"Equal
+K/Constant_184_output_0/Constant_184"Constant*
+value*J        †
+_
+/Equal_output_0
+/Constant_184_output_0
+/Clip_1_output_0/Where_1_output_0/Where_1"Where
+e
+w.code_emb.2.weight
+/Where_1_output_0/code_emb.2_1/Gather_output_0/code_emb.2_1/Gather"Gather
+Q
+/Add_43_output_0
+/code_emb.2_1/Gather_output_0/Add_44_output_0/Add_44"Add
+s
+w.depth.3.0.weight%/depth.3/depth.3.0/Transpose_output_0/depth.3/depth.3.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_44_output_0
+%/depth.3/depth.3.0/Transpose_output_0"/depth.3/depth.3.0/MatMul_output_0/depth.3/depth.3.0/MatMul"MatMul
+t
+w.depth.3.0.bias
+"/depth.3/depth.3.0/MatMul_output_0/depth.3/depth.3.0/Add_output_0/depth.3/depth.3.0/Add"Add
+c$/depth.3/depth.3.1/Constant_output_0/depth.3/depth.3.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.3/depth.3.0/Add_output_0
+$/depth.3/depth.3.1/Constant_output_0/depth.3/depth.3.1/Div_output_0/depth.3/depth.3.1/Div"Div
+_
+/depth.3/depth.3.1/Div_output_0/depth.3/depth.3.1/Erf_output_0/depth.3/depth.3.1/Erf"Erf
+g&/depth.3/depth.3.1/Constant_1_output_0/depth.3/depth.3.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.3/depth.3.1/Erf_output_0
+&/depth.3/depth.3.1/Constant_1_output_0/depth.3/depth.3.1/Add_output_0/depth.3/depth.3.1/Add"Add
+Ä
+/depth.3/depth.3.0/Add_output_0
+/depth.3/depth.3.1/Add_output_0/depth.3/depth.3.1/Mul_output_0/depth.3/depth.3.1/Mul"Mul
+g&/depth.3/depth.3.1/Constant_2_output_0/depth.3/depth.3.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.3/depth.3.1/Mul_output_0
+&/depth.3/depth.3.1/Constant_2_output_0!/depth.3/depth.3.1/Mul_1_output_0/depth.3/depth.3.1/Mul_1"Mul
+s
+w.depth.3.2.weight%/depth.3/depth.3.2/Transpose_output_0/depth.3/depth.3.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.3/depth.3.1/Mul_1_output_0
+%/depth.3/depth.3.2/Transpose_output_0"/depth.3/depth.3.2/MatMul_output_0/depth.3/depth.3.2/MatMul"MatMul
+t
+w.depth.3.2.bias
+"/depth.3/depth.3.2/MatMul_output_0/depth.3/depth.3.2/Add_output_0/depth.3/depth.3.2/Add"Add
+T
+chance
+/Constant_3_output_0/Gather_37_output_0
+/Gather_37"Gather*
+axis †
+G/Constant_185_output_0/Constant_185"Constant*
+value*J333?†
+Y
+/depth.3/depth.3.2/Add_output_0
+/Constant_185_output_0/Div_10_output_0/Div_10"Div
+T
+/Div_10_output_0/Softmax_10_output_0/Softmax_10"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_186_output_0/Constant_186"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_10_output_0
+/Constant_186_output_0/CumSum_2_output_0	/CumSum_2"CumSum
+i
+/CumSum_2_output_0
+/code_emb.0/Constant_output_0/Gather_38_output_0
+/Gather_38"Gather*
+axis †
+H
+/Gather_37_output_0
+/Gather_38_output_0/Mul_2_output_0/Mul_2"Mul
+F
+/CumSum_2_output_0
+/Mul_2_output_0/Less_2_output_0/Less_2"Less
+>
+/Less_2_output_0/Cast_6_output_0/Cast_6"Cast*	
+to†
+S
+/Cast_6_output_0/ReduceSum_2_output_0/ReduceSum_2"	ReduceSum*
+keepdims †
+K/Constant_187_output_0/Constant_187"Constant*
+value*J       †
+D
+/Constant_187_output_0/Cast_7_output_0/Cast_7"Cast*	
+to†
+>
+/Cast_7_output_0/Cast_8_output_0/Cast_8"Cast*	
+to†
+L
+/ReduceSum_2_output_0
+ 
+/Cast_8_output_0/Clip_2_output_0/Clip_2"Clip
+K/Constant_188_output_0/Constant_188"Constant*
+value*J        †
+_
+/Equal_output_0
+/Constant_188_output_0
+/Clip_2_output_0/Where_2_output_0/Where_2"Where
+e
+w.code_emb.3.weight
+/Where_2_output_0/code_emb.3_1/Gather_output_0/code_emb.3_1/Gather"Gather
+Q
+/Add_44_output_0
+/code_emb.3_1/Gather_output_0/Add_45_output_0/Add_45"Add
+s
+w.depth.4.0.weight%/depth.4/depth.4.0/Transpose_output_0/depth.4/depth.4.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_45_output_0
+%/depth.4/depth.4.0/Transpose_output_0"/depth.4/depth.4.0/MatMul_output_0/depth.4/depth.4.0/MatMul"MatMul
+t
+w.depth.4.0.bias
+"/depth.4/depth.4.0/MatMul_output_0/depth.4/depth.4.0/Add_output_0/depth.4/depth.4.0/Add"Add
+c$/depth.4/depth.4.1/Constant_output_0/depth.4/depth.4.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.4/depth.4.0/Add_output_0
+$/depth.4/depth.4.1/Constant_output_0/depth.4/depth.4.1/Div_output_0/depth.4/depth.4.1/Div"Div
+_
+/depth.4/depth.4.1/Div_output_0/depth.4/depth.4.1/Erf_output_0/depth.4/depth.4.1/Erf"Erf
+g&/depth.4/depth.4.1/Constant_1_output_0/depth.4/depth.4.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.4/depth.4.1/Erf_output_0
+&/depth.4/depth.4.1/Constant_1_output_0/depth.4/depth.4.1/Add_output_0/depth.4/depth.4.1/Add"Add
+Ä
+/depth.4/depth.4.0/Add_output_0
+/depth.4/depth.4.1/Add_output_0/depth.4/depth.4.1/Mul_output_0/depth.4/depth.4.1/Mul"Mul
+g&/depth.4/depth.4.1/Constant_2_output_0/depth.4/depth.4.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.4/depth.4.1/Mul_output_0
+&/depth.4/depth.4.1/Constant_2_output_0!/depth.4/depth.4.1/Mul_1_output_0/depth.4/depth.4.1/Mul_1"Mul
+s
+w.depth.4.2.weight%/depth.4/depth.4.2/Transpose_output_0/depth.4/depth.4.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.4/depth.4.1/Mul_1_output_0
+%/depth.4/depth.4.2/Transpose_output_0"/depth.4/depth.4.2/MatMul_output_0/depth.4/depth.4.2/MatMul"MatMul
+t
+w.depth.4.2.bias
+"/depth.4/depth.4.2/MatMul_output_0/depth.4/depth.4.2/Add_output_0/depth.4/depth.4.2/Add"Add
+T
+chance
+/Constant_4_output_0/Gather_39_output_0
+/Gather_39"Gather*
+axis †
+G/Constant_189_output_0/Constant_189"Constant*
+value*J333?†
+Y
+/depth.4/depth.4.2/Add_output_0
+/Constant_189_output_0/Div_11_output_0/Div_11"Div
+T
+/Div_11_output_0/Softmax_11_output_0/Softmax_11"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_190_output_0/Constant_190"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_11_output_0
+/Constant_190_output_0/CumSum_3_output_0	/CumSum_3"CumSum
+i
+/CumSum_3_output_0
+/code_emb.0/Constant_output_0/Gather_40_output_0
+/Gather_40"Gather*
+axis †
+H
+/Gather_39_output_0
+/Gather_40_output_0/Mul_3_output_0/Mul_3"Mul
+F
+/CumSum_3_output_0
+/Mul_3_output_0/Less_3_output_0/Less_3"Less
+>
+/Less_3_output_0/Cast_9_output_0/Cast_9"Cast*	
+to†
+S
+/Cast_9_output_0/ReduceSum_3_output_0/ReduceSum_3"	ReduceSum*
+keepdims †
+K/Constant_191_output_0/Constant_191"Constant*
+value*J†       †
+F
+/Constant_191_output_0/Cast_10_output_0/Cast_10"Cast*	
+to†
+A
+/Cast_10_output_0/Cast_11_output_0/Cast_11"Cast*	
+to†
+M
+/ReduceSum_3_output_0
+ 
+/Cast_11_output_0/Clip_3_output_0/Clip_3"Clip
+>
+
+prev_pitch
+/Clip_3_output_0/Add_46_output_0/Add_46"Add
+K/Constant_192_output_0/Constant_192"Constant*
+value*JP       †
+D
+/Add_46_output_0
+/Constant_192_output_0/Sub_output_0/Sub"Sub
+K/Constant_193_output_0/Constant_193"Constant*
+value*JP       †
+B
+/Constant_output_0/Cast_12_output_0/Cast_12"Cast*	
+to†
+F
+/Constant_193_output_0/Cast_13_output_0/Cast_13"Cast*	
+to†
+V
+/Sub_output_0
+/Cast_12_output_0
+/Cast_13_output_0/Clip_4_output_0/Clip_4"Clip
+K/Constant_194_output_0/Constant_194"Constant*
+value*JQ       †
+_
+/Equal_output_0
+/Constant_194_output_0
+/Clip_4_output_0/Where_3_output_0/Where_3"Where
+e
+w.code_emb.4.weight
+/Where_3_output_0/code_emb.4_1/Gather_output_0/code_emb.4_1/Gather"Gather
+Q
+/Add_45_output_0
+/code_emb.4_1/Gather_output_0/Add_47_output_0/Add_47"Add
+s
+w.depth.5.0.weight%/depth.5/depth.5.0/Transpose_output_0/depth.5/depth.5.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_47_output_0
+%/depth.5/depth.5.0/Transpose_output_0"/depth.5/depth.5.0/MatMul_output_0/depth.5/depth.5.0/MatMul"MatMul
+t
+w.depth.5.0.bias
+"/depth.5/depth.5.0/MatMul_output_0/depth.5/depth.5.0/Add_output_0/depth.5/depth.5.0/Add"Add
+c$/depth.5/depth.5.1/Constant_output_0/depth.5/depth.5.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.5/depth.5.0/Add_output_0
+$/depth.5/depth.5.1/Constant_output_0/depth.5/depth.5.1/Div_output_0/depth.5/depth.5.1/Div"Div
+_
+/depth.5/depth.5.1/Div_output_0/depth.5/depth.5.1/Erf_output_0/depth.5/depth.5.1/Erf"Erf
+g&/depth.5/depth.5.1/Constant_1_output_0/depth.5/depth.5.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.5/depth.5.1/Erf_output_0
+&/depth.5/depth.5.1/Constant_1_output_0/depth.5/depth.5.1/Add_output_0/depth.5/depth.5.1/Add"Add
+Ä
+/depth.5/depth.5.0/Add_output_0
+/depth.5/depth.5.1/Add_output_0/depth.5/depth.5.1/Mul_output_0/depth.5/depth.5.1/Mul"Mul
+g&/depth.5/depth.5.1/Constant_2_output_0/depth.5/depth.5.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.5/depth.5.1/Mul_output_0
+&/depth.5/depth.5.1/Constant_2_output_0!/depth.5/depth.5.1/Mul_1_output_0/depth.5/depth.5.1/Mul_1"Mul
+s
+w.depth.5.2.weight%/depth.5/depth.5.2/Transpose_output_0/depth.5/depth.5.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.5/depth.5.1/Mul_1_output_0
+%/depth.5/depth.5.2/Transpose_output_0"/depth.5/depth.5.2/MatMul_output_0/depth.5/depth.5.2/MatMul"MatMul
+t
+w.depth.5.2.bias
+"/depth.5/depth.5.2/MatMul_output_0/depth.5/depth.5.2/Add_output_0/depth.5/depth.5.2/Add"Add
+T
+chance
+/Constant_5_output_0/Gather_41_output_0
+/Gather_41"Gather*
+axis †
+G/Constant_195_output_0/Constant_195"Constant*
+value*J333?†
+Y
+/depth.5/depth.5.2/Add_output_0
+/Constant_195_output_0/Div_12_output_0/Div_12"Div
+T
+/Div_12_output_0/Softmax_12_output_0/Softmax_12"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_196_output_0/Constant_196"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_12_output_0
+/Constant_196_output_0/CumSum_4_output_0	/CumSum_4"CumSum
+i
+/CumSum_4_output_0
+/code_emb.0/Constant_output_0/Gather_42_output_0
+/Gather_42"Gather*
+axis †
+H
+/Gather_41_output_0
+/Gather_42_output_0/Mul_4_output_0/Mul_4"Mul
+F
+/CumSum_4_output_0
+/Mul_4_output_0/Less_4_output_0/Less_4"Less
+@
+/Less_4_output_0/Cast_14_output_0/Cast_14"Cast*	
+to†
+T
+/Cast_14_output_0/ReduceSum_4_output_0/ReduceSum_4"	ReduceSum*
+keepdims †
+K/Constant_197_output_0/Constant_197"Constant*
+value*J†       †
+F
+/Constant_197_output_0/Cast_15_output_0/Cast_15"Cast*	
+to†
+A
+/Cast_15_output_0/Cast_16_output_0/Cast_16"Cast*	
+to†
+M
+/ReduceSum_4_output_0
+ 
+/Cast_16_output_0/Clip_5_output_0/Clip_5"Clip
+E
+/Where_3_output_0
+/Clip_5_output_0/Add_48_output_0/Add_48"Add
+K/Constant_198_output_0/Constant_198"Constant*
+value*JP       †
+H
+/Add_48_output_0
+/Constant_198_output_0/Sub_1_output_0/Sub_1"Sub
+B
+/Constant_output_0/Cast_17_output_0/Cast_17"Cast*	
+to†
+F
+/Constant_193_output_0/Cast_18_output_0/Cast_18"Cast*	
+to†
+X
+/Sub_1_output_0
+/Cast_17_output_0
+/Cast_18_output_0/Clip_6_output_0/Clip_6"Clip
+K/Constant_199_output_0/Constant_199"Constant*
+value*JQ       †
+_
+/Equal_output_0
+/Constant_199_output_0
+/Clip_6_output_0/Where_4_output_0/Where_4"Where
+e
+w.code_emb.5.weight
+/Where_4_output_0/code_emb.5_1/Gather_output_0/code_emb.5_1/Gather"Gather
+Q
+/Add_47_output_0
+/code_emb.5_1/Gather_output_0/Add_49_output_0/Add_49"Add
+s
+w.depth.6.0.weight%/depth.6/depth.6.0/Transpose_output_0/depth.6/depth.6.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_49_output_0
+%/depth.6/depth.6.0/Transpose_output_0"/depth.6/depth.6.0/MatMul_output_0/depth.6/depth.6.0/MatMul"MatMul
+t
+w.depth.6.0.bias
+"/depth.6/depth.6.0/MatMul_output_0/depth.6/depth.6.0/Add_output_0/depth.6/depth.6.0/Add"Add
+c$/depth.6/depth.6.1/Constant_output_0/depth.6/depth.6.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.6/depth.6.0/Add_output_0
+$/depth.6/depth.6.1/Constant_output_0/depth.6/depth.6.1/Div_output_0/depth.6/depth.6.1/Div"Div
+_
+/depth.6/depth.6.1/Div_output_0/depth.6/depth.6.1/Erf_output_0/depth.6/depth.6.1/Erf"Erf
+g&/depth.6/depth.6.1/Constant_1_output_0/depth.6/depth.6.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.6/depth.6.1/Erf_output_0
+&/depth.6/depth.6.1/Constant_1_output_0/depth.6/depth.6.1/Add_output_0/depth.6/depth.6.1/Add"Add
+Ä
+/depth.6/depth.6.0/Add_output_0
+/depth.6/depth.6.1/Add_output_0/depth.6/depth.6.1/Mul_output_0/depth.6/depth.6.1/Mul"Mul
+g&/depth.6/depth.6.1/Constant_2_output_0/depth.6/depth.6.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.6/depth.6.1/Mul_output_0
+&/depth.6/depth.6.1/Constant_2_output_0!/depth.6/depth.6.1/Mul_1_output_0/depth.6/depth.6.1/Mul_1"Mul
+s
+w.depth.6.2.weight%/depth.6/depth.6.2/Transpose_output_0/depth.6/depth.6.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.6/depth.6.1/Mul_1_output_0
+%/depth.6/depth.6.2/Transpose_output_0"/depth.6/depth.6.2/MatMul_output_0/depth.6/depth.6.2/MatMul"MatMul
+t
+w.depth.6.2.bias
+"/depth.6/depth.6.2/MatMul_output_0/depth.6/depth.6.2/Add_output_0/depth.6/depth.6.2/Add"Add
+T
+chance
+/Constant_6_output_0/Gather_43_output_0
+/Gather_43"Gather*
+axis †
+G/Constant_200_output_0/Constant_200"Constant*
+value*J333?†
+Y
+/depth.6/depth.6.2/Add_output_0
+/Constant_200_output_0/Div_13_output_0/Div_13"Div
+T
+/Div_13_output_0/Softmax_13_output_0/Softmax_13"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_201_output_0/Constant_201"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_13_output_0
+/Constant_201_output_0/CumSum_5_output_0	/CumSum_5"CumSum
+i
+/CumSum_5_output_0
+/code_emb.0/Constant_output_0/Gather_44_output_0
+/Gather_44"Gather*
+axis †
+H
+/Gather_43_output_0
+/Gather_44_output_0/Mul_5_output_0/Mul_5"Mul
+F
+/CumSum_5_output_0
+/Mul_5_output_0/Less_5_output_0/Less_5"Less
+@
+/Less_5_output_0/Cast_19_output_0/Cast_19"Cast*	
+to†
+T
+/Cast_19_output_0/ReduceSum_5_output_0/ReduceSum_5"	ReduceSum*
+keepdims †
+K/Constant_202_output_0/Constant_202"Constant*
+value*J†       †
+F
+/Constant_202_output_0/Cast_20_output_0/Cast_20"Cast*	
+to†
+A
+/Cast_20_output_0/Cast_21_output_0/Cast_21"Cast*	
+to†
+M
+/ReduceSum_5_output_0
+ 
+/Cast_21_output_0/Clip_7_output_0/Clip_7"Clip
+E
+/Where_4_output_0
+/Clip_7_output_0/Add_50_output_0/Add_50"Add
+K/Constant_203_output_0/Constant_203"Constant*
+value*JP       †
+H
+/Add_50_output_0
+/Constant_203_output_0/Sub_2_output_0/Sub_2"Sub
+B
+/Constant_output_0/Cast_22_output_0/Cast_22"Cast*	
+to†
+F
+/Constant_193_output_0/Cast_23_output_0/Cast_23"Cast*	
+to†
+X
+/Sub_2_output_0
+/Cast_22_output_0
+/Cast_23_output_0/Clip_8_output_0/Clip_8"Clip
+K/Constant_204_output_0/Constant_204"Constant*
+value*JQ       †
+_
+/Equal_output_0
+/Constant_204_output_0
+/Clip_8_output_0/Where_5_output_0/Where_5"Where
+e
+w.code_emb.6.weight
+/Where_5_output_0/code_emb.6_1/Gather_output_0/code_emb.6_1/Gather"Gather
+Q
+/Add_49_output_0
+/code_emb.6_1/Gather_output_0/Add_51_output_0/Add_51"Add
+s
+w.depth.7.0.weight%/depth.7/depth.7.0/Transpose_output_0/depth.7/depth.7.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_51_output_0
+%/depth.7/depth.7.0/Transpose_output_0"/depth.7/depth.7.0/MatMul_output_0/depth.7/depth.7.0/MatMul"MatMul
+t
+w.depth.7.0.bias
+"/depth.7/depth.7.0/MatMul_output_0/depth.7/depth.7.0/Add_output_0/depth.7/depth.7.0/Add"Add
+c$/depth.7/depth.7.1/Constant_output_0/depth.7/depth.7.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.7/depth.7.0/Add_output_0
+$/depth.7/depth.7.1/Constant_output_0/depth.7/depth.7.1/Div_output_0/depth.7/depth.7.1/Div"Div
+_
+/depth.7/depth.7.1/Div_output_0/depth.7/depth.7.1/Erf_output_0/depth.7/depth.7.1/Erf"Erf
+g&/depth.7/depth.7.1/Constant_1_output_0/depth.7/depth.7.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.7/depth.7.1/Erf_output_0
+&/depth.7/depth.7.1/Constant_1_output_0/depth.7/depth.7.1/Add_output_0/depth.7/depth.7.1/Add"Add
+Ä
+/depth.7/depth.7.0/Add_output_0
+/depth.7/depth.7.1/Add_output_0/depth.7/depth.7.1/Mul_output_0/depth.7/depth.7.1/Mul"Mul
+g&/depth.7/depth.7.1/Constant_2_output_0/depth.7/depth.7.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.7/depth.7.1/Mul_output_0
+&/depth.7/depth.7.1/Constant_2_output_0!/depth.7/depth.7.1/Mul_1_output_0/depth.7/depth.7.1/Mul_1"Mul
+s
+w.depth.7.2.weight%/depth.7/depth.7.2/Transpose_output_0/depth.7/depth.7.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.7/depth.7.1/Mul_1_output_0
+%/depth.7/depth.7.2/Transpose_output_0"/depth.7/depth.7.2/MatMul_output_0/depth.7/depth.7.2/MatMul"MatMul
+t
+w.depth.7.2.bias
+"/depth.7/depth.7.2/MatMul_output_0/depth.7/depth.7.2/Add_output_0/depth.7/depth.7.2/Add"Add
+T
+chance
+/Constant_7_output_0/Gather_45_output_0
+/Gather_45"Gather*
+axis †
+G/Constant_205_output_0/Constant_205"Constant*
+value*J333?†
+Y
+/depth.7/depth.7.2/Add_output_0
+/Constant_205_output_0/Div_14_output_0/Div_14"Div
+T
+/Div_14_output_0/Softmax_14_output_0/Softmax_14"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_206_output_0/Constant_206"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_14_output_0
+/Constant_206_output_0/CumSum_6_output_0	/CumSum_6"CumSum
+i
+/CumSum_6_output_0
+/code_emb.0/Constant_output_0/Gather_46_output_0
+/Gather_46"Gather*
+axis †
+H
+/Gather_45_output_0
+/Gather_46_output_0/Mul_6_output_0/Mul_6"Mul
+F
+/CumSum_6_output_0
+/Mul_6_output_0/Less_6_output_0/Less_6"Less
+@
+/Less_6_output_0/Cast_24_output_0/Cast_24"Cast*	
+to†
+T
+/Cast_24_output_0/ReduceSum_6_output_0/ReduceSum_6"	ReduceSum*
+keepdims †
+K/Constant_207_output_0/Constant_207"Constant*
+value*J†       †
+F
+/Constant_207_output_0/Cast_25_output_0/Cast_25"Cast*	
+to†
+A
+/Cast_25_output_0/Cast_26_output_0/Cast_26"Cast*	
+to†
+M
+/ReduceSum_6_output_0
+ 
+/Cast_26_output_0/Clip_9_output_0/Clip_9"Clip
+E
+/Where_5_output_0
+/Clip_9_output_0/Add_52_output_0/Add_52"Add
+K/Constant_208_output_0/Constant_208"Constant*
+value*JP       †
+H
+/Add_52_output_0
+/Constant_208_output_0/Sub_3_output_0/Sub_3"Sub
+B
+/Constant_output_0/Cast_27_output_0/Cast_27"Cast*	
+to†
+F
+/Constant_193_output_0/Cast_28_output_0/Cast_28"Cast*	
+to†
+Z
+/Sub_3_output_0
+/Cast_27_output_0
+/Cast_28_output_0/Clip_10_output_0/Clip_10"Clip
+K/Constant_209_output_0/Constant_209"Constant*
+value*JQ       †
+`
+/Equal_output_0
+/Constant_209_output_0
+/Clip_10_output_0/Where_6_output_0/Where_6"Where
+e
+w.code_emb.7.weight
+/Where_6_output_0/code_emb.7_1/Gather_output_0/code_emb.7_1/Gather"Gather
+Q
+/Add_51_output_0
+/code_emb.7_1/Gather_output_0/Add_53_output_0/Add_53"Add
+s
+w.depth.8.0.weight%/depth.8/depth.8.0/Transpose_output_0/depth.8/depth.8.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_53_output_0
+%/depth.8/depth.8.0/Transpose_output_0"/depth.8/depth.8.0/MatMul_output_0/depth.8/depth.8.0/MatMul"MatMul
+t
+w.depth.8.0.bias
+"/depth.8/depth.8.0/MatMul_output_0/depth.8/depth.8.0/Add_output_0/depth.8/depth.8.0/Add"Add
+c$/depth.8/depth.8.1/Constant_output_0/depth.8/depth.8.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.8/depth.8.0/Add_output_0
+$/depth.8/depth.8.1/Constant_output_0/depth.8/depth.8.1/Div_output_0/depth.8/depth.8.1/Div"Div
+_
+/depth.8/depth.8.1/Div_output_0/depth.8/depth.8.1/Erf_output_0/depth.8/depth.8.1/Erf"Erf
+g&/depth.8/depth.8.1/Constant_1_output_0/depth.8/depth.8.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.8/depth.8.1/Erf_output_0
+&/depth.8/depth.8.1/Constant_1_output_0/depth.8/depth.8.1/Add_output_0/depth.8/depth.8.1/Add"Add
+Ä
+/depth.8/depth.8.0/Add_output_0
+/depth.8/depth.8.1/Add_output_0/depth.8/depth.8.1/Mul_output_0/depth.8/depth.8.1/Mul"Mul
+g&/depth.8/depth.8.1/Constant_2_output_0/depth.8/depth.8.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.8/depth.8.1/Mul_output_0
+&/depth.8/depth.8.1/Constant_2_output_0!/depth.8/depth.8.1/Mul_1_output_0/depth.8/depth.8.1/Mul_1"Mul
+s
+w.depth.8.2.weight%/depth.8/depth.8.2/Transpose_output_0/depth.8/depth.8.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.8/depth.8.1/Mul_1_output_0
+%/depth.8/depth.8.2/Transpose_output_0"/depth.8/depth.8.2/MatMul_output_0/depth.8/depth.8.2/MatMul"MatMul
+t
+w.depth.8.2.bias
+"/depth.8/depth.8.2/MatMul_output_0/depth.8/depth.8.2/Add_output_0/depth.8/depth.8.2/Add"Add
+T
+chance
+/Constant_8_output_0/Gather_47_output_0
+/Gather_47"Gather*
+axis †
+G/Constant_210_output_0/Constant_210"Constant*
+value*J333?†
+Y
+/depth.8/depth.8.2/Add_output_0
+/Constant_210_output_0/Div_15_output_0/Div_15"Div
+T
+/Div_15_output_0/Softmax_15_output_0/Softmax_15"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_211_output_0/Constant_211"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_15_output_0
+/Constant_211_output_0/CumSum_7_output_0	/CumSum_7"CumSum
+i
+/CumSum_7_output_0
+/code_emb.0/Constant_output_0/Gather_48_output_0
+/Gather_48"Gather*
+axis †
+H
+/Gather_47_output_0
+/Gather_48_output_0/Mul_7_output_0/Mul_7"Mul
+F
+/CumSum_7_output_0
+/Mul_7_output_0/Less_7_output_0/Less_7"Less
+@
+/Less_7_output_0/Cast_29_output_0/Cast_29"Cast*	
+to†
+T
+/Cast_29_output_0/ReduceSum_7_output_0/ReduceSum_7"	ReduceSum*
+keepdims †
+K/Constant_212_output_0/Constant_212"Constant*
+value*J†       †
+F
+/Constant_212_output_0/Cast_30_output_0/Cast_30"Cast*	
+to†
+A
+/Cast_30_output_0/Cast_31_output_0/Cast_31"Cast*	
+to†
+O
+/ReduceSum_7_output_0
+ 
+/Cast_31_output_0/Clip_11_output_0/Clip_11"Clip
+F
+/Where_6_output_0
+/Clip_11_output_0/Add_54_output_0/Add_54"Add
+K/Constant_213_output_0/Constant_213"Constant*
+value*JP       †
+H
+/Add_54_output_0
+/Constant_213_output_0/Sub_4_output_0/Sub_4"Sub
+B
+/Constant_output_0/Cast_32_output_0/Cast_32"Cast*	
+to†
+F
+/Constant_193_output_0/Cast_33_output_0/Cast_33"Cast*	
+to†
+Z
+/Sub_4_output_0
+/Cast_32_output_0
+/Cast_33_output_0/Clip_12_output_0/Clip_12"Clip
+K/Constant_214_output_0/Constant_214"Constant*
+value*JQ       †
+`
+/Equal_output_0
+/Constant_214_output_0
+/Clip_12_output_0/Where_7_output_0/Where_7"Where
+e
+w.code_emb.8.weight
+/Where_7_output_0/code_emb.8_1/Gather_output_0/code_emb.8_1/Gather"Gather
+Q
+/Add_53_output_0
+/code_emb.8_1/Gather_output_0/Add_55_output_0/Add_55"Add
+s
+w.depth.9.0.weight%/depth.9/depth.9.0/Transpose_output_0/depth.9/depth.9.0/Transpose"	Transpose*
+perm@@ †
+Ä
+/Add_55_output_0
+%/depth.9/depth.9.0/Transpose_output_0"/depth.9/depth.9.0/MatMul_output_0/depth.9/depth.9.0/MatMul"MatMul
+t
+w.depth.9.0.bias
+"/depth.9/depth.9.0/MatMul_output_0/depth.9/depth.9.0/Add_output_0/depth.9/depth.9.0/Add"Add
+c$/depth.9/depth.9.1/Constant_output_0/depth.9/depth.9.1/Constant"Constant*
+value*JÛµ?†
+Ö
+/depth.9/depth.9.0/Add_output_0
+$/depth.9/depth.9.1/Constant_output_0/depth.9/depth.9.1/Div_output_0/depth.9/depth.9.1/Div"Div
+_
+/depth.9/depth.9.1/Div_output_0/depth.9/depth.9.1/Erf_output_0/depth.9/depth.9.1/Erf"Erf
+g&/depth.9/depth.9.1/Constant_1_output_0/depth.9/depth.9.1/Constant_1"Constant*
+value*J  Ä?†
+á
+/depth.9/depth.9.1/Erf_output_0
+&/depth.9/depth.9.1/Constant_1_output_0/depth.9/depth.9.1/Add_output_0/depth.9/depth.9.1/Add"Add
+Ä
+/depth.9/depth.9.0/Add_output_0
+/depth.9/depth.9.1/Add_output_0/depth.9/depth.9.1/Mul_output_0/depth.9/depth.9.1/Mul"Mul
+g&/depth.9/depth.9.1/Constant_2_output_0/depth.9/depth.9.1/Constant_2"Constant*
+value*J   ?†
+ã
+/depth.9/depth.9.1/Mul_output_0
+&/depth.9/depth.9.1/Constant_2_output_0!/depth.9/depth.9.1/Mul_1_output_0/depth.9/depth.9.1/Mul_1"Mul
+s
+w.depth.9.2.weight%/depth.9/depth.9.2/Transpose_output_0/depth.9/depth.9.2/Transpose"	Transpose*
+perm@@ †
+ë
+!/depth.9/depth.9.1/Mul_1_output_0
+%/depth.9/depth.9.2/Transpose_output_0"/depth.9/depth.9.2/MatMul_output_0/depth.9/depth.9.2/MatMul"MatMul
+t
+w.depth.9.2.bias
+"/depth.9/depth.9.2/MatMul_output_0/depth.9/depth.9.2/Add_output_0/depth.9/depth.9.2/Add"Add
+T
+chance
+/Constant_9_output_0/Gather_49_output_0
+/Gather_49"Gather*
+axis †
+G/Constant_215_output_0/Constant_215"Constant*
+value*J333?†
+Y
+/depth.9/depth.9.2/Add_output_0
+/Constant_215_output_0/Div_16_output_0/Div_16"Div
+T
+/Div_16_output_0/Softmax_16_output_0/Softmax_16"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_216_output_0/Constant_216"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_16_output_0
+/Constant_216_output_0/CumSum_8_output_0	/CumSum_8"CumSum
+i
+/CumSum_8_output_0
+/code_emb.0/Constant_output_0/Gather_50_output_0
+/Gather_50"Gather*
+axis †
+H
+/Gather_49_output_0
+/Gather_50_output_0/Mul_8_output_0/Mul_8"Mul
+F
+/CumSum_8_output_0
+/Mul_8_output_0/Less_8_output_0/Less_8"Less
+@
+/Less_8_output_0/Cast_34_output_0/Cast_34"Cast*	
+to†
+T
+/Cast_34_output_0/ReduceSum_8_output_0/ReduceSum_8"	ReduceSum*
+keepdims †
+K/Constant_217_output_0/Constant_217"Constant*
+value*JÄ       †
+F
+/Constant_217_output_0/Cast_35_output_0/Cast_35"Cast*	
+to†
+A
+/Cast_35_output_0/Cast_36_output_0/Cast_36"Cast*	
+to†
+O
+/ReduceSum_8_output_0
+ 
+/Cast_36_output_0/Clip_13_output_0/Clip_13"Clip
+@
+prev_energy
+/Clip_13_output_0/Add_56_output_0/Add_56"Add
+K/Constant_218_output_0/Constant_218"Constant*
+value*J@       †
+H
+/Add_56_output_0
+/Constant_218_output_0/Sub_5_output_0/Sub_5"Sub
+K/Constant_219_output_0/Constant_219"Constant*
+value*J@       †
+B
+/Constant_output_0/Cast_37_output_0/Cast_37"Cast*	
+to†
+F
+/Constant_219_output_0/Cast_38_output_0/Cast_38"Cast*	
+to†
+Z
+/Sub_5_output_0
+/Cast_37_output_0
+/Cast_38_output_0/Clip_14_output_0/Clip_14"Clip
+e
+w.code_emb.9.weight
+/Clip_14_output_0/code_emb.9_1/Gather_output_0/code_emb.9_1/Gather"Gather
+Q
+/Add_55_output_0
+/code_emb.9_1/Gather_output_0/Add_57_output_0/Add_57"Add
+x
+w.depth.10.0.weight'/depth.10/depth.10.0/Transpose_output_0/depth.10/depth.10.0/Transpose"	Transpose*
+perm@@ †
+Ü
+/Add_57_output_0
+'/depth.10/depth.10.0/Transpose_output_0$/depth.10/depth.10.0/MatMul_output_0/depth.10/depth.10.0/MatMul"MatMul
+{
+w.depth.10.0.bias
+$/depth.10/depth.10.0/MatMul_output_0!/depth.10/depth.10.0/Add_output_0/depth.10/depth.10.0/Add"Add
+g&/depth.10/depth.10.1/Constant_output_0/depth.10/depth.10.1/Constant"Constant*
+value*JÛµ?†
+ç
+!/depth.10/depth.10.0/Add_output_0
+&/depth.10/depth.10.1/Constant_output_0!/depth.10/depth.10.1/Div_output_0/depth.10/depth.10.1/Div"Div
+e
+!/depth.10/depth.10.1/Div_output_0!/depth.10/depth.10.1/Erf_output_0/depth.10/depth.10.1/Erf"Erf
+k(/depth.10/depth.10.1/Constant_1_output_0/depth.10/depth.10.1/Constant_1"Constant*
+value*J  Ä?†
+è
+!/depth.10/depth.10.1/Erf_output_0
+(/depth.10/depth.10.1/Constant_1_output_0!/depth.10/depth.10.1/Add_output_0/depth.10/depth.10.1/Add"Add
+à
+!/depth.10/depth.10.0/Add_output_0
+!/depth.10/depth.10.1/Add_output_0!/depth.10/depth.10.1/Mul_output_0/depth.10/depth.10.1/Mul"Mul
+k(/depth.10/depth.10.1/Constant_2_output_0/depth.10/depth.10.1/Constant_2"Constant*
+value*J   ?†
+ì
+!/depth.10/depth.10.1/Mul_output_0
+(/depth.10/depth.10.1/Constant_2_output_0#/depth.10/depth.10.1/Mul_1_output_0/depth.10/depth.10.1/Mul_1"Mul
+x
+w.depth.10.2.weight'/depth.10/depth.10.2/Transpose_output_0/depth.10/depth.10.2/Transpose"	Transpose*
+perm@@ †
+ô
+#/depth.10/depth.10.1/Mul_1_output_0
+'/depth.10/depth.10.2/Transpose_output_0$/depth.10/depth.10.2/MatMul_output_0/depth.10/depth.10.2/MatMul"MatMul
+{
+w.depth.10.2.bias
+$/depth.10/depth.10.2/MatMul_output_0!/depth.10/depth.10.2/Add_output_0/depth.10/depth.10.2/Add"Add
+U
+chance
+/Constant_10_output_0/Gather_51_output_0
+/Gather_51"Gather*
+axis †
+G/Constant_220_output_0/Constant_220"Constant*
+value*J333?†
+[
+!/depth.10/depth.10.2/Add_output_0
+/Constant_220_output_0/Div_17_output_0/Div_17"Div
+T
+/Div_17_output_0/Softmax_17_output_0/Softmax_17"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_221_output_0/Constant_221"Constant*
+value*Jˇˇˇˇ†
+U
+/Softmax_17_output_0
+/Constant_221_output_0/CumSum_9_output_0	/CumSum_9"CumSum
+i
+/CumSum_9_output_0
+/code_emb.0/Constant_output_0/Gather_52_output_0
+/Gather_52"Gather*
+axis †
+H
+/Gather_51_output_0
+/Gather_52_output_0/Mul_9_output_0/Mul_9"Mul
+F
+/CumSum_9_output_0
+/Mul_9_output_0/Less_9_output_0/Less_9"Less
+@
+/Less_9_output_0/Cast_39_output_0/Cast_39"Cast*	
+to†
+T
+/Cast_39_output_0/ReduceSum_9_output_0/ReduceSum_9"	ReduceSum*
+keepdims †
+K/Constant_222_output_0/Constant_222"Constant*
+value*JÄ       †
+F
+/Constant_222_output_0/Cast_40_output_0/Cast_40"Cast*	
+to†
+A
+/Cast_40_output_0/Cast_41_output_0/Cast_41"Cast*	
+to†
+O
+/ReduceSum_9_output_0
+ 
+/Cast_41_output_0/Clip_15_output_0/Clip_15"Clip
+F
+/Clip_14_output_0
+/Clip_15_output_0/Add_58_output_0/Add_58"Add
+K/Constant_223_output_0/Constant_223"Constant*
+value*J@       †
+H
+/Add_58_output_0
+/Constant_223_output_0/Sub_6_output_0/Sub_6"Sub
+B
+/Constant_output_0/Cast_42_output_0/Cast_42"Cast*	
+to†
+F
+/Constant_219_output_0/Cast_43_output_0/Cast_43"Cast*	
+to†
+Z
+/Sub_6_output_0
+/Cast_42_output_0
+/Cast_43_output_0/Clip_16_output_0/Clip_16"Clip
+h
+w.code_emb.10.weight
+/Clip_16_output_0/code_emb.10_1/Gather_output_0/code_emb.10_1/Gather"Gather
+R
+/Add_57_output_0
+/code_emb.10_1/Gather_output_0/Add_59_output_0/Add_59"Add
+x
+w.depth.11.0.weight'/depth.11/depth.11.0/Transpose_output_0/depth.11/depth.11.0/Transpose"	Transpose*
+perm@@ †
+Ü
+/Add_59_output_0
+'/depth.11/depth.11.0/Transpose_output_0$/depth.11/depth.11.0/MatMul_output_0/depth.11/depth.11.0/MatMul"MatMul
+{
+w.depth.11.0.bias
+$/depth.11/depth.11.0/MatMul_output_0!/depth.11/depth.11.0/Add_output_0/depth.11/depth.11.0/Add"Add
+g&/depth.11/depth.11.1/Constant_output_0/depth.11/depth.11.1/Constant"Constant*
+value*JÛµ?†
+ç
+!/depth.11/depth.11.0/Add_output_0
+&/depth.11/depth.11.1/Constant_output_0!/depth.11/depth.11.1/Div_output_0/depth.11/depth.11.1/Div"Div
+e
+!/depth.11/depth.11.1/Div_output_0!/depth.11/depth.11.1/Erf_output_0/depth.11/depth.11.1/Erf"Erf
+k(/depth.11/depth.11.1/Constant_1_output_0/depth.11/depth.11.1/Constant_1"Constant*
+value*J  Ä?†
+è
+!/depth.11/depth.11.1/Erf_output_0
+(/depth.11/depth.11.1/Constant_1_output_0!/depth.11/depth.11.1/Add_output_0/depth.11/depth.11.1/Add"Add
+à
+!/depth.11/depth.11.0/Add_output_0
+!/depth.11/depth.11.1/Add_output_0!/depth.11/depth.11.1/Mul_output_0/depth.11/depth.11.1/Mul"Mul
+k(/depth.11/depth.11.1/Constant_2_output_0/depth.11/depth.11.1/Constant_2"Constant*
+value*J   ?†
+ì
+!/depth.11/depth.11.1/Mul_output_0
+(/depth.11/depth.11.1/Constant_2_output_0#/depth.11/depth.11.1/Mul_1_output_0/depth.11/depth.11.1/Mul_1"Mul
+x
+w.depth.11.2.weight'/depth.11/depth.11.2/Transpose_output_0/depth.11/depth.11.2/Transpose"	Transpose*
+perm@@ †
+ô
+#/depth.11/depth.11.1/Mul_1_output_0
+'/depth.11/depth.11.2/Transpose_output_0$/depth.11/depth.11.2/MatMul_output_0/depth.11/depth.11.2/MatMul"MatMul
+{
+w.depth.11.2.bias
+$/depth.11/depth.11.2/MatMul_output_0!/depth.11/depth.11.2/Add_output_0/depth.11/depth.11.2/Add"Add
+U
+chance
+/Constant_11_output_0/Gather_53_output_0
+/Gather_53"Gather*
+axis †
+G/Constant_224_output_0/Constant_224"Constant*
+value*J333?†
+[
+!/depth.11/depth.11.2/Add_output_0
+/Constant_224_output_0/Div_18_output_0/Div_18"Div
+T
+/Div_18_output_0/Softmax_18_output_0/Softmax_18"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_225_output_0/Constant_225"Constant*
+value*Jˇˇˇˇ†
+W
+/Softmax_18_output_0
+/Constant_225_output_0/CumSum_10_output_0
+/CumSum_10"CumSum
+j
+/CumSum_10_output_0
+/code_emb.0/Constant_output_0/Gather_54_output_0
+/Gather_54"Gather*
+axis †
+J
+/Gather_53_output_0
+/Gather_54_output_0/Mul_10_output_0/Mul_10"Mul
+J
+/CumSum_10_output_0
+/Mul_10_output_0/Less_10_output_0/Less_10"Less
+A
+/Less_10_output_0/Cast_44_output_0/Cast_44"Cast*	
+to†
+V
+/Cast_44_output_0/ReduceSum_10_output_0/ReduceSum_10"	ReduceSum*
+keepdims †
+K/Constant_226_output_0/Constant_226"Constant*
+value*JÄ       †
+F
+/Constant_226_output_0/Cast_45_output_0/Cast_45"Cast*	
+to†
+A
+/Cast_45_output_0/Cast_46_output_0/Cast_46"Cast*	
+to†
+P
+/ReduceSum_10_output_0
+ 
+/Cast_46_output_0/Clip_17_output_0/Clip_17"Clip
+F
+/Clip_16_output_0
+/Clip_17_output_0/Add_60_output_0/Add_60"Add
+K/Constant_227_output_0/Constant_227"Constant*
+value*J@       †
+H
+/Add_60_output_0
+/Constant_227_output_0/Sub_7_output_0/Sub_7"Sub
+B
+/Constant_output_0/Cast_47_output_0/Cast_47"Cast*	
+to†
+F
+/Constant_219_output_0/Cast_48_output_0/Cast_48"Cast*	
+to†
+Z
+/Sub_7_output_0
+/Cast_47_output_0
+/Cast_48_output_0/Clip_18_output_0/Clip_18"Clip
+h
+w.code_emb.11.weight
+/Clip_18_output_0/code_emb.11_1/Gather_output_0/code_emb.11_1/Gather"Gather
+R
+/Add_59_output_0
+/code_emb.11_1/Gather_output_0/Add_61_output_0/Add_61"Add
+x
+w.depth.12.0.weight'/depth.12/depth.12.0/Transpose_output_0/depth.12/depth.12.0/Transpose"	Transpose*
+perm@@ †
+Ü
+/Add_61_output_0
+'/depth.12/depth.12.0/Transpose_output_0$/depth.12/depth.12.0/MatMul_output_0/depth.12/depth.12.0/MatMul"MatMul
+{
+w.depth.12.0.bias
+$/depth.12/depth.12.0/MatMul_output_0!/depth.12/depth.12.0/Add_output_0/depth.12/depth.12.0/Add"Add
+g&/depth.12/depth.12.1/Constant_output_0/depth.12/depth.12.1/Constant"Constant*
+value*JÛµ?†
+ç
+!/depth.12/depth.12.0/Add_output_0
+&/depth.12/depth.12.1/Constant_output_0!/depth.12/depth.12.1/Div_output_0/depth.12/depth.12.1/Div"Div
+e
+!/depth.12/depth.12.1/Div_output_0!/depth.12/depth.12.1/Erf_output_0/depth.12/depth.12.1/Erf"Erf
+k(/depth.12/depth.12.1/Constant_1_output_0/depth.12/depth.12.1/Constant_1"Constant*
+value*J  Ä?†
+è
+!/depth.12/depth.12.1/Erf_output_0
+(/depth.12/depth.12.1/Constant_1_output_0!/depth.12/depth.12.1/Add_output_0/depth.12/depth.12.1/Add"Add
+à
+!/depth.12/depth.12.0/Add_output_0
+!/depth.12/depth.12.1/Add_output_0!/depth.12/depth.12.1/Mul_output_0/depth.12/depth.12.1/Mul"Mul
+k(/depth.12/depth.12.1/Constant_2_output_0/depth.12/depth.12.1/Constant_2"Constant*
+value*J   ?†
+ì
+!/depth.12/depth.12.1/Mul_output_0
+(/depth.12/depth.12.1/Constant_2_output_0#/depth.12/depth.12.1/Mul_1_output_0/depth.12/depth.12.1/Mul_1"Mul
+x
+w.depth.12.2.weight'/depth.12/depth.12.2/Transpose_output_0/depth.12/depth.12.2/Transpose"	Transpose*
+perm@@ †
+ô
+#/depth.12/depth.12.1/Mul_1_output_0
+'/depth.12/depth.12.2/Transpose_output_0$/depth.12/depth.12.2/MatMul_output_0/depth.12/depth.12.2/MatMul"MatMul
+{
+w.depth.12.2.bias
+$/depth.12/depth.12.2/MatMul_output_0!/depth.12/depth.12.2/Add_output_0/depth.12/depth.12.2/Add"Add
+U
+chance
+/Constant_12_output_0/Gather_55_output_0
+/Gather_55"Gather*
+axis †
+G/Constant_228_output_0/Constant_228"Constant*
+value*J333?†
+[
+!/depth.12/depth.12.2/Add_output_0
+/Constant_228_output_0/Div_19_output_0/Div_19"Div
+T
+/Div_19_output_0/Softmax_19_output_0/Softmax_19"Softmax*
+axisˇˇˇˇˇˇˇˇˇ†
+G/Constant_229_output_0/Constant_229"Constant*
+value*Jˇˇˇˇ†
+W
+/Softmax_19_output_0
+/Constant_229_output_0/CumSum_11_output_0
+/CumSum_11"CumSum
+j
+/CumSum_11_output_0
+/code_emb.0/Constant_output_0/Gather_56_output_0
+/Gather_56"Gather*
+axis †
+J
+/Gather_55_output_0
+/Gather_56_output_0/Mul_11_output_0/Mul_11"Mul
+J
+/CumSum_11_output_0
+/Mul_11_output_0/Less_11_output_0/Less_11"Less
+A
+/Less_11_output_0/Cast_49_output_0/Cast_49"Cast*	
+to†
+V
+/Cast_49_output_0/ReduceSum_11_output_0/ReduceSum_11"	ReduceSum*
+keepdims †
+K/Constant_230_output_0/Constant_230"Constant*
+value*J       †
+F
+/Constant_230_output_0/Cast_50_output_0/Cast_50"Cast*	
+to†
+A
+/Cast_50_output_0/Cast_51_output_0/Cast_51"Cast*	
+to†
+P
+/ReduceSum_11_output_0
+ 
+/Cast_51_output_0/Clip_19_output_0/Clip_19"Clip
+K/Constant_231_output_0/Constant_231"Constant*
+value*J        †
+\
+may_breathe
+/Clip_19_output_0
+/Constant_231_output_0/Where_8_output_0/Where_8"Where
+M/Constant_232_output_0/Constant_232"Constant*
+value*J        †
+\
+/Clip_output_0
+/Constant_232_output_0/Unsqueeze_216_output_0/Unsqueeze_216"	Unsqueeze
+M/Constant_233_output_0/Constant_233"Constant*
+value*J        †
+^
+/ArgMax_output_0
+/Constant_233_output_0/Unsqueeze_217_output_0/Unsqueeze_217"	Unsqueeze
+M/Constant_234_output_0/Constant_234"Constant*
+value*J        †
+_
+/Where_1_output_0
+/Constant_234_output_0/Unsqueeze_218_output_0/Unsqueeze_218"	Unsqueeze
+M/Constant_235_output_0/Constant_235"Constant*
+value*J        †
+_
+/Where_2_output_0
+/Constant_235_output_0/Unsqueeze_219_output_0/Unsqueeze_219"	Unsqueeze
+M/Constant_236_output_0/Constant_236"Constant*
+value*J        †
+_
+/Where_3_output_0
+/Constant_236_output_0/Unsqueeze_220_output_0/Unsqueeze_220"	Unsqueeze
+M/Constant_237_output_0/Constant_237"Constant*
+value*J        †
+_
+/Where_4_output_0
+/Constant_237_output_0/Unsqueeze_221_output_0/Unsqueeze_221"	Unsqueeze
+M/Constant_238_output_0/Constant_238"Constant*
+value*J        †
+_
+/Where_5_output_0
+/Constant_238_output_0/Unsqueeze_222_output_0/Unsqueeze_222"	Unsqueeze
+M/Constant_239_output_0/Constant_239"Constant*
+value*J        †
+_
+/Where_6_output_0
+/Constant_239_output_0/Unsqueeze_223_output_0/Unsqueeze_223"	Unsqueeze
+M/Constant_240_output_0/Constant_240"Constant*
+value*J        †
+_
+/Where_7_output_0
+/Constant_240_output_0/Unsqueeze_224_output_0/Unsqueeze_224"	Unsqueeze
+M/Constant_241_output_0/Constant_241"Constant*
+value*J        †
+_
+/Clip_14_output_0
+/Constant_241_output_0/Unsqueeze_225_output_0/Unsqueeze_225"	Unsqueeze
+M/Constant_242_output_0/Constant_242"Constant*
+value*J        †
+_
+/Clip_16_output_0
+/Constant_242_output_0/Unsqueeze_226_output_0/Unsqueeze_226"	Unsqueeze
+M/Constant_243_output_0/Constant_243"Constant*
+value*J        †
+_
+/Clip_18_output_0
+/Constant_243_output_0/Unsqueeze_227_output_0/Unsqueeze_227"	Unsqueeze
+M/Constant_244_output_0/Constant_244"Constant*
+value*J        †
+_
+/Where_8_output_0
+/Constant_244_output_0/Unsqueeze_228_output_0/Unsqueeze_228"	Unsqueeze
+Î
+/Unsqueeze_216_output_0
+/Unsqueeze_217_output_0
+/Unsqueeze_218_output_0
+/Unsqueeze_219_output_0
+/Unsqueeze_220_output_0
+/Unsqueeze_221_output_0
+/Unsqueeze_222_output_0
+/Unsqueeze_223_output_0
+/Unsqueeze_224_output_0
+/Unsqueeze_225_output_0
+/Unsqueeze_226_output_0
+/Unsqueeze_227_output_0
+/Unsqueeze_228_output_0row
+/Concat_32"Concat*
+axis †
+M/Constant_245_output_0/Constant_245"Constant*
+value*J        †
+`
+/Concat_3_output_0
+/Constant_245_output_0/Unsqueeze_229_output_0/Unsqueeze_229"	Unsqueeze
+M/Constant_246_output_0/Constant_246"Constant*
+value*J        †
+a
+/Concat_11_output_0
+/Constant_246_output_0/Unsqueeze_230_output_0/Unsqueeze_230"	Unsqueeze
+M/Constant_247_output_0/Constant_247"Constant*
+value*J        †
+a
+/Concat_19_output_0
+/Constant_247_output_0/Unsqueeze_231_output_0/Unsqueeze_231"	Unsqueeze
+M/Constant_248_output_0/Constant_248"Constant*
+value*J        †
+a
+/Concat_27_output_0
+/Constant_248_output_0/Unsqueeze_232_output_0/Unsqueeze_232"	Unsqueeze
+å
+/Unsqueeze_229_output_0
+/Unsqueeze_230_output_0
+/Unsqueeze_231_output_0
+/Unsqueeze_232_output_0k_now
+/Concat_33"Concat*
+axis †
+M/Constant_249_output_0/Constant_249"Constant*
+value*J        †
+`
+/Concat_4_output_0
+/Constant_249_output_0/Unsqueeze_233_output_0/Unsqueeze_233"	Unsqueeze
+M/Constant_250_output_0/Constant_250"Constant*
+value*J        †
+a
+/Concat_12_output_0
+/Constant_250_output_0/Unsqueeze_234_output_0/Unsqueeze_234"	Unsqueeze
+M/Constant_251_output_0/Constant_251"Constant*
+value*J        †
+a
+/Concat_20_output_0
+/Constant_251_output_0/Unsqueeze_235_output_0/Unsqueeze_235"	Unsqueeze
+M/Constant_252_output_0/Constant_252"Constant*
+value*J        †
+a
+/Concat_28_output_0
+/Constant_252_output_0/Unsqueeze_236_output_0/Unsqueeze_236"	Unsqueeze
+å
+/Unsqueeze_233_output_0
+/Unsqueeze_234_output_0
+/Unsqueeze_235_output_0
+/Unsqueeze_236_output_0v_now
+/Concat_34"Concat*
+axis †
+main_graph*XÄBw.start.bf16j
+locationwriter.safetensorsj
+offset36983392j
+length768p*c≤ÄBw.tok.weight.bf16j
+locationwriter.safetensorsj
+offset36984160j
+length136704p*e@ÄBw.code_emb.0.weight.bf16j
+locationwriter.safetensorsj
+offset18952j
+length49152p*dÄBw.code_emb.1.weight.bf16j
+locationwriter.safetensorsj
+offset68104j
+length1536p*f ÄBw.code_emb.2.weight.bf16j
+locationwriter.safetensorsj
+offset171016j
+length24576p*f ÄBw.code_emb.3.weight.bf16j
+locationwriter.safetensorsj
+offset195592j
+length24576p*fRÄBw.code_emb.4.weight.bf16j
+locationwriter.safetensorsj
+offset220168j
+length62976p*fRÄBw.code_emb.5.weight.bf16j
+locationwriter.safetensorsj
+offset283144j
+length62976p*fRÄBw.code_emb.6.weight.bf16j
+locationwriter.safetensorsj
+offset346120j
+length62976p*fRÄBw.code_emb.7.weight.bf16j
+locationwriter.safetensorsj
+offset409096j
+length62976p*fRÄBw.code_emb.8.weight.bf16j
+locationwriter.safetensorsj
+offset472072j
+length62976p*fAÄBw.code_emb.9.weight.bf16j
+locationwriter.safetensorsj
+offset535048j
+length49920p*fAÄBw.code_emb.10.weight.bf16j
+locationwriter.safetensorsj
+offset69640j
+length49920p*gAÄBw.code_emb.11.weight.bf16j
+locationwriter.safetensorsj
+offset119560j
+length49920p*fÄBw.code_emb.12.weight.bf16j
+locationwriter.safetensorsj
+offset169480j
+length1536p*}Ä	ÄB,w.dec.layers.0.self_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset4137736j
+length884736p*vÄ	B*w.dec.layers.0.self_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset4135432j
+length2304p*~ÄÄB-w.dec.layers.0.self_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset5023240j
+length294912p*vÄB+w.dec.layers.0.self_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset5022472j
+length768p*ÇÄ	ÄB1w.dec.layers.0.multihead_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset2950408j
+length884736p*{Ä	B/w.dec.layers.0.multihead_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset2948104j
+length2304p*ÉÄÄB2w.dec.layers.0.multihead_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset3835912j
+length294912p*{ÄB0w.dec.layers.0.multihead_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset3835144j
+length768p*sÄÄB"w.dec.layers.0.linear1.weight.bf16j
+locationwriter.safetensorsj
+offset588040j
+length1179648p*kÄB w.dec.layers.0.linear1.bias.bf16j
+locationwriter.safetensorsj
+offset584968j
+length3072p*tÄÄB"w.dec.layers.0.linear2.weight.bf16j
+locationwriter.safetensorsj
+offset1768456j
+length1179648p*kÄB w.dec.layers.0.linear2.bias.bf16j
+locationwriter.safetensorsj
+offset1767688j
+length768p*kÄB w.dec.layers.0.norm1.weight.bf16j
+locationwriter.safetensorsj
+offset4131592j
+length768p*iÄBw.dec.layers.0.norm1.bias.bf16j
+locationwriter.safetensorsj
+offset4130824j
+length768p*kÄB w.dec.layers.0.norm2.weight.bf16j
+locationwriter.safetensorsj
+offset4133128j
+length768p*iÄBw.dec.layers.0.norm2.bias.bf16j
+locationwriter.safetensorsj
+offset4132360j
+length768p*kÄB w.dec.layers.0.norm3.weight.bf16j
+locationwriter.safetensorsj
+offset4134664j
+length768p*iÄBw.dec.layers.0.norm3.bias.bf16j
+locationwriter.safetensorsj
+offset4133896j
+length768p*}Ä	ÄB,w.dec.layers.1.self_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset8870920j
+length884736p*vÄ	B*w.dec.layers.1.self_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset8868616j
+length2304p*~ÄÄB-w.dec.layers.1.self_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset9756424j
+length294912p*vÄB+w.dec.layers.1.self_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset9755656j
+length768p*ÇÄ	ÄB1w.dec.layers.1.multihead_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset7683592j
+length884736p*{Ä	B/w.dec.layers.1.multihead_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset7681288j
+length2304p*ÉÄÄB2w.dec.layers.1.multihead_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset8569096j
+length294912p*{ÄB0w.dec.layers.1.multihead_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset8568328j
+length768p*tÄÄB"w.dec.layers.1.linear1.weight.bf16j
+locationwriter.safetensorsj
+offset5321224j
+length1179648p*lÄB w.dec.layers.1.linear1.bias.bf16j
+locationwriter.safetensorsj
+offset5318152j
+length3072p*tÄÄB"w.dec.layers.1.linear2.weight.bf16j
+locationwriter.safetensorsj
+offset6501640j
+length1179648p*kÄB w.dec.layers.1.linear2.bias.bf16j
+locationwriter.safetensorsj
+offset6500872j
+length768p*kÄB w.dec.layers.1.norm1.weight.bf16j
+locationwriter.safetensorsj
+offset8864776j
+length768p*iÄBw.dec.layers.1.norm1.bias.bf16j
+locationwriter.safetensorsj
+offset8864008j
+length768p*kÄB w.dec.layers.1.norm2.weight.bf16j
+locationwriter.safetensorsj
+offset8866312j
+length768p*iÄBw.dec.layers.1.norm2.bias.bf16j
+locationwriter.safetensorsj
+offset8865544j
+length768p*kÄB w.dec.layers.1.norm3.weight.bf16j
+locationwriter.safetensorsj
+offset8867848j
+length768p*iÄBw.dec.layers.1.norm3.bias.bf16j
+locationwriter.safetensorsj
+offset8867080j
+length768p*~Ä	ÄB,w.dec.layers.2.self_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset13604104j
+length884736p*wÄ	B*w.dec.layers.2.self_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset13601800j
+length2304p*ÄÄB-w.dec.layers.2.self_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset14489608j
+length294912p*wÄB+w.dec.layers.2.self_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset14488840j
+length768p*ÉÄ	ÄB1w.dec.layers.2.multihead_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset12416776j
+length884736p*|Ä	B/w.dec.layers.2.multihead_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset12414472j
+length2304p*ÑÄÄB2w.dec.layers.2.multihead_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset13302280j
+length294912p*|ÄB0w.dec.layers.2.multihead_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset13301512j
+length768p*uÄÄB"w.dec.layers.2.linear1.weight.bf16j
+locationwriter.safetensorsj
+offset10054408j
+length1179648p*mÄB w.dec.layers.2.linear1.bias.bf16j
+locationwriter.safetensorsj
+offset10051336j
+length3072p*uÄÄB"w.dec.layers.2.linear2.weight.bf16j
+locationwriter.safetensorsj
+offset11234824j
+length1179648p*lÄB w.dec.layers.2.linear2.bias.bf16j
+locationwriter.safetensorsj
+offset11234056j
+length768p*lÄB w.dec.layers.2.norm1.weight.bf16j
+locationwriter.safetensorsj
+offset13597960j
+length768p*jÄBw.dec.layers.2.norm1.bias.bf16j
+locationwriter.safetensorsj
+offset13597192j
+length768p*lÄB w.dec.layers.2.norm2.weight.bf16j
+locationwriter.safetensorsj
+offset13599496j
+length768p*jÄBw.dec.layers.2.norm2.bias.bf16j
+locationwriter.safetensorsj
+offset13598728j
+length768p*lÄB w.dec.layers.2.norm3.weight.bf16j
+locationwriter.safetensorsj
+offset13601032j
+length768p*jÄBw.dec.layers.2.norm3.bias.bf16j
+locationwriter.safetensorsj
+offset13600264j
+length768p*~Ä	ÄB,w.dec.layers.3.self_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset18337288j
+length884736p*wÄ	B*w.dec.layers.3.self_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset18334984j
+length2304p*ÄÄB-w.dec.layers.3.self_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset19222792j
+length294912p*wÄB+w.dec.layers.3.self_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset19222024j
+length768p*ÉÄ	ÄB1w.dec.layers.3.multihead_attn.in_proj_weight.bf16j
+locationwriter.safetensorsj
+offset17149960j
+length884736p*|Ä	B/w.dec.layers.3.multihead_attn.in_proj_bias.bf16j
+locationwriter.safetensorsj
+offset17147656j
+length2304p*ÑÄÄB2w.dec.layers.3.multihead_attn.out_proj.weight.bf16j
+locationwriter.safetensorsj
+offset18035464j
+length294912p*|ÄB0w.dec.layers.3.multihead_attn.out_proj.bias.bf16j
+locationwriter.safetensorsj
+offset18034696j
+length768p*uÄÄB"w.dec.layers.3.linear1.weight.bf16j
+locationwriter.safetensorsj
+offset14787592j
+length1179648p*mÄB w.dec.layers.3.linear1.bias.bf16j
+locationwriter.safetensorsj
+offset14784520j
+length3072p*uÄÄB"w.dec.layers.3.linear2.weight.bf16j
+locationwriter.safetensorsj
+offset15968008j
+length1179648p*lÄB w.dec.layers.3.linear2.bias.bf16j
+locationwriter.safetensorsj
+offset15967240j
+length768p*lÄB w.dec.layers.3.norm1.weight.bf16j
+locationwriter.safetensorsj
+offset18331144j
+length768p*jÄBw.dec.layers.3.norm1.bias.bf16j
+locationwriter.safetensorsj
+offset18330376j
+length768p*lÄB w.dec.layers.3.norm2.weight.bf16j
+locationwriter.safetensorsj
+offset18332680j
+length768p*jÄBw.dec.layers.3.norm2.bias.bf16j
+locationwriter.safetensorsj
+offset18331912j
+length768p*lÄB w.dec.layers.3.norm3.weight.bf16j
+locationwriter.safetensorsj
+offset18334216j
+length768p*jÄBw.dec.layers.3.norm3.bias.bf16j
+locationwriter.safetensorsj
+offset18333448j
+length768p*bÄBw.dec_norm.weight.bf16j
+locationwriter.safetensorsj
+offset19518472j
+length768p*`ÄBw.dec_norm.bias.bf16j
+locationwriter.safetensorsj
+offset19517704j
+length768p*iÄÄBw.depth.0.0.weight.bf16j
+locationwriter.safetensorsj
+offset19519752j
+length196608p*aÄBw.depth.0.0.bias.bf16j
+locationwriter.safetensorsj
+offset19519240j
+length512p*g@ÄBw.depth.0.2.weight.bf16j
+locationwriter.safetensorsj
+offset19716488j
+length32768p*`@Bw.depth.0.2.bias.bf16j
+locationwriter.safetensorsj
+offset19716360j
+length128p*iÄÄBw.depth.1.0.weight.bf16j
+locationwriter.safetensorsj
+offset19749768j
+length196608p*aÄBw.depth.1.0.bias.bf16j
+locationwriter.safetensorsj
+offset19749256j
+length512p*fÄBw.depth.1.2.weight.bf16j
+locationwriter.safetensorsj
+offset19946380j
+length1024p*^Bw.depth.1.2.bias.bf16j
+locationwriter.safetensorsj
+offset19946376j
+length4p*iÄÄBw.depth.2.0.weight.bf16j
+locationwriter.safetensorsj
+offset20672916j
+length196608p*aÄBw.depth.2.0.bias.bf16j
+locationwriter.safetensorsj
+offset20672404j
+length512p*g ÄBw.depth.2.2.weight.bf16j
+locationwriter.safetensorsj
+offset20869588j
+length16384p*_ Bw.depth.2.2.bias.bf16j
+locationwriter.safetensorsj
+offset20869524j
+length64p*iÄÄBw.depth.3.0.weight.bf16j
+locationwriter.safetensorsj
+offset20886484j
+length196608p*aÄBw.depth.3.0.bias.bf16j
+locationwriter.safetensorsj
+offset20885972j
+length512p*g ÄBw.depth.3.2.weight.bf16j
+locationwriter.safetensorsj
+offset21083156j
+length16384p*_ Bw.depth.3.2.bias.bf16j
+locationwriter.safetensorsj
+offset21083092j
+length64p*iÄÄBw.depth.4.0.weight.bf16j
+locationwriter.safetensorsj
+offset21100052j
+length196608p*aÄBw.depth.4.0.bias.bf16j
+locationwriter.safetensorsj
+offset21099540j
+length512p*h°ÄBw.depth.4.2.weight.bf16j
+locationwriter.safetensorsj
+offset21296982j
+length82432p*a°Bw.depth.4.2.bias.bf16j
+locationwriter.safetensorsj
+offset21296660j
+length322p*iÄÄBw.depth.5.0.weight.bf16j
+locationwriter.safetensorsj
+offset21379926j
+length196608p*aÄBw.depth.5.0.bias.bf16j
+locationwriter.safetensorsj
+offset21379414j
+length512p*h°ÄBw.depth.5.2.weight.bf16j
+locationwriter.safetensorsj
+offset21576856j
+length82432p*a°Bw.depth.5.2.bias.bf16j
+locationwriter.safetensorsj
+offset21576534j
+length322p*iÄÄBw.depth.6.0.weight.bf16j
+locationwriter.safetensorsj
+offset21659800j
+length196608p*aÄBw.depth.6.0.bias.bf16j
+locationwriter.safetensorsj
+offset21659288j
+length512p*h°ÄBw.depth.6.2.weight.bf16j
+locationwriter.safetensorsj
+offset21856730j
+length82432p*a°Bw.depth.6.2.bias.bf16j
+locationwriter.safetensorsj
+offset21856408j
+length322p*iÄÄBw.depth.7.0.weight.bf16j
+locationwriter.safetensorsj
+offset21939674j
+length196608p*aÄBw.depth.7.0.bias.bf16j
+locationwriter.safetensorsj
+offset21939162j
+length512p*h°ÄBw.depth.7.2.weight.bf16j
+locationwriter.safetensorsj
+offset22136604j
+length82432p*a°Bw.depth.7.2.bias.bf16j
+locationwriter.safetensorsj
+offset22136282j
+length322p*iÄÄBw.depth.8.0.weight.bf16j
+locationwriter.safetensorsj
+offset22219548j
+length196608p*aÄBw.depth.8.0.bias.bf16j
+locationwriter.safetensorsj
+offset22219036j
+length512p*h°ÄBw.depth.8.2.weight.bf16j
+locationwriter.safetensorsj
+offset22416478j
+length82432p*a°Bw.depth.8.2.bias.bf16j
+locationwriter.safetensorsj
+offset22416156j
+length322p*iÄÄBw.depth.9.0.weight.bf16j
+locationwriter.safetensorsj
+offset22499422j
+length196608p*aÄBw.depth.9.0.bias.bf16j
+locationwriter.safetensorsj
+offset22498910j
+length512p*hÅÄBw.depth.9.2.weight.bf16j
+locationwriter.safetensorsj
+offset22696288j
+length66048p*aÅBw.depth.9.2.bias.bf16j
+locationwriter.safetensorsj
+offset22696030j
+length258p*jÄÄBw.depth.10.0.weight.bf16j
+locationwriter.safetensorsj
+offset19947916j
+length196608p*bÄBw.depth.10.0.bias.bf16j
+locationwriter.safetensorsj
+offset19947404j
+length512p*iÅÄBw.depth.10.2.weight.bf16j
+locationwriter.safetensorsj
+offset20144782j
+length66048p*bÅBw.depth.10.2.bias.bf16j
+locationwriter.safetensorsj
+offset20144524j
+length258p*jÄÄBw.depth.11.0.weight.bf16j
+locationwriter.safetensorsj
+offset20211342j
+length196608p*bÄBw.depth.11.0.bias.bf16j
+locationwriter.safetensorsj
+offset20210830j
+length512p*iÅÄBw.depth.11.2.weight.bf16j
+locationwriter.safetensorsj
+offset20408208j
+length66048p*bÅBw.depth.11.2.bias.bf16j
+locationwriter.safetensorsj
+offset20407950j
+length258p*jÄÄBw.depth.12.0.weight.bf16j
+locationwriter.safetensorsj
+offset20474768j
+length196608p*bÄBw.depth.12.0.bias.bf16j
+locationwriter.safetensorsj
+offset20474256j
+length512p*gÄBw.depth.12.2.weight.bf16j
+locationwriter.safetensorsj
+offset20671380j
+length1024p*_Bw.depth.12.2.bias.bf16j
+locationwriter.safetensorsj
+offset20671376j
+length4pZ
+heard
+
+
+n
+ÄZ!
+ck
+
+
+
+
+n
+@Z!
+cv
+
+
+
+
+n
+@Z
+token
+ Z
+at
+ Z
+first
+	 Z
+last_row
+
+
+Z
+
+prev_pitch
+ Z
+prev_energy
+ Z
+may_breathe
+	 Z
+chance
+
+
+Z 
+k
+
+
+
+
+t
+@Z 
+v
+
+
+
+
+t
+@b
+row
+
+
+b%
+k_now
+
+
+
+
+t1
+@b%
+v_now
+
+
+
+
+t1
+@B

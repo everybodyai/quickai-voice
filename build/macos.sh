@@ -10,7 +10,7 @@ fi
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-13.3}"
 SHERPA="$(fetch_sherpa macos)"
 echo "==> macOS, Apple silicon and Intel"
-cmake -S "$ROOT_DIR" -B "$ROOT_DIR/build/out/macos-build" -DSHERPA_ONNX_DIR="$SHERPA" \
+cmake -S "$ROOT_DIR" -B "$ROOT_DIR/build/out/macos-build" -DSHERPA_ONNX_DIR="$SHERPA" $(mithi_options) \
     -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" >/dev/null
 cmake --build "$ROOT_DIR/build/out/macos-build" -j "$(sysctl -n hw.ncpu)" --target quickai-voice
 PKG="quickai-voice-$VERSION-macos-universal"

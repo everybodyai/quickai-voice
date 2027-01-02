@@ -1,7 +1,7 @@
 # quickai-voice
 
 The program [QuickAI](https://github.com/everybodyai/quickai) runs to read its answers aloud: a voice of
-[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Kokoro, Kitten, Matcha or VITS), kept loaded, and this computer's
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Kokoro, Kitten, Matcha or VITS), or Mithi for the languages of India, kept loaded, and this computer's
 sound device through [miniaudio](https://miniaud.io). It makes each sentence into sound one ahead of what is heard, says
 when a sentence begins to be heard and when it has been, and stops at once when told. It opens the voice's files and the
 sound device, and connects to nothing.
@@ -22,6 +22,8 @@ its own licence) and this program when it is first needed; the packages of Quick
 | What | Where |
 |---|---|
 | The program | [`src/main.cpp`](src/main.cpp) |
+| Mithi | [`src/mithi.cpp`](src/mithi.cpp), and [`mithi/`](mithi): how it is computed, made by [`tools/mithi/`](tools/mithi) |
+| espeak-ng, for Mithi | the source sherpa-onnx builds with, downloaded and pinned by [`build/common.sh`](build/common.sh) |
 | sherpa-onnx | its own prebuilt shared libraries, release v1.13.8, downloaded and pinned by [`build/common.sh`](build/common.sh) |
 | miniaudio | [`src/third_party/miniaudio.h`](src/third_party/miniaudio.h), v0.11.25 |
 | The builds | [`build/`](build): `linux.sh` (in Docker), `windows.sh` (MSVC), `macos.sh` (on a Mac), `android.sh` (NDK), `local.sh` |
@@ -53,7 +55,9 @@ answer a line of JSON:
    - VITS (Piper's voices are VITS): `{"kind":"vits","model":…,"tokens":…,"data_dir":…,"lexicon":…}`
    - Matcha: `{"kind":"matcha","acoustic_model":…,"vocoder":…,"tokens":…,"data_dir":…,"lexicon":…}`
 
-   and, for any of them, `"rule_fsts"` and `"rule_fars"` (sherpa-onnx's rules for numbers and dates, Chinese ones in
+   - Mithi (0.7.0 and later): `{"kind":"mithi","graphs":…,"dir":…,"data_dir":…,"language":"ml"}` ([Mithi](#mithi))
+
+   and, for any of them but Mithi, `"rule_fsts"` and `"rule_fars"` (sherpa-onnx's rules for numbers and dates, Chinese ones in
    Kokoro v1.0). `data_dir` is the voice's `espeak-ng-data` folder: espeak-ng says the words the lexicon lacks, numbers
    among them. Answer: `{"loaded":true,"speakers":54,"rate":24000}`, or `{"loaded":false,"error":"no file …"}`, and it
    goes on (with the voice there was, if any): a file that is not there, espeak-ng's data missing, damaged or of another
@@ -152,6 +156,28 @@ load	{"kind":"kokoro","model":"…/model.onnx","voices":"…/voices.bin","tokens
 sherpa-onnx is 1.13.8, not 2.x: 2.0 left espeak-ng out, and a voice then skips every word its lexicon lacks (numbers,
 names, words of code); 1.13.8 lets espeak-ng say them.
 
+### Mithi
+
+[Mithi v2 Flash](https://huggingface.co/Oomni/mithi-v2-flash) (Apache-2.0) has ten voices that each read Hindi, Bengali,
+Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu (`hi bn gu kn ml mr or pa ta te`), with English
+words among them. sherpa-onnx doesn't run it; this program does, with the onnxruntime that comes with sherpa-onnx.
+
+- `dir`: its makers' files, as they publish them (208 MB): `decoder.safetensors`, `writer.safetensors`,
+  `voices.safetensors` and, in `indic_encoder/`, `model.safetensors`, `old2new.npy` and `spiece.model`, of commit
+  `1fc0dd68496a2483508ec764d310146c41ff90be` and no other.
+- `graphs`: the folder `mithi` beside this program. Its four files say how the model is computed and where in the makers'
+  files each weight is; they hold no weights themselves.
+- `data_dir`: espeak-ng's data, as for the others.
+- The speakers, 0 to 9: Satvik, Charvi, Ahana, Vaidehi, Malini, Jahnavi, Anirban, Nakul, Vasant, Siddhant (0 and 6 to 9
+  are men).
+
+On a desktop processor with 4 threads it is loaded in about a second, makes a sentence in a quarter of the time it takes
+to hear, and takes about 1 GB of memory. A change of the language is another `load`. Unlike its makers' program, this one
+leaves numbers and English words to espeak-ng. `tools/mithi/compare.py` compares the two.
+
+`tools/mithi/export.py <its makers' folder> mithi` makes the four files again (with torch 2.8, transformers 5 and onnx, and
+what the makers' program needs), `tools/mithi/tables.py` its alphabet, `src/mithi_tables.h`.
+
 ## The builds
 
 | Package | What is in it |
@@ -161,7 +187,7 @@ names, words of code); 1.13.8 lets espeak-ng say them.
 | `quickai-voice-<version>-macos-universal.tar.gz` | `quickai-voice` for Apple silicon and Intel and sherpa-onnx's universal libraries, macOS 13.3 or newer |
 | `quickai-voice-<version>-android.tar.gz` | `arm64-v8a/` and `x86_64/`: `quickai-voice` and sherpa-onnx's own Android `libsherpa-onnx-c-api.so` and `libonnxruntime.so` beside it (found there: RUNPATH `$ORIGIN`), Android 9 (API 28) or newer; the C++ runtime linked into each (no `libc++_shared.so`), sound through AAudio. Built by hand for QuickAI for Android, which packs them as native libraries of its app; not a release package |
 
-Each also has `LICENSE`, `LICENSE-sherpa-onnx`, `NOTICE-espeak-ng.txt`, `LICENSE-onnxruntime`,
+Each also has `LICENSE`, `LICENSE-sherpa-onnx`, `LICENSE-mithi.txt` (and the folder `mithi/`; neither for Android, which is built without Mithi), `NOTICE-espeak-ng.txt`, `LICENSE-onnxruntime`,
 `ThirdPartyNotices-onnxruntime.txt`, `LICENSE-miniaudio` and `README.txt`.
 
 ```sh
@@ -185,7 +211,7 @@ The packages land in `dist/`, the builds in `build/out/`, sherpa-onnx in `build/
 ## License
 
 The program and the build scripts are under the [GNU General Public License, version 3](LICENSE): sherpa-onnx's
-text-to-speech contains espeak-ng, which is under GPL-3.0 or later ([`licenses/espeak-ng.txt`](licenses/espeak-ng.txt)
+text-to-speech contains espeak-ng, and so does this program itself, for Mithi; it is under GPL-3.0 or later ([`licenses/espeak-ng.txt`](licenses/espeak-ng.txt)
 says where its source is). sherpa-onnx is under the Apache License 2.0, onnxruntime under the MIT License, miniaudio
-public domain or MIT-0 ([`licenses/`](licenses)). QuickAI, which runs this program as a program of its own, keeps its
+public domain or MIT-0, what is here of Mithi under the Apache License 2.0 ([`licenses/`](licenses)). QuickAI, which runs this program as a program of its own, keeps its
 own licence; so does each voice and speech model.

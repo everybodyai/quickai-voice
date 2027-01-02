@@ -1,0 +1,2 @@
+# not text, though git may take them for it: line ends changed on Windows would break them
+*.onnx binary

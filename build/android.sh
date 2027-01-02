@@ -40,13 +40,13 @@ for abi in $ABIS; do
     "$CMAKE" -S "$ROOT_DIR" -B "$ROOT_DIR/build/out/android-$abi" -G Ninja -DCMAKE_MAKE_PROGRAM="$NINJA" \
         -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI="$abi" \
         -DANDROID_PLATFORM="android-$API" -DANDROID_STL=c++_static -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON \
-        -DCMAKE_BUILD_TYPE=Release -DSHERPA_ONNX_DIR="$SHERPA" >/dev/null
+        -DCMAKE_BUILD_TYPE=Release -DSHERPA_ONNX_DIR="$SHERPA" -DQUICKAI_VOICE_MITHI=OFF >/dev/null
     "$CMAKE" --build "$ROOT_DIR/build/out/android-$abi" -j "$(nproc)" --target quickai-voice
     mkdir -p "$OUT/$abi"
     "$STRIP" -o "$OUT/$abi/quickai-voice" "$ROOT_DIR/build/out/android-$abi/quickai-voice"
     cp "$SHERPA/jniLibs/$abi/libsherpa-onnx-c-api.so" "$SHERPA/jniLibs/$abi/libonnxruntime.so" "$OUT/$abi/"
 done
-stage_notices "$OUT"
+MITHI=no stage_notices "$OUT"
 PKG="quickai-voice-$VERSION-android"
 rm -rf "$ROOT_DIR/build/out/$PKG" && cp -r "$OUT" "$ROOT_DIR/build/out/$PKG"
 tar -C "$ROOT_DIR/build/out" -czf "$DIST_DIR/$PKG.tar.gz" "$PKG"

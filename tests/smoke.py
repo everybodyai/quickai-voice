@@ -3,7 +3,8 @@
 Kokoro voice, says two sentences in order, the second made while the first is heard, plays a sound file, ends what it
 says at a stop, answers a request it does not know, a speaker the voice lacks and a file that is not there with an error
 and goes on, says what it plays while asked to (`monitor on`), and ends at the end of its input. With copies of the voice whose espeak-ng
-data is damaged, missing, or deleted while it is loaded, it answers or ends, and never hangs. Then, with --hear, it writes down a recording with the Omnilingual ASR
+data is damaged, missing, or deleted while it is loaded, it answers or ends, and never hangs. It says Malayalam with Mithi, and is stopped while it
+does. Then, with --hear, it writes down a recording with the Omnilingual ASR
 model, answers a click of the button with no words, says a model that is not there, and ends at a line that is not a
 request; and the same with the Parakeet model, which also writes nothing for silence. Then, with --wake, it refuses keywords the model cannot spot, wakes on a keyword in a recording given in
 stretches (and says where it ended), stays quiet on silence, scores a recording, and spells one (what the model hears).
@@ -15,7 +16,8 @@ The voice is QUICKAI_VOICE_MODEL or the second argument (a Kokoro folder of sher
 model.int8.onnx, tokens.txt and test_wavs/en.wav), else Omnilingual ASR 300M in 8 bits (365 MB), downloaded once into
 models/ the same way; the other is QUICKAI_PARAKEET_MODEL (a folder with encoder.int8.onnx, decoder.int8.onnx,
 joiner.int8.onnx and tokens.txt), else Parakeet Ultra in 8 bits (672 MB), downloaded once into models/ the same way; the
-wake word's model is QUICKAI_WAKE_MODEL (a folder of sherpa-onnx's
+Mithi is QUICKAI_MITHI_MODEL (its makers' folder), else Mithi v2 Flash (208 MB), downloaded the same way; the wake word's
+model is QUICKAI_WAKE_MODEL (a folder of sherpa-onnx's
 kws-zipformer-gigaspeech-3.3M), else that model (18 MB), downloaded once into models/ the same way."""
 
 import base64
@@ -54,6 +56,15 @@ PARAKEET_FILES = {
     "decoder.int8.onnx": "1fab98fe6c12aded87d2da66272cc9e148d0a0044ce3850a12fe56302ec4a922",
     "joiner.int8.onnx": "8a71aaccfdba3d451775507a889afd2257d2e754463fd81095a8c8f290f924c2",
     "tokens.txt": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+}
+MITHI_URL = "https://huggingface.co/Oomni/mithi-v2-flash/resolve/1fc0dd68496a2483508ec764d310146c41ff90be/"
+MITHI_FILES = {
+    "decoder.safetensors": "ac23543e42b771a985dd835faff45549e798cdce6893675681f9f0a872478cf8",
+    "writer.safetensors": "b64ad7c92e8bfe66797f519ad508532a6a314edb51e2c1cc08003d84ea486562",
+    "voices.safetensors": "8d0fac38a44762260e2177c188328659fc06c549bd3ff1064ea978d050c6c37f",
+    "indic_encoder/model.safetensors": "839472b327c09e1d68d235c654e20e1ebe9d0101f41b9bc22f31fe9032f6ff9c",
+    "indic_encoder/old2new.npy": "5aafbba764e27ff63fad04dbb5a297cc00fb01cb63b29a0efcd4a532a8d3aa54",
+    "indic_encoder/spiece.model": "3a1173c2b6e144a02c001e289a05b5dbefddf247c50d4dcf42633158b2968fcb",
 }
 
 WAKE_NAME = "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01"
@@ -97,6 +108,10 @@ def hear_dir():
 
 def parakeet_dir():
     return files_dir("QUICKAI_PARAKEET_MODEL", PARAKEET_NAME, PARAKEET_URL, PARAKEET_FILES)
+
+
+def mithi_dir():
+    return files_dir("QUICKAI_MITHI_MODEL", "mithi-v2-flash", MITHI_URL, MITHI_FILES)
 
 
 def files_dir(variable, folder, url, files):
@@ -498,6 +513,63 @@ def damaged(program, folder):
     assert not wrong, f"a damaged voice: {', '.join(wrong)}"
 
 
+def mithi(program, kokoro_folder):
+    """Mithi, for the languages of India: loaded, heard, stopped while it makes a sentence, and what is wrong said."""
+    folder = mithi_dir()
+    given = {"kind": "mithi", "graphs": os.path.join(os.path.dirname(os.path.abspath(program)), "mithi"), "dir": folder,
+             "data_dir": os.path.join(kokoro_folder, "espeak-ng-data"), "language": "ml"}
+    voice = Voice(program)
+    voice.next()
+    for key, value, why in (("dir", "/nowhere", "no file"), ("language", "fr", "doesn't read"), ("graphs", "/nowhere", "no file"),
+                            ("data_dir", "/nowhere", ""), ("dir", "", "needs dir")):
+        voice.send("load\t" + json.dumps(dict(given, **{key: value})))
+        _, said = voice.next()
+        assert said.get("loaded") is False and why in said["error"], (key, said)
+    started = time.time()
+    voice.send("load\t" + json.dumps(given))
+    _, loaded = voice.next()
+    assert loaded == {"loaded": True, "speakers": 10, "rate": 24000}, loaded
+    print(f"loaded Mithi in {time.time() - started:.2f} s")
+
+    # Malayalam with a number and English in it; at another speed it is as much shorter
+    heard = []
+    text = "\u0d07\u0d28\u0d4d\u0d28\u0d4d 25 files \u0d15\u0d3f\u0d1f\u0d4d\u0d1f\u0d3f, \u0d28\u0d28\u0d4d\u0d26\u0d3f."
+    for id, speed in ((1, "1.0"), (2, "1.5")):
+        asked = time.time()
+        voice.send(f"say\t{id}\t1\t{speed}\t{text}")
+        (b, e), (x, f) = voice.next(), voice.next()
+        assert e == {"id": id, "began": True} and f == {"id": id, "ended": True}, (e, f)
+        heard.append(x - b)
+        print(f"Mithi at speed {speed}: began {b - asked:.2f} s after it was asked for, heard {x - b:.2f} s")
+    assert 1.5 < heard[0] < 7 and 1.2 < heard[0] / heard[1] < 1.9, heard
+
+    # nothing to be said is nothing, and a long text without punctuation is said
+    voice.send("say\t3\t1\t1.0\t...")
+    assert voice.next()[1] == {"id": 3, "began": True} and voice.next()[1] == {"id": 3, "ended": True}
+    voice.send("say\t4\t1\t3.0\t" + "\u0d28\u0d28\u0d4d\u0d26\u0d3f " * 200)
+    # stopped while it is made
+    time.sleep(0.5)
+    voice.send("stop")
+    stopped = time.time()
+    ends = []
+    while not ends or ends[-1] != {"stopped": True}:
+        ends.append(voice.next()[1])
+    assert {"id": 4, "ended": True, "stopped": True} in ends, ends
+    voice.send("say\t5\t12\t1.0\t.")
+    _, e = voice.next()
+    assert e["id"] == 5 and "no speaker" in e["error"], e
+    print(f"Mithi: stopped, and back after {time.time() - stopped:.2f} s")
+
+    # another voice in its place, and it again
+    for load in (kokoro(kokoro_folder), dict(given, language="ta")):
+        voice.send("load\t" + json.dumps(load))
+        assert voice.next()[1].get("loaded") is True
+        voice.send("say\t6\t3\t1.0\tHello.")
+        assert voice.next()[1] == {"id": 6, "began": True} and voice.next()[1] == {"id": 6, "ended": True}
+    voice.proc.stdin.close()
+    assert voice.proc.wait(timeout=30) == 0
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -602,6 +674,7 @@ def main():
     voice.proc.stdin.close()
     assert voice.proc.wait(timeout=30) == 0
 
+    mithi(program, folder)
     damaged(program, folder)
     hearing(program)
     waking(program)

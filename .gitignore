@@ -20,6 +20,8 @@ compile_commands.json
 # voices the tests download, and what they write
 /models/
 *.onnx
+# how Mithi is computed, without its weights (tools/mithi/export.py)
+!/mithi/*.onnx
 *.bin
 /tests/out/
 

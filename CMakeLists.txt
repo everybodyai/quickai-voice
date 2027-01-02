@@ -38,10 +38,47 @@ set_target_properties(sherpa_onnx_c_api PROPERTIES INTERFACE_INCLUDE_DIRECTORIES
 
 find_package(Threads REQUIRED)
 
+# Mithi (src/mithi.cpp): run with the onnxruntime that is in sherpa-onnx's release, and with an espeak-ng of its own, as
+# sherpa-onnx's is closed in its library. The same source, so that both read the same data.
+option(QUICKAI_VOICE_MITHI "the voices of Mithi, for the languages of India" ON)
+set(ESPEAK_NG_DIR "" CACHE PATH "espeak-ng's source (build/common.sh: fetch_espeak)")
+set(ONNXRUNTIME_INCLUDE_DIR "" CACHE PATH "onnxruntime's headers (build/common.sh: fetch_onnxruntime_headers)")
+if (QUICKAI_VOICE_MITHI)
+    foreach (_option BUILD_SHARED_LIBS BUILD_ESPEAK_NG_TESTS BUILD_ESPEAK_NG_EXE USE_ASYNC USE_MBROLA USE_LIBSONIC
+             USE_LIBPCAUDIO USE_KLATT USE_SPEECHPLAYER)
+        set(${_option} OFF CACHE BOOL "" FORCE)
+    endforeach()
+    # of it only the libraries are built: its data comes with the voices
+    add_subdirectory("${ESPEAK_NG_DIR}" "${CMAKE_BINARY_DIR}/espeak-ng" EXCLUDE_FROM_ALL)
+    add_library(mithi STATIC src/mithi.cpp)
+    target_include_directories(mithi PUBLIC src PRIVATE "${ONNXRUNTIME_INCLUDE_DIR}" "${ESPEAK_NG_DIR}/src/include")
+    target_link_libraries(mithi PUBLIC espeak-ng)
+    if (MSVC)
+        # its letters are UTF-8 in the source
+        target_compile_options(mithi PRIVATE /utf-8)
+    endif()
+    if (WIN32)
+        target_link_libraries(mithi PUBLIC "${SHERPA_ONNX_DIR}/lib/onnxruntime.lib")
+    elseif (APPLE)
+        file(GLOB _onnxruntime "${SHERPA_ONNX_DIR}/lib/libonnxruntime*.dylib")
+        list(GET _onnxruntime 0 _onnxruntime)
+        target_link_libraries(mithi PUBLIC "${_onnxruntime}")
+    else()
+        target_link_libraries(mithi PUBLIC "${SHERPA_ONNX_LIB}/libonnxruntime.so")
+    endif()
+    # for the tests: what it makes of a text, before any sound
+    add_executable(mithi-explain EXCLUDE_FROM_ALL tests/mithi_explain.cpp)
+    target_link_libraries(mithi-explain PRIVATE mithi)
+endif()
+
 add_executable(quickai-voice src/main.cpp src/miniaudio.c)
 target_include_directories(quickai-voice PRIVATE src/third_party)
 target_compile_definitions(quickai-voice PRIVATE QUICKAI_VOICE_VERSION="${QUICKAI_VOICE_VERSION}")
 target_link_libraries(quickai-voice PRIVATE sherpa_onnx_c_api Threads::Threads ${CMAKE_DL_LIBS})
+if (QUICKAI_VOICE_MITHI)
+    target_compile_definitions(quickai-voice PRIVATE QUICKAI_VOICE_MITHI)
+    target_link_libraries(quickai-voice PRIVATE mithi)
+endif()
 if (MSVC)
     # onnxruntime's exceptions come through sherpa-onnx's C API (made_or_null): CMake's /EHsc takes it that no extern "C"
     # function throws, and may leave the catch out

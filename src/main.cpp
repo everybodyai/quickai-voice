@@ -1,5 +1,5 @@
 // quickai-voice: answers read aloud for QuickAI, with a voice of sherpa-onnx (Kokoro, Kitten, Matcha or VITS; espeak-ng
-// says the words a voice's lexicon lacks), and, with --hear, what a person said written down by a speech model of
+// says the words a voice's lexicon lacks) or with Mithi (mithi.h), and, with --hear, what a person said written down by a speech model of
 // sherpa-onnx (Omnilingual ASR, for the languages whisper writes poorly; Parakeet, for the languages of Europe).
 //
 // QuickAI starts it and keeps it running while answers are read: a voice is loaded once, and each sentence is a request
@@ -31,6 +31,11 @@
 
 #include "miniaudio.h"
 #include "sherpa-onnx/c-api/c-api.h"
+#ifdef QUICKAI_VOICE_MITHI
+#include "mithi.h"
+#else
+class Mithi {};
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -46,6 +51,7 @@
 #include <deque>
 #include <exception>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <set>
 #include <string>
@@ -170,7 +176,9 @@ void end_all_owed(const char * then) {
 // ---- the voice ------------------------------------------------------------------------------------------------------
 
 struct Voice {
+    // one of the two
     const SherpaOnnxOfflineTts * tts = nullptr;
+    std::unique_ptr<Mithi> mithi;
     int speakers = 0;
     int rate = 0;
 };
@@ -497,6 +505,54 @@ auto made_or_null(Make make) -> decltype(make()) {
     return nullptr;
 }
 
+// Put in the place of the voice there was, which is freed.
+void put(Voice made) {
+    std::lock_guard<std::mutex> lock(voice_mu);
+    if (voice.tts) {
+        SherpaOnnxDestroyOfflineTts(voice.tts);
+    }
+    voice = std::move(made);
+    has_voice = true;
+}
+
+#ifdef QUICKAI_VOICE_MITHI
+// Mithi: the makers' files in "dir", the graphs that came with this program in "graphs", and "language".
+std::string load_mithi(const std::map<std::string, std::string> & given, int & speakers, int & rate) {
+    for (const char * key : {"graphs", "dir", "data_dir", "language"}) {
+        auto it = given.find(key);
+        if (it == given.end() || it->second.empty()) {
+            return std::string("a mithi voice needs ") + key;
+        }
+    }
+    const std::string & dir = given.at("dir");
+    if (!Mithi::reads(given.at("language"))) {
+        return "Mithi doesn't read the language " + given.at("language");
+    }
+    for (const std::string & file : Mithi::files()) {
+        if (!file_exists(dir + "/" + file)) {
+            return "no file " + dir + "/" + file + " (dir)";
+        }
+    }
+    const std::string wrong = wrong_with_espeak_data(given.at("data_dir"));
+    if (!wrong.empty()) {
+        return wrong;
+    }
+    const auto started = std::chrono::steady_clock::now();
+    Voice made;
+    try {
+        made.mithi.reset(new Mithi(given.at("graphs"), dir, given.at("data_dir"), given.at("language"), threads));
+    } catch (const std::exception & e) {
+        note("%s", e.what());
+        return std::string("the voice could not be loaded: ") + e.what();
+    }
+    speakers = made.speakers = Mithi::SPEAKERS;
+    rate = made.rate = Mithi::RATE;
+    put(std::move(made));
+    note("mithi voice loaded in %.2f s", std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count());
+    return "";
+}
+#endif
+
 // The voice a load describes, made and put in place of the one there was. The files are checked first, so that what
 // is missing is said by its name (sherpa-onnx says it only on its error output).
 std::string load_voice(const std::map<std::string, std::string> & given, int & speakers, int & rate) {
@@ -507,6 +563,11 @@ std::string load_voice(const std::map<std::string, std::string> & given, int & s
     };
     const std::string kind = get("kind");
     std::vector<const char *> needed;
+#ifdef QUICKAI_VOICE_MITHI
+    if (kind == "mithi") {
+        return load_mithi(given, speakers, rate);
+    }
+#endif
     if (kind == "kokoro") {
         needed = {"model", "voices", "tokens"};
     } else if (kind == "kitten") {
@@ -516,7 +577,7 @@ std::string load_voice(const std::map<std::string, std::string> & given, int & s
     } else if (kind == "matcha") {
         needed = {"acoustic_model", "vocoder", "tokens"};
     } else {
-        return "no kind of voice " + kind + " (kokoro, kitten, matcha or vits)";
+        return "no kind of voice " + kind + " (kokoro, kitten, matcha, mithi or vits)";
     }
     for (const char * key : needed) {
         if (get(key).empty()) {
@@ -595,18 +656,13 @@ std::string load_voice(const std::map<std::string, std::string> & given, int & s
     if (!made) {
         return "the voice could not be loaded (--verbose says why)";
     }
-    std::lock_guard<std::mutex> lock(voice_mu);
-    if (voice.tts) {
-        SherpaOnnxDestroyOfflineTts(voice.tts);
-    }
-    voice.tts = made;
-    voice.speakers = SherpaOnnxOfflineTtsNumSpeakers(made);
-    voice.rate = SherpaOnnxOfflineTtsSampleRate(made);
-    speakers = voice.speakers;
-    rate = voice.rate;
-    has_voice = true;
+    Voice now;
+    now.tts = made;
+    speakers = now.speakers = SherpaOnnxOfflineTtsNumSpeakers(made);
+    rate = now.rate = SherpaOnnxOfflineTtsSampleRate(made);
+    put(std::move(now));
     note("%s voice loaded in %.2f s: %d speakers at %d Hz", kind.c_str(),
-         std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count(), voice.speakers, voice.rate);
+         std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count(), speakers, rate);
     return "";
 }
 
@@ -1036,11 +1092,25 @@ void make_loop() {
             decoded(job.bytes, clip.frames, error);
         } else if (!job.text.empty()) {
             std::lock_guard<std::mutex> lock(voice_mu);
-            if (!voice.tts) {
+            if (!voice.tts && !voice.mithi) {
                 error = "no voice is loaded";
             } else if (voice.speakers > 0 && (job.speaker < 0 || job.speaker >= voice.speakers)) {
                 error = "the voice has no speaker " + std::to_string(job.speaker) + " (0 to " +
                         std::to_string(voice.speakers - 1) + ")";
+#ifdef QUICKAI_VOICE_MITHI
+            } else if (voice.mithi) {
+                const auto started = std::chrono::steady_clock::now();
+                try {
+                    const unsigned asked = job.epoch;
+                    const std::vector<float> made = voice.mithi->say(job.text, job.speaker, job.speed, [asked] { return asked == epoch.load(); });
+                    note("sentence %lld: %.2f s of sound in %.2f s", job.id, static_cast<double>(made.size()) / voice.rate,
+                         std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count());
+                    clip.frames = resampled(made.data(), made.size(), static_cast<ma_uint32>(voice.rate));
+                } catch (const std::exception & e) {
+                    note("%s", e.what());
+                    error = "the sentence could not be made into sound";
+                }
+#endif
             } else {
                 SherpaOnnxGenerationConfig config;
                 memset(&config, 0, sizeof config);
@@ -1937,6 +2007,7 @@ int run(int argc, char ** argv) {
         SherpaOnnxDestroyOfflineTts(voice.tts);
         voice.tts = nullptr;
     }
+    voice.mithi.reset();
     return 0;
 }
 

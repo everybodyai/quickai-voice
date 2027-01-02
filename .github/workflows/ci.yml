@@ -15,7 +15,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: models
-          key: kokoro-int8-986f8279-omnilingual-300m-6abf1ece-parakeet-ultra-4b0343ca
+          key: kokoro-int8-986f8279-omnilingual-300m-6abf1ece-parakeet-ultra-4b0343ca-mithi-1fc0dd68
       - name: Build
         run: build/local.sh
       - name: Smoke test

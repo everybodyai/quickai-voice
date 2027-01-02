@@ -9,11 +9,12 @@ case "$(uname -s)" in
 esac
 SHERPA="$(fetch_sherpa "$SYSTEM")"
 OUT="$ROOT_DIR/build/out/local"
-cmake -S "$ROOT_DIR" -B "$OUT" -DSHERPA_ONNX_DIR="$SHERPA" >/dev/null
-cmake --build "$OUT" -j "$(nproc 2>/dev/null || sysctl -n hw.ncpu)" --target quickai-voice
+cmake -S "$ROOT_DIR" -B "$OUT" -DSHERPA_ONNX_DIR="$SHERPA" $(mithi_options) >/dev/null
+cmake --build "$OUT" -j "$(nproc 2>/dev/null || sysctl -n hw.ncpu)" --target quickai-voice mithi-explain
 if [ "$SYSTEM" = linux ]; then
     cp "$SHERPA"/lib/libsherpa-onnx-c-api.so "$SHERPA"/lib/libonnxruntime.so "$OUT/"
 else
     cp "$SHERPA"/lib/libsherpa-onnx-c-api.dylib "$SHERPA"/lib/libonnxruntime*.dylib "$OUT/"
 fi
+mkdir -p "$OUT/mithi" && cp "$ROOT_DIR"/mithi/*.onnx "$OUT/mithi/"
 echo "==> $OUT/quickai-voice"
